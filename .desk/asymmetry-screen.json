@@ -1,0 +1,463 @@
+{
+  "date": "2026-12-05",
+  "generatedAt": "2026-12-05T00:00:50.804Z",
+  "universe": {
+    "scanned": 500,
+    "withRevenue": 411,
+    "passed": 20
+  },
+  "shortlist": [
+    {
+      "id": "sky",
+      "ticker": "SKY",
+      "name": "Sky",
+      "category": "CDP",
+      "price": 0.03992578,
+      "mc": 928927416,
+      "fdv": 936046463,
+      "hrAnn": 137150721,
+      "mcHr": 6.773040704612847,
+      "hrGrowth": 101.99162945098665,
+      "runRate": 2.3645263173116517,
+      "chg30d": -40.8694,
+      "score": 88.8,
+      "parts": {
+        "val": 77,
+        "gro": 100,
+        "dur": 88,
+        "dil": 100,
+        "crw": 100
+      },
+      "flags": []
+    },
+    {
+      "id": "aero",
+      "ticker": "AERO",
+      "name": "Aero",
+      "category": "Dexs",
+      "price": 0.30963,
+      "mc": 245849779,
+      "fdv": 661238718,
+      "hrAnn": 104603373.28166668,
+      "mcHr": 2.3503045005823813,
+      "hrGrowth": 16.595554560659398,
+      "runRate": 1.2340162959388263,
+      "chg30d": -51.4226,
+      "score": 80.4,
+      "parts": {
+        "val": 100,
+        "gro": 44,
+        "dur": 100,
+        "dil": 16,
+        "crw": 100
+      },
+      "flags": [
+        "dilusi"
+      ]
+    },
+    {
+      "id": "jupiter-exchange-solana",
+      "ticker": "JUP",
+      "name": "Jupiter",
+      "category": "DEX Aggregator",
+      "price": 0.194151,
+      "mc": 644459941,
+      "fdv": 1332166523,
+      "hrAnn": 51736377.5,
+      "mcHr": 12.456611230656804,
+      "hrGrowth": 168.5609211256771,
+      "runRate": 1.382026115334096,
+      "chg30d": -26.3625,
+      "score": 78.4,
+      "parts": {
+        "val": 59,
+        "gro": 100,
+        "dur": 100,
+        "dil": 47,
+        "crw": 100
+      },
+      "flags": []
+    },
+    {
+      "id": "pump-fun",
+      "ticker": "PUMP",
+      "name": "Pump.fun",
+      "category": "Launchpad",
+      "price": 0.00219547,
+      "mc": 770553563,
+      "fdv": 1797724542,
+      "hrAnn": 195759038.66666666,
+      "mcHr": 3.9362349153751124,
+      "hrGrowth": -38.403815079262415,
+      "runRate": 0.6955309701781232,
+      "chg30d": -48.9151,
+      "score": 69.8,
+      "parts": {
+        "val": 92,
+        "gro": 8,
+        "dur": 87,
+        "dil": 33,
+        "crw": 100
+      },
+      "flags": [
+        "revenue menurun"
+      ]
+    },
+    {
+      "id": "bonk",
+      "ticker": "BONK",
+      "name": "Bonk",
+      "category": "Dexs",
+      "price": 0.0000017,
+      "mc": 149422806,
+      "fdv": 149422806,
+      "hrAnn": 14018075.025,
+      "mcHr": 10.65929564034417,
+      "hrGrowth": -19.942661443550335,
+      "runRate": 0.9583930157460219,
+      "chg30d": -44.6638,
+      "score": 69.5,
+      "parts": {
+        "val": 64,
+        "gro": 20,
+        "dur": 100,
+        "dil": 100,
+        "crw": 100
+      },
+      "flags": [
+        "revenue menurun",
+        "HR kecil"
+      ]
+    },
+    {
+      "id": "curve-dao-token",
+      "ticker": "CRV",
+      "name": "Curve DAO",
+      "category": "Dexs",
+      "price": 0.129087,
+      "mc": 205544753,
+      "fdv": 314916799,
+      "hrAnn": 19775700,
+      "mcHr": 10.39380416369585,
+      "hrGrowth": -8.820165250127477,
+      "runRate": 0.8593516744876427,
+      "chg30d": -53.5742,
+      "score": 68.7,
+      "parts": {
+        "val": 65,
+        "gro": 27,
+        "dur": 100,
+        "dil": 73,
+        "crw": 100
+      },
+      "flags": [
+        "HR kecil"
+      ]
+    },
+    {
+      "id": "pancakeswap-token",
+      "ticker": "CAKE",
+      "name": "PancakeSwap",
+      "category": "Dexs",
+      "price": 1.24,
+      "mc": 393644646,
+      "fdv": 407943947,
+      "hrAnn": 25370543.126666665,
+      "mcHr": 15.515814700326418,
+      "hrGrowth": -12.80510548710404,
+      "runRate": 0.723426742704045,
+      "chg30d": -38.8787,
+      "score": 64.6,
+      "parts": {
+        "val": 53,
+        "gro": 25,
+        "dur": 90,
+        "dil": 98,
+        "crw": 100
+      },
+      "flags": [
+        "revenue menurun"
+      ]
+    },
+    {
+      "id": "hyperliquid",
+      "ticker": "HYPE",
+      "name": "Hyperliquid",
+      "category": "Derivatives",
+      "price": 61.42,
+      "mc": 14594814709,
+      "fdv": 58335695851,
+      "hrAnn": 1060572372.6666666,
+      "mcHr": 13.761262394855054,
+      "hrGrowth": 28.74290965931614,
+      "runRate": 1.5118144394586424,
+      "chg30d": -27.0007,
+      "score": 63.1,
+      "parts": {
+        "val": 57,
+        "gro": 52,
+        "dur": 100,
+        "dil": 0,
+        "crw": 100
+      },
+      "flags": [
+        "dilusi"
+      ]
+    },
+    {
+      "id": "lighter",
+      "ticker": "LIT",
+      "name": "Lighter",
+      "category": "Derivatives",
+      "price": 2.07,
+      "mc": 516771357,
+      "fdv": 2029690363,
+      "hrAnn": 47121779.833333336,
+      "mcHr": 10.96671982314307,
+      "hrGrowth": -6.070164418677693,
+      "runRate": 1.2630226682642103,
+      "chg30d": -38.3835,
+      "score": 61.1,
+      "parts": {
+        "val": 63,
+        "gro": 29,
+        "dur": 100,
+        "dil": 0,
+        "crw": 100
+      },
+      "flags": [
+        "dilusi"
+      ]
+    },
+    {
+      "id": "uniswap",
+      "ticker": "UNI",
+      "name": "Uniswap",
+      "category": "Dexs",
+      "price": 3.72,
+      "mc": 2258159644,
+      "fdv": 3293821550,
+      "hrAnn": 84570865,
+      "mcHr": 26.7013899408502,
+      "hrGrowth": -13.69493233381628,
+      "runRate": 1.2330838606438272,
+      "chg30d": -52.2323,
+      "score": 57.6,
+      "parts": {
+        "val": 38,
+        "gro": 24,
+        "dur": 100,
+        "dil": 77,
+        "crw": 100
+      },
+      "flags": [
+        "revenue menurun"
+      ]
+    },
+    {
+      "id": "raydium",
+      "ticker": "RAY",
+      "name": "Raydium",
+      "category": "Dexs",
+      "price": 1.07,
+      "mc": 288944578,
+      "fdv": 594019005,
+      "hrAnn": 13252505.166666666,
+      "mcHr": 21.80301568391516,
+      "hrGrowth": -18.32881206989888,
+      "runRate": 0.7769129344830464,
+      "chg30d": -39.1406,
+      "score": 55.9,
+      "parts": {
+        "val": 43,
+        "gro": 21,
+        "dur": 97,
+        "dil": 47,
+        "crw": 100
+      },
+      "flags": [
+        "revenue menurun",
+        "HR kecil"
+      ]
+    },
+    {
+      "id": "aster-2",
+      "ticker": "ASTER",
+      "name": "Aster",
+      "category": "Dexs",
+      "price": 0.340951,
+      "mc": 877644649,
+      "fdv": 2652234178,
+      "hrAnn": 36813595.833333336,
+      "mcHr": 23.840231553944687,
+      "hrGrowth": 16.543021477325382,
+      "runRate": 1.1400535136902186,
+      "chg30d": -51.8267,
+      "score": 55.2,
+      "parts": {
+        "val": 41,
+        "gro": 44,
+        "dur": 100,
+        "dil": 0,
+        "crw": 100
+      },
+      "flags": [
+        "dilusi"
+      ]
+    },
+    {
+      "id": "chainlink",
+      "ticker": "LINK",
+      "name": "Chainlink",
+      "category": "Services",
+      "price": 7.55,
+      "mc": 5790318700,
+      "fdv": 7550784278,
+      "hrAnn": 67083812.333333336,
+      "mcHr": 86.31469349458608,
+      "hrGrowth": 28.830741213846988,
+      "runRate": 1.1220463359904005,
+      "chg30d": -34.648,
+      "score": 50.7,
+      "parts": {
+        "val": 4,
+        "gro": 53,
+        "dur": 100,
+        "dil": 85,
+        "crw": 100
+      },
+      "flags": []
+    },
+    {
+      "id": "tron",
+      "ticker": "TRX",
+      "name": "TRON",
+      "category": "Chain",
+      "price": 0.26578,
+      "mc": 25268051249,
+      "fdv": 25268089535,
+      "hrAnn": 267600419.16666666,
+      "mcHr": 94.42455780782083,
+      "hrGrowth": -11.600290183595385,
+      "runRate": 0.818346172973148,
+      "chg30d": -16.8762,
+      "score": 45.8,
+      "parts": {
+        "val": 2,
+        "gro": 26,
+        "dur": 100,
+        "dil": 100,
+        "crw": 100
+      },
+      "flags": [
+        "revenue menurun"
+      ]
+    },
+    {
+      "id": "pyth-network",
+      "ticker": "PYTH",
+      "name": "Pyth Network",
+      "category": "Oracle",
+      "price": 0.03762418,
+      "mc": 296288816,
+      "fdv": 376241785,
+      "hrAnn": 8939640.833333334,
+      "mcHr": 33.14325726546247,
+      "hrGrowth": null,
+      "runRate": 12.169980786812502,
+      "chg30d": -44.467,
+      "score": 42.9,
+      "parts": {
+        "val": 31,
+        "gro": 33,
+        "dur": 0,
+        "dil": 87,
+        "crw": 100
+      },
+      "flags": [
+        "lonjakan",
+        "HR kecil"
+      ]
+    },
+    {
+      "id": "polygon-ecosystem-token",
+      "ticker": "POL",
+      "name": "POL (ex-MATIC)",
+      "category": "Chain",
+      "price": 0.06114,
+      "mc": 651828121,
+      "fdv": 651828121,
+      "hrAnn": 10340523,
+      "mcHr": 63.03628172385478,
+      "hrGrowth": null,
+      "runRate": 12.17,
+      "chg30d": -36.6954,
+      "score": 36.9,
+      "parts": {
+        "val": 13,
+        "gro": 33,
+        "dur": 0,
+        "dil": 100,
+        "crw": 100
+      },
+      "flags": [
+        "lonjakan",
+        "HR kecil"
+      ]
+    }
+  ],
+  "rejected": [
+    {
+      "ticker": "AERO",
+      "reason": "flag dilusi"
+    },
+    {
+      "ticker": "PUMP",
+      "reason": "flag revenue menurun"
+    },
+    {
+      "ticker": "BONK",
+      "reason": "flag revenue menurun"
+    },
+    {
+      "ticker": "CAKE",
+      "reason": "flag revenue menurun"
+    },
+    {
+      "ticker": "HYPE",
+      "reason": "flag dilusi"
+    },
+    {
+      "ticker": "LIT",
+      "reason": "flag dilusi"
+    },
+    {
+      "ticker": "UNI",
+      "reason": "flag revenue menurun"
+    },
+    {
+      "ticker": "RAY",
+      "reason": "flag revenue menurun"
+    },
+    {
+      "ticker": "ASTER",
+      "reason": "flag dilusi"
+    },
+    {
+      "ticker": "LINK",
+      "reason": "skor 50.7 < 55"
+    },
+    {
+      "ticker": "TRX",
+      "reason": "skor 45.8 < 55"
+    },
+    {
+      "ticker": "PYTH",
+      "reason": "skor 42.9 < 55"
+    },
+    {
+      "ticker": "POL",
+      "reason": "skor 36.9 < 55"
+    }
+  ]
+}

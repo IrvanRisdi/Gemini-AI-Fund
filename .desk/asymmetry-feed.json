@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "source": "asymmetry-screen",
+  "reportDate": "2026-12-05",
+  "generatedAt": "2026-12-05T00:00:50.804Z",
+  "headline": "Screen otomatis: SKY, JUP, CRV",
+  "btcFilter": {
+    "greenAbove": 67477,
+    "redBelow": 67477
+  },
+  "assets": [
+    {
+      "ticker": "SKY",
+      "name": "Sky",
+      "score": 8.1,
+      "verdict": "Finalis screen otomatis · akumulasi pullback defensif (tren harian korektif)",
+      "thesis": "MC/HR 6.8x · holder revenue 137 jt USD/thn (+102% 30h) · harga 30h -41%",
+      "invalidation": "Close harian di bawah 0.03280 atau keluar dari shortlist screen",
+      "setups": [
+        {
+          "name": "A · Pullback (draf otomatis)",
+          "kind": "pullback",
+          "primary": true,
+          "entry": [
+            0.03619024999999999,
+            0.038095
+          ],
+          "stop": 0.032795604549999996,
+          "targets": [
+            0.04938156421995987,
+            0.05872,
+            0.06
+          ]
+        }
+      ]
+    },
+    {
+      "ticker": "JUP",
+      "name": "Jupiter",
+      "score": 7,
+      "verdict": "Finalis screen otomatis · akumulasi pullback defensif (tren harian korektif)",
+      "thesis": "MC/HR 12.5x · holder revenue 52 jt USD/thn (+169% 30h) · harga 30h -26%",
+      "invalidation": "Close harian di bawah 0.1592 atau keluar dari shortlist screen",
+      "setups": [
+        {
+          "name": "A · Pullback (draf otomatis)",
+          "kind": "pullback",
+          "primary": true,
+          "entry": [
+            0.17571674999999998,
+            0.184965
+          ],
+          "stop": 0.15923451884999998,
+          "targets": [
+            0.1995,
+            0.2002,
+            0.23976535046449346
+          ]
+        }
+      ]
+    },
+    {
+      "ticker": "CRV",
+      "name": "Curve DAO",
+      "score": 6.1,
+      "verdict": "Finalis screen otomatis · akumulasi pullback defensif (tren harian korektif)",
+      "thesis": "MC/HR 10.4x · holder revenue 20 jt USD/thn (-9% 30h) · harga 30h -54%",
+      "invalidation": "Close harian di bawah 0.1057 atau keluar dari shortlist screen",
+      "setups": [
+        {
+          "name": "A · Pullback (draf otomatis)",
+          "kind": "pullback",
+          "primary": true,
+          "entry": [
+            0.11669324999999998,
+            0.12283499999999999
+          ],
+          "stop": 0.10574742314999999,
+          "targets": [
+            0.1592278367491474,
+            0.2172,
+            0.2195
+          ]
+        }
+      ]
+    }
+  ]
+}
