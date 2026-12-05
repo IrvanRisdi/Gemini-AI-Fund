@@ -4,9 +4,9 @@ export const RISK_LIMITS = {
   maxLeverageHardCap: 3, // Hard cap 3x Isolated Margin
   maxPositionsTotal: 5, // Across entire portfolio
   maxSameDirectionTotal: 3, // Blind-Spot #1: Net Directional Correlation Cap (max 3 Long OR max 3 Short)
-  maxTotalOpenRiskPct: 0.04, // Max 4.0% combined open risk across portfolio
+  maxTotalOpenRiskPct: 0.04, // Max 4.0% combined open + pending risk across portfolio
   minFreeCashBufferPct: 0.15, // Always preserve >= 15% free margin buffer
-  dailyLossKillSwitchPct: 0.02, // -2% daily drawdown -> 24h entry lock
+  dailyLossKillSwitchPct: 0.025, // -2.5% daily drawdown -> 24h entry lock (avoids lock on 2 normal stops)
   maxDrawdownHaltPct: 0.08, // -8% peak-to-trough -> system halt for audit
   alphaDecayMinTrades: 40, // Blind-Spot #8: Retirement rule
   alphaDecayMinPf: 1.05,
@@ -156,7 +156,7 @@ export function checkPortfolioRiskBeforeEntry(
     };
   }
 
-  // Total Open Risk Cap (<= 4.0% of total portfolio equity)
+  // Total Open + Pending Risk Cap (<= 4.0% of total portfolio equity)
   const totalEq = totalPortfolioEquityUsd(ledger, markPrices);
   const bookEq = bookEquityUsd(book, markPrices);
   const existingOpenRiskUsd = openPositions.reduce((sum, pos) => {
@@ -165,11 +165,22 @@ export function checkPortfolioRiskBeforeEntry(
     const stopDist = Math.abs(pos.entryPrice - pos.stopPrice);
     return sum + stopDist * pos.remainingQty;
   }, 0);
+  const existingPendingRiskUsd = Object.values(ledger.books).reduce((sum, b) => {
+    const bEq = bookEquityUsd(b, markPrices);
+    const pendingRisk = b.pendingOrders
+      .filter((o) => o.status === 'pending')
+      .reduce((acc, o) => acc + bEq * o.finalRiskPct, 0);
+    return sum + pendingRisk;
+  }, 0);
   const proposedRiskUsd = bookEq * proposedRiskPct;
-  if (totalEq > 0 && (existingOpenRiskUsd + proposedRiskUsd) / totalEq > RISK_LIMITS.maxTotalOpenRiskPct) {
+  if (
+    totalEq > 0 &&
+    (existingOpenRiskUsd + existingPendingRiskUsd + proposedRiskUsd) / totalEq >
+      RISK_LIMITS.maxTotalOpenRiskPct
+  ) {
     return {
       allowed: false,
-      reason: `Total Open Risk melebihi batas ${(RISK_LIMITS.maxTotalOpenRiskPct * 100).toFixed(1)}% ekuitas portofolio.`,
+      reason: `Total Open + Pending Risk melebihi batas ${(RISK_LIMITS.maxTotalOpenRiskPct * 100).toFixed(1)}% ekuitas portofolio.`,
     };
   }
 

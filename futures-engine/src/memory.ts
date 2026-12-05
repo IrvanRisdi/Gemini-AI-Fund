@@ -29,9 +29,11 @@ export interface EpisodicMemory {
   };
   portfolioExposure: {
     openPositionsCount: number;
+    pendingOrdersCount?: number;
     longCount: number;
     shortCount: number;
     openSymbols: string[];
+    pendingSymbols?: string[];
   };
 }
 
@@ -155,6 +157,9 @@ export function buildStructuredMemoryPack(
   const lastCoinTrade = coinTrades.at(-1);
 
   const openPositions = Object.values(ledger.books).flatMap((b) => b.positions);
+  const pendingOrders = Object.values(ledger.books).flatMap((b) =>
+    b.pendingOrders.filter((o) => o.status === 'pending'),
+  );
 
   return {
     episodic: {
@@ -171,9 +176,15 @@ export function buildStructuredMemoryPack(
       },
       portfolioExposure: {
         openPositionsCount: openPositions.length,
-        longCount: openPositions.filter((p) => p.side === 'long').length,
-        shortCount: openPositions.filter((p) => p.side === 'short').length,
+        pendingOrdersCount: pendingOrders.length,
+        longCount:
+          openPositions.filter((p) => p.side === 'long').length +
+          pendingOrders.filter((o) => o.side === 'long').length,
+        shortCount:
+          openPositions.filter((p) => p.side === 'short').length +
+          pendingOrders.filter((o) => o.side === 'short').length,
         openSymbols: openPositions.map((p) => `${p.symbol}:${p.side}`),
+        pendingSymbols: pendingOrders.map((o) => `${o.symbol}:${o.side}`),
       },
     },
     distilledLessons: loadLessons(lessonsPath),

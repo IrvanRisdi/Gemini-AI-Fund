@@ -649,7 +649,7 @@ async function main() {
         ),
       ]),
     ];
-    if (universeAgeDays >= 7 || ledger.universe.length < 6) {
+    if (universeAgeDays >= 7 || ledger.universe.length < 8) {
       const discovered = await discoverDynamicUniverse(pinnedSymbols);
       ledger.universe = discovered.symbols;
       ledger.universeUpdatedAt = discovered.updatedAt;
@@ -792,6 +792,7 @@ async function main() {
     // 5. Scan New Signals & Build Per-Coin Evaluation Diagnostics
     const macroWindow = evaluateMacroWindow(nowMs);
     const universeDiagnostics: UniverseCoinDiagnostic[] = [];
+    const rawCandidates: Array<NonNullable<ReturnType<typeof evaluateWyckoff4HAt>>> = [];
     let newOrdersCreated = 0;
     let vetoedCount = 0;
 
@@ -814,91 +815,80 @@ async function main() {
           d4.bars.at(-1)!.close,
           d4.ema21.at(-1)!,
           btcRegime,
+          d4.atr14.at(-1)!,
         ),
-      ].filter((c): c is NonNullable<typeof c> => c !== null);
+      ].filter((c): c is NonNullable<typeof c> => c !== null && c.conviction.baseLeverage > 0);
 
-      for (const candidate of candidates) {
-        // Skip Conviction 0-1 before calling Gemini (validated PF 0.79 historical)
-        if (candidate.conviction.baseLeverage === 0) continue;
+      rawCandidates.push(...candidates);
+    }
 
-        const book = ledger.books[candidate.agent];
-        const clientOrderId = `${candidate.agent}-${candidate.symbol}-${candidate.signalBarAt}`;
+    // Rank candidates across the entire universe so the best setups (highest conviction & strongest
+    // trend-aligned RS vs BTC) take priority before correlation/risk caps fill up.
+    rawCandidates.sort((a, b) => {
+      if (b.conviction.score !== a.conviction.score) return b.conviction.score - a.conviction.score;
+      const aAlignedRs = a.side === 'long' ? a.rsVsBtc : -a.rsVsBtc;
+      const bAlignedRs = b.side === 'long' ? b.rsVsBtc : -b.rsVsBtc;
+      if (Math.abs(bAlignedRs - aAlignedRs) > 0.002) return bAlignedRs - aAlignedRs;
+      return b.rvol - a.rvol;
+    });
 
-        // Idempotency check: never create duplicate order for the same signal bar
-        const alreadySeen =
-          book.pendingOrders.some((o) => o.clientOrderId === clientOrderId) ||
-          book.positions.some((p) => p.clientOrderId === clientOrderId) ||
-          book.closedTrades.some((t) => t.clientOrderId === clientOrderId) ||
-          book.shadowVetoed.some((s) => s.id === `veto-${clientOrderId}`);
-        if (alreadySeen) continue;
+    // Prevent correlated single-cycle bursts (e.g., ETH+SOL+BNB short in the exact same minute)
+    const createdPerSideThisCycle: Record<'long' | 'short', number> = { long: 0, short: 0 };
 
-        const riskCheck = checkPortfolioRiskBeforeEntry(
-          ledger,
-          book,
-          candidate.symbol,
-          candidate.side,
-          candidate.conviction.baseRiskPct,
-          nowIso,
-          markPrices,
-        );
-        if (!riskCheck.allowed) continue;
+    for (const candidate of rawCandidates) {
+      if (createdPerSideThisCycle[candidate.side] >= 1) continue;
 
-        // Pre-trade event-driven call to Gemini 4 Neon with 3-Layer Memory + Sanitized News
-        const headlines = await fetchSanitizedCryptoNews(candidate.symbol, 8);
-        const memory = buildStructuredMemoryPack(ledger, book, candidate.symbol, LESSONS_PATH);
-        const evaluation = await evaluateSignalWithGemini({
-          candidate,
-          btcRegime,
-          macro: macroWindow,
-          headlines,
-          memory,
-        });
-        if (!evaluation.fallbackUsed && evaluation.modelUsed !== 'deterministic-macro-guard') {
-          ledger.llmHealth = {
-            checkedAt: evaluation.evaluatedAt,
-            ok: true,
-            modelUsed: evaluation.modelUsed,
-            latencyMs: 0,
-            detail: `Evaluasi live ${candidate.symbol} (${evaluation.action} ${evaluation.finalLeverage}x) berhasil.`,
-          };
-        }
+      const book = ledger.books[candidate.agent];
+      const clientOrderId = `${candidate.agent}-${candidate.symbol}-${candidate.signalBarAt}`;
 
-        const expiresAt = new Date(nowMs + candidate.expiryHours * 3_600_000).toISOString();
+      // Idempotency check: never create duplicate order for the same signal bar
+      const alreadySeen =
+        book.pendingOrders.some((o) => o.clientOrderId === clientOrderId) ||
+        book.positions.some((p) => p.clientOrderId === clientOrderId) ||
+        book.closedTrades.some((t) => t.clientOrderId === clientOrderId) ||
+        book.shadowVetoed.some((s) => s.id === `veto-${clientOrderId}`);
+      if (alreadySeen) continue;
 
-        if (evaluation.action === 'VETO' || evaluation.finalLeverage === 0) {
-          vetoedCount++;
-          book.shadowVetoed.push({
-            id: `veto-${clientOrderId}`,
-            agent: candidate.agent,
-            symbol: candidate.symbol,
-            side: candidate.side,
-            createdAt: nowIso,
-            expiresAt,
-            entryLow: candidate.entryLow,
-            entryHigh: candidate.entryHigh,
-            stopPrice: candidate.stopPrice,
-            tp1Price: candidate.tp1Price,
-            tp2Price: candidate.tp2Price,
-            trailAtrMultiple: candidate.trailAtrMultiple,
-            timeStopHours: candidate.timeStopHours,
-            baseLeverage: candidate.conviction.baseLeverage,
-            baseRiskPct: candidate.conviction.baseRiskPct,
-            geminiReasoning: evaluation.reasoning,
-            status: 'watching',
-          });
-          alerts.push(
-            `🛡️ *VETO* [${candidate.agent}] ${candidate.symbol} ${candidate.side.toUpperCase()} (${evaluation.modelUsed}): ${evaluation.reasoning}`,
-          );
-          continue;
-        }
+      const riskCheck = checkPortfolioRiskBeforeEntry(
+        ledger,
+        book,
+        candidate.symbol,
+        candidate.side,
+        candidate.conviction.baseRiskPct,
+        nowIso,
+        markPrices,
+      );
+      if (!riskCheck.allowed) continue;
 
-        const pendingOrder: PendingOrder = {
-          id: candidate.id,
-          clientOrderId,
+      // Pre-trade event-driven call to Gemini 4 Neon with 3-Layer Memory + Sanitized News
+      const headlines = await fetchSanitizedCryptoNews(candidate.symbol, 8);
+      const memory = buildStructuredMemoryPack(ledger, book, candidate.symbol, LESSONS_PATH);
+      const evaluation = await evaluateSignalWithGemini({
+        candidate,
+        btcRegime,
+        macro: macroWindow,
+        headlines,
+        memory,
+      });
+      if (!evaluation.fallbackUsed && evaluation.modelUsed !== 'deterministic-macro-guard') {
+        ledger.llmHealth = {
+          checkedAt: evaluation.evaluatedAt,
+          ok: true,
+          modelUsed: evaluation.modelUsed,
+          latencyMs: 0,
+          detail: `Evaluasi live ${candidate.symbol} (${evaluation.action} ${evaluation.finalLeverage}x) berhasil.`,
+        };
+      }
+
+      const expiresAt = new Date(nowMs + candidate.expiryHours * 3_600_000).toISOString();
+
+      if (evaluation.action === 'VETO' || evaluation.finalLeverage === 0) {
+        vetoedCount++;
+        book.shadowVetoed.push({
+          id: `veto-${clientOrderId}`,
           agent: candidate.agent,
           symbol: candidate.symbol,
           side: candidate.side,
-          timeframe: candidate.timeframe,
           createdAt: nowIso,
           expiresAt,
           entryLow: candidate.entryLow,
@@ -907,22 +897,49 @@ async function main() {
           tp1Price: candidate.tp1Price,
           tp2Price: candidate.tp2Price,
           trailAtrMultiple: candidate.trailAtrMultiple,
-          atrAtSignal: candidate.atrAtSignal,
           timeStopHours: candidate.timeStopHours,
           baseLeverage: candidate.conviction.baseLeverage,
           baseRiskPct: candidate.conviction.baseRiskPct,
-          finalLeverage: evaluation.finalLeverage,
-          finalRiskPct: evaluation.finalRiskPct,
-          convictionScore: candidate.conviction.score,
-          geminiEvaluation: evaluation,
-          status: 'pending',
-        };
-        book.pendingOrders.push(pendingOrder);
-        newOrdersCreated++;
+          geminiReasoning: evaluation.reasoning,
+          status: 'watching',
+        });
         alerts.push(
-          `📌 *PENDING* [${candidate.agent}] ${candidate.symbol} ${candidate.side.toUpperCase()} | Conv ${candidate.conviction.score}/5 | ${evaluation.action} ${evaluation.finalLeverage}x (${evaluation.modelUsed})`,
+          `🛡️ *VETO* [${candidate.agent}] ${candidate.symbol} ${candidate.side.toUpperCase()} (${evaluation.modelUsed}): ${evaluation.reasoning}`,
         );
+        continue;
       }
+
+      const pendingOrder: PendingOrder = {
+        id: candidate.id,
+        clientOrderId,
+        agent: candidate.agent,
+        symbol: candidate.symbol,
+        side: candidate.side,
+        timeframe: candidate.timeframe,
+        createdAt: nowIso,
+        expiresAt,
+        entryLow: candidate.entryLow,
+        entryHigh: candidate.entryHigh,
+        stopPrice: candidate.stopPrice,
+        tp1Price: candidate.tp1Price,
+        tp2Price: candidate.tp2Price,
+        trailAtrMultiple: candidate.trailAtrMultiple,
+        atrAtSignal: candidate.atrAtSignal,
+        timeStopHours: candidate.timeStopHours,
+        baseLeverage: candidate.conviction.baseLeverage,
+        baseRiskPct: candidate.conviction.baseRiskPct,
+        finalLeverage: evaluation.finalLeverage,
+        finalRiskPct: evaluation.finalRiskPct,
+        convictionScore: candidate.conviction.score,
+        geminiEvaluation: evaluation,
+        status: 'pending',
+      };
+      book.pendingOrders.push(pendingOrder);
+      createdPerSideThisCycle[candidate.side] += 1;
+      newOrdersCreated++;
+      alerts.push(
+        `📌 *PENDING* [${candidate.agent}] ${candidate.symbol} ${candidate.side.toUpperCase()} | Conv ${candidate.conviction.score}/5 | ${evaluation.action} ${evaluation.finalLeverage}x (${evaluation.modelUsed})`,
+      );
     }
 
     ledger.lastCycleAt = nowIso;

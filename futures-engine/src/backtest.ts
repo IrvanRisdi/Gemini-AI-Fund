@@ -267,7 +267,7 @@ async function main() {
         btcH1 = htfIndexAt(btc4.bars, 14_400_000, closeTs, btcH1);
         const regime = computeBtcRegimeAt(btc4, btcH1);
         if (!regime || h4H < 55) continue;
-        const sig = evaluateSmc1HBearAt(sym, d1, i, d4.bars[h4H]!.close, d4.ema21[h4H]!, regime);
+        const sig = evaluateSmc1HBearAt(sym, d1, i, d4.bars[h4H]!.close, d4.ema21[h4H]!, regime, d4.atr14[h4H]!);
         if (!sig || sig.conviction.baseLeverage === 0) continue;
         const res = simulateCandidate(d1.bars, d1.atr14, i, sig, pen, START_EQUITY * 0.3, precisionMap);
         if (res) {

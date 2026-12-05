@@ -199,6 +199,98 @@ test('Risk Guard enforces Directional Correlation Cap (max 3 same side) and Dail
   assert.match(ks.reason ?? '', /DAILY_LOSS_LOCK/);
 });
 
+test('Pending orders are included in both portfolio risk cap and structured memory exposure', async () => {
+  const { buildStructuredMemoryPack } = await import('../src/memory.js');
+  const dummyEval = {
+    action: 'APPROVE' as const,
+    finalLeverage: 3 as const,
+    finalRiskPct: 0.015,
+    confidenceScore: 80,
+    riskFlags: [],
+    reasoning: 'test',
+    modelUsed: 'gemini-4-neon',
+    evaluatedAt: '2026-12-03T12:00:00Z',
+    fallbackUsed: false,
+  };
+  const makePending = (symbol: string) => ({
+    id: `ord-${symbol}`,
+    clientOrderId: `c-${symbol}`,
+    agent: 'wyckoff-4h' as const,
+    symbol,
+    side: 'short' as const,
+    timeframe: '4h' as const,
+    createdAt: '2026-12-03T12:00:00Z',
+    expiresAt: '2026-12-04T20:00:00Z',
+    entryLow: 100,
+    entryHigh: 101,
+    stopPrice: 105,
+    tp1Price: 95,
+    tp2Price: null,
+    trailAtrMultiple: 3,
+    atrAtSignal: 2,
+    timeStopHours: 480,
+    baseLeverage: 3 as const,
+    baseRiskPct: 0.015,
+    finalLeverage: 3 as const,
+    finalRiskPct: 0.015,
+    convictionScore: 4,
+    geminiEvaluation: dummyEval,
+    status: 'pending' as const,
+  });
+
+  const book: AgentBook = {
+    agent: 'wyckoff-4h',
+    allocationShare: 0.7,
+    freeCashUsd: 7000,
+    peakEquityUsd: 7000,
+    dailyStartDateUtc: '2026-12-03',
+    dailyStartEquityUsd: 7000,
+    positions: [],
+    pendingOrders: [makePending('ETHUSDT'), makePending('SOLUSDT')],
+    closedTrades: [],
+    shadowVetoed: [],
+  };
+  const ledger: FuturesLedger = {
+    version: 'futures-v1',
+    mode: 'paper-cron',
+    createdAt: '2026-11-24T00:00:00Z',
+    lastCycleAt: '2026-12-03T12:00:00Z',
+    startingCapitalUsd: 10_000,
+    feeRatePerSide: 0.0006,
+    fundingRatePer8h: 0.0001,
+    consecutiveErrors: 0,
+    universe: ['ETHUSDT', 'SOLUSDT', 'BNBUSDT'],
+    universeUpdatedAt: '2026-12-01T00:00:00Z',
+    btcRegime: null,
+    books: {
+      'wyckoff-4h': book,
+      'smc-1h-bear': {
+        agent: 'smc-1h-bear',
+        allocationShare: 0.3,
+        freeCashUsd: 3000,
+        peakEquityUsd: 3000,
+        dailyStartDateUtc: '2026-12-03',
+        dailyStartEquityUsd: 3000,
+        positions: [],
+        pendingOrders: [],
+        closedTrades: [],
+        shadowVetoed: [],
+      },
+    },
+  };
+
+  const memory = buildStructuredMemoryPack(ledger, book, 'BNBUSDT', '/nonexistent/lessons.json');
+  assert.equal(memory.episodic.portfolioExposure.pendingOrdersCount, 2);
+  assert.equal(memory.episodic.portfolioExposure.shortCount, 2);
+  assert.deepEqual(memory.episodic.portfolioExposure.pendingSymbols, ['ETHUSDT:short', 'SOLUSDT:short']);
+
+  // Adding a 3rd high-risk pending order (total 3 * 0.015 * 7000 / 10000 = 3.15%) is still within 4%,
+  // but proposing 0.03 risk on top (total 4.2% > 4.0%) must be blocked by Open+Pending Risk Cap
+  const overCap = checkPortfolioRiskBeforeEntry(ledger, book, 'BNBUSDT', 'short', 0.03, '2026-12-03T12:05:00Z', {});
+  assert.equal(overCap.allowed, false);
+  assert.match(overCap.reason ?? '', /Open \+ Pending Risk/);
+});
+
 test('Adaptive structural stop respects 1.2% floor and 6.0% ceiling, and news sanitizer strips injection chars', () => {
   const tightStop = adaptiveStructuralStop('long', 100, 99.7, 0.2);
   assert.ok(Math.abs(tightStop - 98.8) < 1e-6); // 1.2% floor

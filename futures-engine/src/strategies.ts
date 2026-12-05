@@ -14,9 +14,19 @@ export const DEFAULT_FEE_PER_SIDE = 0.0006; // 0.06% Futures taker + slippage as
 export const SL_MIN_PCT = 0.012; // 1.2% floor (protects against fees & micro noise)
 export const SL_MAX_PCT = 0.060; // 6.0% ceiling (prevents oversized spike stops)
 export const SL_ATR_MULTIPLE = 1.5;
-export const TP1_R_MULTIPLE = 1.2;
+export const WYCKOFF_SL_ATR_MULTIPLE = 2.0; // Wider 4H stop survives crypto short-squeeze wicks
+export const SMC_SL_ATR_MULTIPLE = 1.8; // Survives 1H stop-hunt wicks before continuation
+export const TP1_R_MULTIPLE = 1.0; // Lock 50% + move to BE at +1.0R (lifts WR & cuts DD)
 export const CHANDELIER_TRAIL_ATR = 3.0;
 export const WYCKOFF_FIXED_TP2_R = 2.2;
+export const WYCKOFF_COMPACT_MAX_ATR = 7.0;
+export const WYCKOFF_MAX_EXT_ATR = 1.5;
+export const WYCKOFF_CS_LONG_MIN = 0.65;
+export const WYCKOFF_CS_SHORT_MAX = 0.35;
+export const SMC_SWEEP_LOOKBACK = 16;
+export const SMC_MAX_BODY_ATR = 1.6;
+export const SMC_CS_LONG_MIN = 0.60;
+export const SMC_CS_SHORT_MAX = 0.40;
 
 export function netTargetPrice(
   side: Side,
@@ -178,30 +188,36 @@ export function evaluateWyckoff4HAt(
   let volSum20 = 0;
   for (let k = index - 20; k < index; k++) volSum20 += d4.bars[k]!.volume;
   const rvol20 = volSum20 > 0 ? bar.volume / (volSum20 / 20) : 0;
-  const compactRange = (rangeHigh - rangeLow) / atrVal <= 6.5;
+  const compactRange = (rangeHigh - rangeLow) / atrVal <= WYCKOFF_COMPACT_MAX_ATR;
   const candleRange = Math.max(bar.high - bar.low, 1e-12);
   const closeStrength = (bar.close - bar.low) / candleRange;
   const pairRet24h = bar.close / d4.bars[index - 6]!.close - 1;
   const rsVsBtc = pairRet24h - btcRegime.return24h;
+  const longExtensionAtr = (bar.close - rangeHigh) / atrVal;
+  const shortExtensionAtr = (rangeLow - bar.close) / atrVal;
 
-  // Check Long (Sign of Strength breakout + retest)
+  // Macro-aligned Long (only when BTC >= 4H EMA200; prevents 0% WR counter-trend traps in bear markets)
   const longOk =
+    btcRegime.macroBull &&
     ema9 > ema21 &&
     (btcRegime.riskOn || rsVsBtc >= 0.015) &&
     bar.close > rangeHigh &&
+    longExtensionAtr <= WYCKOFF_MAX_EXT_ATR &&
     rvol20 >= 1.6 &&
-    closeStrength >= 0.7 &&
+    closeStrength >= WYCKOFF_CS_LONG_MIN &&
     compactRange &&
     bar.close > ema21;
 
-  // Check Short (Sign of Weakness breakdown + retest)
+  // Macro-aligned Short (only when BTC < 4H EMA200; avoids climax-extended breakdowns > 1.5 ATR)
   const shortOk =
     !longOk &&
+    !btcRegime.macroBull &&
     ema9 < ema21 &&
     (btcRegime.riskOff || rsVsBtc <= -0.015) &&
     bar.close < rangeLow &&
+    shortExtensionAtr <= WYCKOFF_MAX_EXT_ATR &&
     rvol20 >= 1.6 &&
-    closeStrength <= 0.3 &&
+    closeStrength <= WYCKOFF_CS_SHORT_MAX &&
     compactRange &&
     bar.close < ema21;
 
@@ -217,11 +233,13 @@ export function evaluateWyckoff4HAt(
     closeStrength,
   });
 
+  const slAtrScale = WYCKOFF_SL_ATR_MULTIPLE / SL_ATR_MULTIPLE;
+
   if (side === 'long') {
     const entryHigh = Math.min(bar.close, rangeHigh + atrVal * 0.15);
     const entryLow = Math.min(entryHigh, Math.max(rangeHigh - atrVal * 0.25, entryHigh - atrVal * 0.3));
     const structStop = Math.min(rangeHigh - atrVal * 1.1, entryLow - atrVal * 0.7);
-    const stopPrice = adaptiveStructuralStop('long', entryHigh, structStop, atrVal);
+    const stopPrice = adaptiveStructuralStop('long', entryHigh, structStop, atrVal * slAtrScale);
     const initRisk = entryHigh - stopPrice;
     if (initRisk <= 0) return null;
     const tp1Price = entryHigh + initRisk * TP1_R_MULTIPLE;
@@ -249,17 +267,17 @@ export function evaluateWyckoff4HAt(
       timeStopHours: 480,
       conviction,
       confirmations: [
-        `Wyckoff 4H SoS Long breakout (range <= 6.5 ATR, RVOL ${rvol20.toFixed(1)}x)`,
-        `Close strength ${(closeStrength * 100).toFixed(0)}% · RS vs BTC ${(rsVsBtc * 100).toFixed(1)}%`,
-        `Conviction ${conviction.score}/5 -> Base ${conviction.baseLeverage}x (Risk ${(conviction.baseRiskPct * 100).toFixed(1)}%)`,
+        `Wyckoff 4H SoS Long breakout (range <= ${WYCKOFF_COMPACT_MAX_ATR} ATR, ext ${longExtensionAtr.toFixed(2)} ATR, RVOL ${rvol20.toFixed(1)}x)`,
+        `Selaras BTC Macro Bull · Close strength ${(closeStrength * 100).toFixed(0)}% · RS vs BTC ${(rsVsBtc * 100).toFixed(1)}%`,
+        `SL ${WYCKOFF_SL_ATR_MULTIPLE}x ATR · TP1 ${TP1_R_MULTIPLE}R + Chandelier Runner · Conviction ${conviction.score}/5 -> Base ${conviction.baseLeverage}x`,
       ],
-      reason: 'Wyckoff 4H Long SoS: breakout dari konsolidasi padat dengan entry limit retest LPS.',
+      reason: 'Wyckoff 4H Long SoS: breakout selaras makro bull dengan SL 2.0 ATR & partial TP1 1.0R.',
     };
   } else {
     const entryLow = Math.max(bar.close, rangeLow - atrVal * 0.15);
     const entryHigh = Math.max(entryLow, Math.min(rangeLow + atrVal * 0.25, entryLow + atrVal * 0.3));
     const structStop = Math.max(rangeLow + atrVal * 1.1, entryHigh + atrVal * 0.7);
-    const stopPrice = adaptiveStructuralStop('short', entryLow, structStop, atrVal);
+    const stopPrice = adaptiveStructuralStop('short', entryLow, structStop, atrVal * slAtrScale);
     const initRisk = stopPrice - entryLow;
     if (initRisk <= 0) return null;
     const tp1Price = entryLow - initRisk * TP1_R_MULTIPLE;
@@ -288,20 +306,20 @@ export function evaluateWyckoff4HAt(
       timeStopHours: 480,
       conviction,
       confirmations: [
-        `Wyckoff 4H SoW Short breakdown (range <= 6.5 ATR, RVOL ${rvol20.toFixed(1)}x)`,
-        `Close strength ${(closeStrength * 100).toFixed(0)}% · RS vs BTC ${(rsVsBtc * 100).toFixed(1)}%`,
-        `Conviction ${conviction.score}/5 -> Base ${conviction.baseLeverage}x (Risk ${(conviction.baseRiskPct * 100).toFixed(1)}%)`,
+        `Wyckoff 4H SoW Short breakdown (range <= ${WYCKOFF_COMPACT_MAX_ATR} ATR, ext ${shortExtensionAtr.toFixed(2)} ATR, RVOL ${rvol20.toFixed(1)}x)`,
+        `Selaras BTC Macro Bear · Close strength ${(closeStrength * 100).toFixed(0)}% · RS vs BTC ${(rsVsBtc * 100).toFixed(1)}%`,
+        `SL ${WYCKOFF_SL_ATR_MULTIPLE}x ATR · TP1 ${TP1_R_MULTIPLE}R + Chandelier Runner · Conviction ${conviction.score}/5 -> Base ${conviction.baseLeverage}x`,
       ],
-      reason: 'Wyckoff 4H Short SoW: breakdown dari distribusi padat dengan entry limit retest LPSY.',
+      reason: 'Wyckoff 4H Short SoW: breakdown selaras makro bear dengan SL 2.0 ATR & partial TP1 1.0R.',
     };
   }
 }
 
 /**
- * Agen Booster #2: SMC 1H Bear-Regime Specialist (Long + Short)
- * - Active ONLY when BTC < 4H EMA200 (validated bear-regime alpha)
- * - Removes contradictory 1H EMA9>EMA21 & RVOL filters that killed 98% of sweeps
- * - Uses 4H EMA21 bias + 24-bar 1H liquidity sweep & strong reclaim/rejection
+ * Agen Booster #2: SMC 1H Macro-Aligned Liquidity Sweep Specialist (Short in Bear, Long in Bull)
+ * - Strictly macro-aligned: Shorts when BTC < 4H EMA200 & 4H < EMA21; Longs when BTC >= 4H EMA200 & 4H > EMA21.
+ * - Uses 16-bar 1H liquidity sweep, body < 1.6 ATR, CS >= 60% / <= 40%, SL 1.8 ATR, TP1 1.0R.
+ * - Uses 4H ATR% (when supplied) for buildConviction so 1H signals are not penalized by the 4H volatility band.
  */
 export function evaluateSmc1HBearAt(
   symbol: string,
@@ -310,9 +328,8 @@ export function evaluateSmc1HBearAt(
   fourHourClose: number,
   fourHourEma21: number,
   btcRegime: BtcMacroRegime,
+  fourHourAtr?: number,
 ): SignalCandidate | null {
-  // Hard Bear-Regime gate: only active when BTC is below 4H EMA200
-  if (btcRegime.macroBull) return null;
   if (index1h < 55 || index1h >= d1.bars.length) return null;
 
   const reclaim = d1.bars[index1h]!;
@@ -320,13 +337,13 @@ export function evaluateSmc1HBearAt(
   const atrVal = d1.atr14[index1h]!;
   if (!Number.isFinite(atrVal) || atrVal <= 0) return null;
 
-  const atrPct = atrVal / reclaim.close;
-  if (atrPct > 0.08) return null;
-  if (Math.abs(reclaim.close - reclaim.open) / atrVal >= 1.08) return null;
+  const atrPct1h = atrVal / reclaim.close;
+  if (atrPct1h > 0.08) return null;
+  if (Math.abs(reclaim.close - reclaim.open) / atrVal >= SMC_MAX_BODY_ATR) return null;
 
   let winLow = Infinity;
   let winHigh = -Infinity;
-  for (let k = index1h - 25; k < index1h - 1; k++) {
+  for (let k = index1h - (SMC_SWEEP_LOOKBACK + 1); k < index1h - 1; k++) {
     const bar = d1.bars[k]!;
     if (bar.low < winLow) winLow = bar.low;
     if (bar.high > winHigh) winHigh = bar.high;
@@ -342,40 +359,48 @@ export function evaluateSmc1HBearAt(
   const rsVsBtc = pairRet24h - btcRegime.return24h;
 
   const longOk =
+    btcRegime.macroBull &&
     btcRegime.return24h >= -0.035 &&
     sweep.low < winLow &&
     reclaim.close > sweep.high &&
     reclaim.close > reclaim.open &&
-    closeStrength >= 0.65 &&
+    closeStrength >= SMC_CS_LONG_MIN &&
     fourHourClose > fourHourEma21;
 
   const shortOk =
     !longOk &&
+    !btcRegime.macroBull &&
     btcRegime.return24h <= 0.035 &&
     sweep.high > winHigh &&
     reclaim.close < sweep.low &&
     reclaim.close < reclaim.open &&
-    closeStrength <= 0.35 &&
+    closeStrength <= SMC_CS_SHORT_MAX &&
     fourHourClose < fourHourEma21;
 
   if (!longOk && !shortOk) return null;
 
   const side: Side = longOk ? 'long' : 'short';
+  const atrPctForConv =
+    fourHourAtr != null && Number.isFinite(fourHourAtr) && fourHourClose > 0
+      ? fourHourAtr / fourHourClose
+      : atrPct1h * 2;
   const conviction = buildConviction({
     side,
     btcMacroBull: btcRegime.macroBull,
     rvol: rvol24,
     rsVsBtc,
-    atrPct,
+    atrPct: atrPctForConv,
     closeStrength,
   });
 
   const mid = (reclaim.high + reclaim.low) / 2;
+  const slAtrScale = SMC_SL_ATR_MULTIPLE / SL_ATR_MULTIPLE;
+
   if (side === 'long') {
     const entryHigh = mid;
     const entryLow = mid - atrVal * 0.15;
     const structStop = Math.min(sweep.low - atrVal * 0.15, entryHigh - atrVal * 1.2);
-    const stopPrice = adaptiveStructuralStop('long', entryHigh, structStop, atrVal);
+    const stopPrice = adaptiveStructuralStop('long', entryHigh, structStop, atrVal * slAtrScale);
     const initRisk = entryHigh - stopPrice;
     if (initRisk <= 0) return null;
     const tp1Price = entryHigh + initRisk * TP1_R_MULTIPLE;
@@ -394,7 +419,7 @@ export function evaluateSmc1HBearAt(
       tp2Price: null, // Uncapped Chandelier 3.0x ATR runner (Plan F)
       trailAtrMultiple: CHANDELIER_TRAIL_ATR,
       atrAtSignal: atrVal,
-      atrPct,
+      atrPct: atrPctForConv,
       rvol: rvol24,
       rsVsBtc,
       closeStrength,
@@ -402,17 +427,17 @@ export function evaluateSmc1HBearAt(
       timeStopHours: 168,
       conviction,
       confirmations: [
-        `SMC 1H Long Sweep & Reclaim (24h low swept, close strength ${(closeStrength * 100).toFixed(0)}%)`,
-        `Bias 4H di atas EMA21 · Aktif pada Bear Regime BTC < EMA200`,
-        `Conviction ${conviction.score}/5 -> Base ${conviction.baseLeverage}x`,
+        `SMC 1H Long Sweep & Reclaim (${SMC_SWEEP_LOOKBACK}h low swept, close strength ${(closeStrength * 100).toFixed(0)}%)`,
+        `Bias 4H di atas EMA21 · Selaras Bull Regime BTC >= EMA200`,
+        `SL ${SMC_SL_ATR_MULTIPLE}x ATR · TP1 ${TP1_R_MULTIPLE}R · Conviction ${conviction.score}/5 -> Base ${conviction.baseLeverage}x`,
       ],
-      reason: 'SMC 1H Bear-Specialist Long: sapuan likuiditas 24 jam yang langsung direbut kembali.',
+      reason: 'SMC 1H Macro-Aligned Long: sapuan likuiditas 16 jam yang langsung direbut kembali.',
     };
   } else {
     const entryLow = mid;
     const entryHigh = mid + atrVal * 0.15;
     const structStop = Math.max(sweep.high + atrVal * 0.15, entryLow + atrVal * 1.2);
-    const stopPrice = adaptiveStructuralStop('short', entryLow, structStop, atrVal);
+    const stopPrice = adaptiveStructuralStop('short', entryLow, structStop, atrVal * slAtrScale);
     const initRisk = stopPrice - entryLow;
     if (initRisk <= 0) return null;
     const tp1Price = entryLow - initRisk * TP1_R_MULTIPLE;
@@ -432,7 +457,7 @@ export function evaluateSmc1HBearAt(
       tp2Price: null,
       trailAtrMultiple: CHANDELIER_TRAIL_ATR,
       atrAtSignal: atrVal,
-      atrPct,
+      atrPct: atrPctForConv,
       rvol: rvol24,
       rsVsBtc,
       closeStrength,
@@ -440,11 +465,11 @@ export function evaluateSmc1HBearAt(
       timeStopHours: 168,
       conviction,
       confirmations: [
-        `SMC 1H Short Sweep & Rejection (24h high swept, close strength ${(closeStrength * 100).toFixed(0)}%)`,
+        `SMC 1H Short Sweep & Rejection (${SMC_SWEEP_LOOKBACK}h high swept, close strength ${(closeStrength * 100).toFixed(0)}%)`,
         `Bias 4H di bawah EMA21 · Selaras Bear Regime BTC < EMA200`,
-        `Conviction ${conviction.score}/5 -> Base ${conviction.baseLeverage}x`,
+        `SL ${SMC_SL_ATR_MULTIPLE}x ATR · TP1 ${TP1_R_MULTIPLE}R · Conviction ${conviction.score}/5 -> Base ${conviction.baseLeverage}x`,
       ],
-      reason: 'SMC 1H Bear-Specialist Short: sapuan likuiditas atas 24 jam diikuti rejection kuat.',
+      reason: 'SMC 1H Macro-Aligned Short: sapuan likuiditas atas 16 jam diikuti rejection kuat.',
     };
   }
 }
@@ -500,26 +525,36 @@ export function diagnoseCoinAt(
   if (atr4hPct <= 8) wykPass.push(`Volatilitas aman (ATR ${atr4hPct.toFixed(2)}% ≤ 8%)`);
   else wykFail.push(`Volatilitas ekstrem (ATR ${atr4hPct.toFixed(2)}% > 8%)`);
 
-  if (rangeWidthAtr <= 6.5) wykPass.push(`Range 45-bar padat (${rangeWidthAtr.toFixed(1)} ATR ≤ 6.5)`);
-  else wykFail.push(`Range 45-bar terlalu lebar (${rangeWidthAtr.toFixed(1)} ATR > 6.5)`);
+  if (rangeWidthAtr <= WYCKOFF_COMPACT_MAX_ATR) wykPass.push(`Range 45-bar padat (${rangeWidthAtr.toFixed(1)} ATR ≤ ${WYCKOFF_COMPACT_MAX_ATR})`);
+  else wykFail.push(`Range 45-bar terlalu lebar (${rangeWidthAtr.toFixed(1)} ATR > ${WYCKOFF_COMPACT_MAX_ATR})`);
 
   if (rvol4h >= 1.6) wykPass.push(`Volume kuat (RVOL ${rvol4h.toFixed(2)}x ≥ 1.6x)`);
   else wykFail.push(`Volume kurang (RVOL ${rvol4h.toFixed(2)}x < 1.6x)`);
 
   if (wykBias === 'long') {
     wykPass.push('Tren 4H bullish (EMA9 > EMA21)');
-    if (b4.close > rangeHigh) wykPass.push(`Breakout di atas Range High`);
-    else wykFail.push(`Close belum tembus Range High ($${rangeHigh.toFixed(rangeHigh >= 10 ? 2 : 4)})`);
-    if (cs4 >= 0.7) wykPass.push(`Close strength kuat (${(cs4 * 100).toFixed(0)}% ≥ 70%)`);
-    else wykFail.push(`Close strength lemah (${(cs4 * 100).toFixed(0)}% < 70%)`);
+    if (!btcRegime.macroBull) wykFail.push('Diblokir: BTC Macro Bear (< 4H EMA200) menolak Long counter-trend');
+    else wykPass.push('BTC Macro Bull (≥ 4H EMA200)');
+    if (b4.close > rangeHigh) {
+      const ext = a4 > 0 ? (b4.close - rangeHigh) / a4 : 99;
+      if (ext <= WYCKOFF_MAX_EXT_ATR) wykPass.push(`Breakout sehat (+${ext.toFixed(2)} ATR ≤ ${WYCKOFF_MAX_EXT_ATR})`);
+      else wykFail.push(`Breakout terlalu extended (+${ext.toFixed(2)} ATR > ${WYCKOFF_MAX_EXT_ATR})`);
+    } else wykFail.push(`Close belum tembus Range High ($${rangeHigh.toFixed(rangeHigh >= 10 ? 2 : 4)})`);
+    if (cs4 >= WYCKOFF_CS_LONG_MIN) wykPass.push(`Close strength kuat (${(cs4 * 100).toFixed(0)}% ≥ ${WYCKOFF_CS_LONG_MIN * 100}%)`);
+    else wykFail.push(`Close strength lemah (${(cs4 * 100).toFixed(0)}% < ${WYCKOFF_CS_LONG_MIN * 100}%)`);
     if (btcRegime.riskOn || rsVsBtc >= 0.015) wykPass.push('Regime BTC/RS mendukung Long');
     else wykFail.push(`Regime BTC belum riskOn & RS ${(rsVsBtc * 100).toFixed(1)}% < +1.5%`);
   } else if (wykBias === 'short') {
     wykPass.push('Tren 4H bearish (EMA9 < EMA21)');
-    if (b4.close < rangeLow) wykPass.push(`Breakdown di bawah Range Low`);
-    else wykFail.push(`Close belum jebol Range Low ($${rangeLow.toFixed(rangeLow >= 10 ? 2 : 4)})`);
-    if (cs4 <= 0.3) wykPass.push(`Close strength bearish kuat (${(cs4 * 100).toFixed(0)}% ≤ 30%)`);
-    else wykFail.push(`Close strength kurang bearish (${(cs4 * 100).toFixed(0)}% > 30%)`);
+    if (btcRegime.macroBull) wykFail.push('Diblokir: BTC Macro Bull (≥ 4H EMA200) menolak Short counter-trend');
+    else wykPass.push('BTC Macro Bear (< 4H EMA200)');
+    if (b4.close < rangeLow) {
+      const ext = a4 > 0 ? (rangeLow - b4.close) / a4 : 99;
+      if (ext <= WYCKOFF_MAX_EXT_ATR) wykPass.push(`Breakdown sehat (-${ext.toFixed(2)} ATR ≤ ${WYCKOFF_MAX_EXT_ATR})`);
+      else wykFail.push(`Breakdown terlalu extended (-${ext.toFixed(2)} ATR > ${WYCKOFF_MAX_EXT_ATR})`);
+    } else wykFail.push(`Close belum jebol Range Low ($${rangeLow.toFixed(rangeLow >= 10 ? 2 : 4)})`);
+    if (cs4 <= WYCKOFF_CS_SHORT_MAX) wykPass.push(`Close strength bearish kuat (${(cs4 * 100).toFixed(0)}% ≤ ${WYCKOFF_CS_SHORT_MAX * 100}%)`);
+    else wykFail.push(`Close strength kurang bearish (${(cs4 * 100).toFixed(0)}% > ${WYCKOFF_CS_SHORT_MAX * 100}%)`);
     if (btcRegime.riskOff || rsVsBtc <= -0.015) wykPass.push('Regime BTC/RS mendukung Short');
     else wykFail.push(`Regime BTC belum riskOff & RS ${(rsVsBtc * 100).toFixed(1)}% > -1.5%`);
   } else {
@@ -537,61 +572,58 @@ export function diagnoseCoinAt(
     }
   }
 
-  // --- SMC-1H-Bear Diagnostic ---
+  // --- SMC-1H Macro-Aligned Diagnostic ---
   const smcPass: string[] = [];
   const smcFail: string[] = [];
   let smcStatus: AgentDiagnosticDetail['status'] = 'WAIT';
-  const smcBias: Side | 'neutral' = b4.close > e21 ? 'long' : b4.close < e21 ? 'short' : 'neutral';
+  const smcBias: Side = btcRegime.macroBull ? 'long' : 'short';
 
-  if (btcRegime.macroBull) {
-    smcStatus = 'INACTIVE_BULL_MACRO';
-    smcFail.push('Nonaktif: BTC di atas 4H EMA200 (SMC-1H khusus rezim Bear)');
-  } else {
-    smcPass.push('Rezim Bear aktif (BTC < 4H EMA200)');
-    const smcSig = evaluateSmc1HBearAt(symbol, d1, i1, b4.close, e21, btcRegime);
-    const reclaim = d1.bars[i1]!;
-    const sweep = d1.bars[i1 - 1]!;
-    const a1 = d1.atr14[i1] ?? 0;
-    let winLo = Infinity;
-    let winHi = -Infinity;
-    for (let k = Math.max(0, i1 - 25); k < i1 - 1; k++) {
-      if (d1.bars[k]!.low < winLo) winLo = d1.bars[k]!.low;
-      if (d1.bars[k]!.high > winHi) winHi = d1.bars[k]!.high;
-    }
-    const cs1 = (reclaim.close - reclaim.low) / Math.max(reclaim.high - reclaim.low, 1e-12);
-    const bodyAtr = a1 > 0 ? Math.abs(reclaim.close - reclaim.open) / a1 : 99;
+  smcPass.push(btcRegime.macroBull ? 'Rezim Bull aktif (BTC ≥ 4H EMA200 -> cari Long)' : 'Rezim Bear aktif (BTC < 4H EMA200 -> cari Short)');
+  const smcSig = evaluateSmc1HBearAt(symbol, d1, i1, b4.close, e21, btcRegime, a4);
+  const reclaim = d1.bars[i1]!;
+  const sweep = d1.bars[i1 - 1]!;
+  const a1 = d1.atr14[i1] ?? 0;
+  let winLo = Infinity;
+  let winHi = -Infinity;
+  for (let k = Math.max(0, i1 - (SMC_SWEEP_LOOKBACK + 1)); k < i1 - 1; k++) {
+    if (d1.bars[k]!.low < winLo) winLo = d1.bars[k]!.low;
+    if (d1.bars[k]!.high > winHi) winHi = d1.bars[k]!.high;
+  }
+  const cs1 = (reclaim.close - reclaim.low) / Math.max(reclaim.high - reclaim.low, 1e-12);
+  const bodyAtr = a1 > 0 ? Math.abs(reclaim.close - reclaim.open) / a1 : 99;
 
-    if (bodyAtr < 1.08) smcPass.push(`Body reclaim sehat (${bodyAtr.toFixed(2)} ATR < 1.08)`);
-    else smcFail.push(`Body reclaim terlalu panjang (${bodyAtr.toFixed(2)} ATR ≥ 1.08)`);
+  if (bodyAtr < SMC_MAX_BODY_ATR) smcPass.push(`Body reclaim sehat (${bodyAtr.toFixed(2)} ATR < ${SMC_MAX_BODY_ATR})`);
+  else smcFail.push(`Body reclaim terlalu panjang (${bodyAtr.toFixed(2)} ATR ≥ ${SMC_MAX_BODY_ATR})`);
 
-    if (smcBias === 'long') {
-      smcPass.push('Bias 4H di atas EMA21 (cari Sweep Low)');
-      if (sweep.low < winLo) smcPass.push('Terjadi Sweep Low 24 jam');
-      else smcFail.push('Belum ada Sweep Low 24 jam');
-      if (reclaim.close > sweep.high && reclaim.close > reclaim.open && cs1 >= 0.65) {
-        smcPass.push(`Reclaim bullish kuat (${(cs1 * 100).toFixed(0)}%)`);
-      } else {
-        smcFail.push(`Belum reclaim di atas sweep high / CS ${(cs1 * 100).toFixed(0)}% < 65%`);
-      }
+  if (smcBias === 'long') {
+    if (b4.close > e21) smcPass.push('Bias 4H di atas EMA21');
+    else smcFail.push('4H Close masih di bawah EMA21');
+    if (sweep.low < winLo) smcPass.push(`Terjadi Sweep Low ${SMC_SWEEP_LOOKBACK} jam`);
+    else smcFail.push(`Belum ada Sweep Low ${SMC_SWEEP_LOOKBACK} jam`);
+    if (reclaim.close > sweep.high && reclaim.close > reclaim.open && cs1 >= SMC_CS_LONG_MIN) {
+      smcPass.push(`Reclaim bullish kuat (${(cs1 * 100).toFixed(0)}%)`);
     } else {
-      smcPass.push('Bias 4H di bawah EMA21 (cari Sweep High)');
-      if (sweep.high > winHi) smcPass.push('Terjadi Sweep High 24 jam');
-      else smcFail.push('Belum ada Sweep High 24 jam');
-      if (reclaim.close < sweep.low && reclaim.close < reclaim.open && cs1 <= 0.35) {
-        smcPass.push(`Rejection bearish kuat (${(cs1 * 100).toFixed(0)}%)`);
-      } else {
-        smcFail.push(`Belum rejection di bawah sweep low / CS ${(cs1 * 100).toFixed(0)}% > 35%`);
-      }
+      smcFail.push(`Belum reclaim di atas sweep high / CS ${(cs1 * 100).toFixed(0)}% < ${SMC_CS_LONG_MIN * 100}%`);
     }
+  } else {
+    if (b4.close < e21) smcPass.push('Bias 4H di bawah EMA21');
+    else smcFail.push('4H Close masih di atas EMA21');
+    if (sweep.high > winHi) smcPass.push(`Terjadi Sweep High ${SMC_SWEEP_LOOKBACK} jam`);
+    else smcFail.push(`Belum ada Sweep High ${SMC_SWEEP_LOOKBACK} jam`);
+    if (reclaim.close < sweep.low && reclaim.close < reclaim.open && cs1 <= SMC_CS_SHORT_MAX) {
+      smcPass.push(`Rejection bearish kuat (${(cs1 * 100).toFixed(0)}%)`);
+    } else {
+      smcFail.push(`Belum rejection di bawah sweep low / CS ${(cs1 * 100).toFixed(0)}% > ${SMC_CS_SHORT_MAX * 100}%`);
+    }
+  }
 
-    if (smcSig) {
-      if (smcSig.conviction.baseLeverage > 0) {
-        smcStatus = 'SIGNAL';
-        smcPass.push(`Conviction ${smcSig.conviction.score}/5 -> Base ${smcSig.conviction.baseLeverage}x`);
-      } else {
-        smcStatus = 'LOW_CONVICTION';
-        smcFail.push(`Skor Conviction terlalu rendah (${smcSig.conviction.score}/5, min 2/5)`);
-      }
+  if (smcSig) {
+    if (smcSig.conviction.baseLeverage > 0) {
+      smcStatus = 'SIGNAL';
+      smcPass.push(`Conviction ${smcSig.conviction.score}/5 -> Base ${smcSig.conviction.baseLeverage}x`);
+    } else {
+      smcStatus = 'LOW_CONVICTION';
+      smcFail.push(`Skor Conviction terlalu rendah (${smcSig.conviction.score}/5, min 2/5)`);
     }
   }
 

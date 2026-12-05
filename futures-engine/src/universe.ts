@@ -58,7 +58,7 @@ export async function discoverDynamicUniverse(
 ): Promise<UniverseSelectionResult> {
   const minVolumeUsd = options.minVolumeUsd ?? 50_000_000;
   const minAtr = options.minMedianAtrPct ?? 0.015;
-  const maxAtr = options.maxMedianAtrPct ?? 0.045;
+  const maxAtr = options.maxMedianAtrPct ?? 0.065;
   const maxSymbols = options.maxSymbols ?? 12;
 
   const diagnostics: UniverseCandidateDiagnostic[] = [];
@@ -69,7 +69,7 @@ export async function discoverDynamicUniverse(
     const liquid = tickers
       .filter((t) => !EXCLUDED_SYMBOLS.has(t.symbol) && t.quoteVolumeUsd >= minVolumeUsd)
       .sort((a, b) => b.quoteVolumeUsd - a.quoteVolumeUsd)
-      .slice(0, 25);
+      .slice(0, 30);
 
     for (const ticker of liquid) {
       try {
@@ -95,8 +95,8 @@ export async function discoverDynamicUniverse(
           medianAtr4hPct: Number((medAtrPct * 100).toFixed(2)),
           selected: selected.has(ticker.symbol),
           reason: passes
-            ? 'Lolos likuiditas >= $150M & ATR% 4H ideal (1.5%-4.5%)'
-            : `ATR% 4H ${(medAtrPct * 100).toFixed(2)}% di luar pita 1.5%-4.5%`,
+            ? `Lolos likuiditas >= $${Math.round(minVolumeUsd / 1e6)}M & ATR% 4H ideal (${(minAtr * 100).toFixed(1)}%-${(maxAtr * 100).toFixed(1)}%)`
+            : `ATR% 4H ${(medAtrPct * 100).toFixed(2)}% di luar pita ${(minAtr * 100).toFixed(1)}%-${(maxAtr * 100).toFixed(1)}%`,
         });
       } catch {
         // Ignore transient per-symbol failure
@@ -106,8 +106,12 @@ export async function discoverDynamicUniverse(
     // Fallback below if ticker API unreachable
   }
 
-  if (selected.size === 0) {
-    for (const sym of FALLBACK_UNIVERSE) selected.add(sym);
+  // Ensure universe never shrinks below 8 liquid majors during volatile bear markets
+  if (selected.size < 8) {
+    for (const sym of FALLBACK_UNIVERSE) {
+      if (selected.size >= maxSymbols) break;
+      selected.add(sym);
+    }
   }
 
   return {
