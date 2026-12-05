@@ -1,0 +1,686 @@
+{
+  "generatedAt": "2026-12-05T19:02:20.018Z",
+  "mode": "paper-cron",
+  "startingCapitalUsd": 10000,
+  "totalEquityUsd": 9692.9,
+  "totalPnlPct": -3.07,
+  "btcRegime": {
+    "timestamp": 1796472000000,
+    "close": 42266.05,
+    "ema9": 46453.98729278665,
+    "ema21": 50690.36614425401,
+    "ema200": 65140.713085116644,
+    "adx14": 53.0440707666319,
+    "return24h": -0.17361155917920434,
+    "macroBull": false,
+    "riskOn": false,
+    "riskOff": true,
+    "livePrice": 43233.99
+  },
+  "llmHealth": {
+    "checkedAt": "2026-12-05T16:02:29.137Z",
+    "ok": true,
+    "modelUsed": "gemini-4-neon",
+    "latencyMs": 0,
+    "detail": "Evaluasi live ETHUSDT (DOWNGRADE 1x) berhasil."
+  },
+  "universe": [
+    "ETHUSDT",
+    "SOLUSDT",
+    "ZECUSDT",
+    "XRPUSDT",
+    "BNBUSDT",
+    "NEARUSDT",
+    "HYPEUSDT",
+    "DOGEUSDT",
+    "NVDABUSDT",
+    "UNIUSDT",
+    "PEPEUSDT",
+    "SOXLBUSDT"
+  ],
+  "universeDiagnostics": [
+    {
+      "symbol": "ETHUSDT",
+      "lastPrice": 1321.5,
+      "change24hPct": -17.28,
+      "trend4h": "DOWNTREND",
+      "atr4hPct": 5.27,
+      "rvol4h": 3.98,
+      "rsVsBtcPct": 0.08,
+      "wyckoff4h": {
+        "status": "SIGNAL",
+        "directionBias": "short",
+        "passedChecks": [
+          "Volatilitas aman (ATR 5.27% ≤ 8%)",
+          "Range 45-bar padat (6.3 ATR ≤ 7)",
+          "Volume kuat (RVOL 3.98x ≥ 1.6x)",
+          "Tren 4H bearish (EMA9 < EMA21)",
+          "BTC Macro Bear (< 4H EMA200)",
+          "Breakdown sehat (-0.18 ATR ≤ 1.5)",
+          "Close strength bearish kuat (33% ≤ 35%)",
+          "Regime BTC/RS mendukung Short",
+          "Conviction 2/5 -> Base 2x"
+        ],
+        "failedChecks": []
+      },
+      "smc1hBear": {
+        "status": "WAIT",
+        "directionBias": "short",
+        "passedChecks": [
+          "Rezim Bear aktif (BTC < 4H EMA200 -> cari Short)",
+          "Body reclaim sehat (0.56 ATR < 1.6)",
+          "Bias 4H di bawah EMA21"
+        ],
+        "failedChecks": [
+          "Belum ada Sweep High 16 jam",
+          "Belum rejection di bawah sweep low / CS 24% > 40%"
+        ]
+      }
+    },
+    {
+      "symbol": "SOLUSDT",
+      "lastPrice": 55.77,
+      "change24hPct": -15.77,
+      "trend4h": "DOWNTREND",
+      "atr4hPct": 5.46,
+      "rvol4h": 1.81,
+      "rsVsBtcPct": 1.59,
+      "wyckoff4h": {
+        "status": "WAIT",
+        "directionBias": "short",
+        "passedChecks": [
+          "Volatilitas aman (ATR 5.46% ≤ 8%)",
+          "Volume kuat (RVOL 1.81x ≥ 1.6x)",
+          "Tren 4H bearish (EMA9 < EMA21)",
+          "BTC Macro Bear (< 4H EMA200)",
+          "Close strength bearish kuat (31% ≤ 35%)",
+          "Regime BTC/RS mendukung Short"
+        ],
+        "failedChecks": [
+          "Range 45-bar terlalu lebar (7.5 ATR > 7)",
+          "Close belum jebol Range Low ($52.00)"
+        ]
+      },
+      "smc1hBear": {
+        "status": "WAIT",
+        "directionBias": "short",
+        "passedChecks": [
+          "Rezim Bear aktif (BTC < 4H EMA200 -> cari Short)",
+          "Body reclaim sehat (0.42 ATR < 1.6)",
+          "Bias 4H di bawah EMA21"
+        ],
+        "failedChecks": [
+          "Belum ada Sweep High 16 jam",
+          "Belum rejection di bawah sweep low / CS 21% > 40%"
+        ]
+      }
+    },
+    {
+      "symbol": "ZECUSDT",
+      "lastPrice": 812.42,
+      "change24hPct": -13.51,
+      "trend4h": "SIDEWAYS",
+      "atr4hPct": 8.83,
+      "rvol4h": 1.31,
+      "rsVsBtcPct": 3.85,
+      "wyckoff4h": {
+        "status": "WAIT",
+        "directionBias": "long",
+        "passedChecks": [
+          "Range 45-bar padat (4.4 ATR ≤ 7)",
+          "Tren 4H bullish (EMA9 > EMA21)",
+          "Regime BTC/RS mendukung Long"
+        ],
+        "failedChecks": [
+          "Volatilitas ekstrem (ATR 8.83% > 8%)",
+          "Volume kurang (RVOL 1.31x < 1.6x)",
+          "Diblokir: BTC Macro Bear (< 4H EMA200) menolak Long counter-trend",
+          "Close belum tembus Range High ($984.18)",
+          "Close strength lemah (38% < 65%)"
+        ]
+      },
+      "smc1hBear": {
+        "status": "WAIT",
+        "directionBias": "short",
+        "passedChecks": [
+          "Rezim Bear aktif (BTC < 4H EMA200 -> cari Short)",
+          "Body reclaim sehat (0.10 ATR < 1.6)",
+          "Bias 4H di bawah EMA21"
+        ],
+        "failedChecks": [
+          "Belum ada Sweep High 16 jam",
+          "Belum rejection di bawah sweep low / CS 39% > 40%"
+        ]
+      }
+    },
+    {
+      "symbol": "XRPUSDT",
+      "lastPrice": 0.7291,
+      "change24hPct": -11.54,
+      "trend4h": "DOWNTREND",
+      "atr4hPct": 4.92,
+      "rvol4h": 2.32,
+      "rsVsBtcPct": 5.82,
+      "wyckoff4h": {
+        "status": "WAIT",
+        "directionBias": "short",
+        "passedChecks": [
+          "Volatilitas aman (ATR 4.92% ≤ 8%)",
+          "Volume kuat (RVOL 2.32x ≥ 1.6x)",
+          "Tren 4H bearish (EMA9 < EMA21)",
+          "BTC Macro Bear (< 4H EMA200)",
+          "Close strength bearish kuat (24% ≤ 35%)",
+          "Regime BTC/RS mendukung Short"
+        ],
+        "failedChecks": [
+          "Range 45-bar terlalu lebar (9.1 ATR > 7)",
+          "Close belum jebol Range Low ($0.6461)"
+        ]
+      },
+      "smc1hBear": {
+        "status": "WAIT",
+        "directionBias": "short",
+        "passedChecks": [
+          "Rezim Bear aktif (BTC < 4H EMA200 -> cari Short)",
+          "Body reclaim sehat (0.46 ATR < 1.6)",
+          "Bias 4H di bawah EMA21"
+        ],
+        "failedChecks": [
+          "Belum ada Sweep High 16 jam",
+          "Belum rejection di bawah sweep low / CS 27% > 40%"
+        ]
+      }
+    },
+    {
+      "symbol": "BNBUSDT",
+      "lastPrice": 422.96,
+      "change24hPct": -17.01,
+      "trend4h": "DOWNTREND",
+      "atr4hPct": 4.86,
+      "rvol4h": 1.89,
+      "rsVsBtcPct": 0.35,
+      "wyckoff4h": {
+        "status": "WAIT",
+        "directionBias": "short",
+        "passedChecks": [
+          "Volatilitas aman (ATR 4.86% ≤ 8%)",
+          "Volume kuat (RVOL 1.89x ≥ 1.6x)",
+          "Tren 4H bearish (EMA9 < EMA21)",
+          "BTC Macro Bear (< 4H EMA200)",
+          "Close strength bearish kuat (34% ≤ 35%)",
+          "Regime BTC/RS mendukung Short"
+        ],
+        "failedChecks": [
+          "Range 45-bar terlalu lebar (8.7 ATR > 7)",
+          "Close belum jebol Range Low ($398.65)"
+        ]
+      },
+      "smc1hBear": {
+        "status": "WAIT",
+        "directionBias": "short",
+        "passedChecks": [
+          "Rezim Bear aktif (BTC < 4H EMA200 -> cari Short)",
+          "Body reclaim sehat (0.53 ATR < 1.6)",
+          "Bias 4H di bawah EMA21"
+        ],
+        "failedChecks": [
+          "Belum ada Sweep High 16 jam",
+          "Belum rejection di bawah sweep low / CS 17% > 40%"
+        ]
+      }
+    },
+    {
+      "symbol": "NEARUSDT",
+      "lastPrice": 2.73,
+      "change24hPct": -19.91,
+      "trend4h": "DOWNTREND",
+      "atr4hPct": 7.94,
+      "rvol4h": 1.53,
+      "rsVsBtcPct": -2.55,
+      "wyckoff4h": {
+        "status": "WAIT",
+        "directionBias": "short",
+        "passedChecks": [
+          "Volatilitas aman (ATR 7.94% ≤ 8%)",
+          "Range 45-bar padat (4.4 ATR ≤ 7)",
+          "Tren 4H bearish (EMA9 < EMA21)",
+          "BTC Macro Bear (< 4H EMA200)",
+          "Breakdown sehat (-0.36 ATR ≤ 1.5)",
+          "Close strength bearish kuat (33% ≤ 35%)",
+          "Regime BTC/RS mendukung Short"
+        ],
+        "failedChecks": [
+          "Volume kurang (RVOL 1.53x < 1.6x)"
+        ]
+      },
+      "smc1hBear": {
+        "status": "WAIT",
+        "directionBias": "short",
+        "passedChecks": [
+          "Rezim Bear aktif (BTC < 4H EMA200 -> cari Short)",
+          "Body reclaim sehat (0.23 ATR < 1.6)",
+          "Bias 4H di bawah EMA21"
+        ],
+        "failedChecks": [
+          "Belum ada Sweep High 16 jam",
+          "Belum rejection di bawah sweep low / CS 36% > 40%"
+        ]
+      }
+    },
+    {
+      "symbol": "HYPEUSDT",
+      "lastPrice": 58.94,
+      "change24hPct": -9.02,
+      "trend4h": "DOWNTREND",
+      "atr4hPct": 6.08,
+      "rvol4h": 1.95,
+      "rsVsBtcPct": 8.34,
+      "wyckoff4h": {
+        "status": "WAIT",
+        "directionBias": "short",
+        "passedChecks": [
+          "Volatilitas aman (ATR 6.08% ≤ 8%)",
+          "Range 45-bar padat (4.9 ATR ≤ 7)",
+          "Volume kuat (RVOL 1.95x ≥ 1.6x)",
+          "Tren 4H bearish (EMA9 < EMA21)",
+          "BTC Macro Bear (< 4H EMA200)",
+          "Regime BTC/RS mendukung Short"
+        ],
+        "failedChecks": [
+          "Close belum jebol Range Low ($55.29)",
+          "Close strength kurang bearish (51% > 35%)"
+        ]
+      },
+      "smc1hBear": {
+        "status": "WAIT",
+        "directionBias": "short",
+        "passedChecks": [
+          "Rezim Bear aktif (BTC < 4H EMA200 -> cari Short)",
+          "Body reclaim sehat (0.38 ATR < 1.6)",
+          "Bias 4H di bawah EMA21"
+        ],
+        "failedChecks": [
+          "Belum ada Sweep High 16 jam",
+          "Belum rejection di bawah sweep low / CS 49% > 40%"
+        ]
+      }
+    },
+    {
+      "symbol": "DOGEUSDT",
+      "lastPrice": 0.04332,
+      "change24hPct": -22.73,
+      "trend4h": "DOWNTREND",
+      "atr4hPct": 5.9,
+      "rvol4h": 2.41,
+      "rsVsBtcPct": -5.37,
+      "wyckoff4h": {
+        "status": "WAIT",
+        "directionBias": "short",
+        "passedChecks": [
+          "Volatilitas aman (ATR 5.90% ≤ 8%)",
+          "Volume kuat (RVOL 2.41x ≥ 1.6x)",
+          "Tren 4H bearish (EMA9 < EMA21)",
+          "BTC Macro Bear (< 4H EMA200)",
+          "Breakdown sehat (-0.29 ATR ≤ 1.5)",
+          "Close strength bearish kuat (22% ≤ 35%)",
+          "Regime BTC/RS mendukung Short"
+        ],
+        "failedChecks": [
+          "Range 45-bar terlalu lebar (7.1 ATR > 7)"
+        ]
+      },
+      "smc1hBear": {
+        "status": "WAIT",
+        "directionBias": "short",
+        "passedChecks": [
+          "Rezim Bear aktif (BTC < 4H EMA200 -> cari Short)",
+          "Body reclaim sehat (0.69 ATR < 1.6)",
+          "Bias 4H di bawah EMA21"
+        ],
+        "failedChecks": [
+          "Belum ada Sweep High 16 jam",
+          "Belum rejection di bawah sweep low / CS 14% > 40%"
+        ]
+      }
+    },
+    {
+      "symbol": "NVDABUSDT",
+      "lastPrice": 132.86,
+      "change24hPct": -4.06,
+      "trend4h": "DOWNTREND",
+      "atr4hPct": 2.84,
+      "rvol4h": 0.65,
+      "rsVsBtcPct": 13.3,
+      "wyckoff4h": {
+        "status": "WAIT",
+        "directionBias": "short",
+        "passedChecks": [
+          "Volatilitas aman (ATR 2.84% ≤ 8%)",
+          "Tren 4H bearish (EMA9 < EMA21)",
+          "BTC Macro Bear (< 4H EMA200)",
+          "Regime BTC/RS mendukung Short"
+        ],
+        "failedChecks": [
+          "Range 45-bar terlalu lebar (7.8 ATR > 7)",
+          "Volume kurang (RVOL 0.65x < 1.6x)",
+          "Close belum jebol Range Low ($131.52)",
+          "Close strength kurang bearish (45% > 35%)"
+        ]
+      },
+      "smc1hBear": {
+        "status": "WAIT",
+        "directionBias": "short",
+        "passedChecks": [
+          "Rezim Bear aktif (BTC < 4H EMA200 -> cari Short)",
+          "Body reclaim sehat (0.41 ATR < 1.6)",
+          "Bias 4H di bawah EMA21"
+        ],
+        "failedChecks": [
+          "Belum ada Sweep High 16 jam",
+          "Belum rejection di bawah sweep low / CS 30% > 40%"
+        ]
+      }
+    },
+    {
+      "symbol": "UNIUSDT",
+      "lastPrice": 3.686,
+      "change24hPct": -14.26,
+      "trend4h": "DOWNTREND",
+      "atr4hPct": 6.35,
+      "rvol4h": 2.12,
+      "rsVsBtcPct": 3.1,
+      "wyckoff4h": {
+        "status": "WAIT",
+        "directionBias": "short",
+        "passedChecks": [
+          "Volatilitas aman (ATR 6.35% ≤ 8%)",
+          "Volume kuat (RVOL 2.12x ≥ 1.6x)",
+          "Tren 4H bearish (EMA9 < EMA21)",
+          "BTC Macro Bear (< 4H EMA200)",
+          "Close strength bearish kuat (29% ≤ 35%)",
+          "Regime BTC/RS mendukung Short"
+        ],
+        "failedChecks": [
+          "Range 45-bar terlalu lebar (7.3 ATR > 7)",
+          "Close belum jebol Range Low ($3.3740)"
+        ]
+      },
+      "smc1hBear": {
+        "status": "WAIT",
+        "directionBias": "short",
+        "passedChecks": [
+          "Rezim Bear aktif (BTC < 4H EMA200 -> cari Short)",
+          "Body reclaim sehat (0.58 ATR < 1.6)",
+          "Bias 4H di bawah EMA21"
+        ],
+        "failedChecks": [
+          "Belum ada Sweep High 16 jam",
+          "Belum rejection di bawah sweep low / CS 21% > 40%"
+        ]
+      }
+    },
+    {
+      "symbol": "PEPEUSDT",
+      "lastPrice": 0.00000295,
+      "change24hPct": -12.54,
+      "trend4h": "DOWNTREND",
+      "atr4hPct": 6.44,
+      "rvol4h": 2.17,
+      "rsVsBtcPct": 4.82,
+      "wyckoff4h": {
+        "status": "WAIT",
+        "directionBias": "short",
+        "passedChecks": [
+          "Volatilitas aman (ATR 6.44% ≤ 8%)",
+          "Volume kuat (RVOL 2.17x ≥ 1.6x)",
+          "Tren 4H bearish (EMA9 < EMA21)",
+          "BTC Macro Bear (< 4H EMA200)",
+          "Regime BTC/RS mendukung Short"
+        ],
+        "failedChecks": [
+          "Range 45-bar terlalu lebar (7.6 ATR > 7)",
+          "Close belum jebol Range Low ($0.0000)",
+          "Close strength kurang bearish (54% > 35%)"
+        ]
+      },
+      "smc1hBear": {
+        "status": "WAIT",
+        "directionBias": "short",
+        "passedChecks": [
+          "Rezim Bear aktif (BTC < 4H EMA200 -> cari Short)",
+          "Body reclaim sehat (0.36 ATR < 1.6)",
+          "Bias 4H di bawah EMA21",
+          "Terjadi Sweep High 16 jam"
+        ],
+        "failedChecks": [
+          "Belum rejection di bawah sweep low / CS 14% > 40%"
+        ]
+      }
+    },
+    {
+      "symbol": "SOXLBUSDT",
+      "lastPrice": 37.77,
+      "change24hPct": -1.52,
+      "trend4h": "DOWNTREND",
+      "atr4hPct": 7.91,
+      "rvol4h": 0.33,
+      "rsVsBtcPct": 15.84,
+      "wyckoff4h": {
+        "status": "WAIT",
+        "directionBias": "short",
+        "passedChecks": [
+          "Volatilitas aman (ATR 7.91% ≤ 8%)",
+          "Range 45-bar padat (4.9 ATR ≤ 7)",
+          "Tren 4H bearish (EMA9 < EMA21)",
+          "BTC Macro Bear (< 4H EMA200)",
+          "Close strength bearish kuat (29% ≤ 35%)",
+          "Regime BTC/RS mendukung Short"
+        ],
+        "failedChecks": [
+          "Volume kurang (RVOL 0.33x < 1.6x)",
+          "Close belum jebol Range Low ($35.44)"
+        ]
+      },
+      "smc1hBear": {
+        "status": "WAIT",
+        "directionBias": "short",
+        "passedChecks": [
+          "Rezim Bear aktif (BTC < 4H EMA200 -> cari Short)",
+          "Body reclaim sehat (0.24 ATR < 1.6)",
+          "Bias 4H di bawah EMA21"
+        ],
+        "failedChecks": [
+          "Belum ada Sweep High 16 jam",
+          "Belum rejection di bawah sweep low / CS 9% > 40%"
+        ]
+      }
+    }
+  ],
+  "agents": [
+    {
+      "agent": "wyckoff-4h",
+      "allocationShare": 0.7,
+      "equityUsd": 6722.87,
+      "freeCashUsd": 6722.87,
+      "pnlPct": -3.96,
+      "maxDrawdownPct": 4.05,
+      "openPositions": 0,
+      "pendingOrders": 0,
+      "closedTrades": 4,
+      "winRatePct": 0,
+      "profitFactor": 0,
+      "shadowAbComparison": {
+        "quantOnlyNetPnlUsd": -346,
+        "geminiAdjustedNetPnlUsd": -277.13,
+        "vetoCalibration": {
+          "totalEvaluated": 4,
+          "vetoCount": 0,
+          "vetoSavedR": 0,
+          "vetoMissedR": 0,
+          "downgradeCount": 2,
+          "downgradeNetDeltaR": 0,
+          "summary": "Belum cukup sampel kalibrasi A/B (gunakan penilaian objektif standar)."
+        }
+      },
+      "killSwitchActive": false,
+      "killSwitchReason": "DAILY_LOSS_LOCK: Rugi harian 2.50% >= 2% (cooldown 24j hingga 2026-12-04T23:32:19.977Z)"
+    },
+    {
+      "agent": "smc-1h-bear",
+      "allocationShare": 0.3,
+      "equityUsd": 2970.03,
+      "freeCashUsd": 2970.03,
+      "pnlPct": -1,
+      "maxDrawdownPct": 1,
+      "openPositions": 0,
+      "pendingOrders": 0,
+      "closedTrades": 1,
+      "winRatePct": 0,
+      "profitFactor": 0,
+      "shadowAbComparison": {
+        "quantOnlyNetPnlUsd": -29.97,
+        "geminiAdjustedNetPnlUsd": -29.97,
+        "vetoCalibration": {
+          "totalEvaluated": 1,
+          "vetoCount": 0,
+          "vetoSavedR": 0,
+          "vetoMissedR": 0,
+          "downgradeCount": 0,
+          "downgradeNetDeltaR": 0,
+          "summary": "Belum cukup sampel kalibrasi A/B (gunakan penilaian objektif standar)."
+        }
+      },
+      "killSwitchActive": false,
+      "killSwitchReason": null
+    }
+  ],
+  "openPositions": [],
+  "pendingOrders": [],
+  "recentTrades": [
+    {
+      "id": "tr-pos-wyckoff-4h-ETHUSDT-short-1796472000000",
+      "clientOrderId": "wyckoff-4h-ETHUSDT-1796472000000",
+      "agent": "wyckoff-4h",
+      "symbol": "ETHUSDT",
+      "side": "short",
+      "openedAt": "2026-12-05T16:00:00.000Z",
+      "closedAt": "2026-12-05T17:35:00.000Z",
+      "holdHours": 1.6,
+      "entryPrice": 1289.82,
+      "exitPrice": 1367.21,
+      "leverage": 1,
+      "partialTpEnabled": true,
+      "tp1Hit": false,
+      "pnlUsd": -33.78,
+      "rMultiple": -1,
+      "quantOnlyPnlUsd": -67.56,
+      "quantOnlyRMultiple": -1,
+      "geminiAction": "DOWNGRADE",
+      "feesUsd": 0.68,
+      "fundingUsd": 0,
+      "mfeR": 0.216,
+      "maeR": 1.023,
+      "closeReason": "Stop Loss Struktur/ATR"
+    },
+    {
+      "id": "tr-pos-wyckoff-4h-ETHUSDT-short-1796284800000",
+      "clientOrderId": "wyckoff-4h-ETHUSDT-1796284800000",
+      "agent": "wyckoff-4h",
+      "symbol": "ETHUSDT",
+      "side": "short",
+      "openedAt": "2026-12-03T14:00:00.000Z",
+      "closedAt": "2026-12-03T16:00:00.000Z",
+      "holdHours": 2,
+      "entryPrice": 1561.71,
+      "exitPrice": 1621.23,
+      "leverage": 2,
+      "partialTpEnabled": true,
+      "tp1Hit": false,
+      "pnlUsd": -69.3,
+      "rMultiple": -1,
+      "quantOnlyPnlUsd": -69.3,
+      "quantOnlyRMultiple": -1,
+      "geminiAction": "APPROVE",
+      "feesUsd": 2.15,
+      "fundingUsd": 0,
+      "mfeR": 0.14,
+      "maeR": 1.038,
+      "closeReason": "Stop Loss Struktur/ATR"
+    },
+    {
+      "id": "tr-pos-wyckoff-4h-SOLUSDT-short-1796284800000",
+      "clientOrderId": "wyckoff-4h-SOLUSDT-1796284800000",
+      "agent": "wyckoff-4h",
+      "symbol": "SOLUSDT",
+      "side": "short",
+      "openedAt": "2026-12-03T14:00:00.000Z",
+      "closedAt": "2026-12-03T16:00:00.000Z",
+      "holdHours": 2,
+      "entryPrice": 65.93,
+      "exitPrice": 68.63,
+      "leverage": 3,
+      "partialTpEnabled": true,
+      "tp1Hit": false,
+      "pnlUsd": -103.87,
+      "rMultiple": -0.999,
+      "quantOnlyPnlUsd": -103.87,
+      "quantOnlyRMultiple": -0.999,
+      "geminiAction": "APPROVE",
+      "feesUsd": 3.02,
+      "fundingUsd": 0,
+      "mfeR": 0.048,
+      "maeR": 1.099,
+      "closeReason": "Stop Loss Struktur/ATR"
+    },
+    {
+      "id": "tr-pos-wyckoff-4h-NEARUSDT-long-1796083200000",
+      "clientOrderId": "wyckoff-4h-NEARUSDT-1796083200000",
+      "agent": "wyckoff-4h",
+      "symbol": "NEARUSDT",
+      "side": "long",
+      "openedAt": "2026-12-01T04:10:00.000Z",
+      "closedAt": "2026-12-02T00:00:00.000Z",
+      "holdHours": 19.8,
+      "entryPrice": 3.296,
+      "exitPrice": 3.137,
+      "leverage": 2,
+      "partialTpEnabled": true,
+      "tp1Hit": false,
+      "pnlUsd": -70.18,
+      "rMultiple": -1.003,
+      "quantOnlyPnlUsd": -105.27,
+      "quantOnlyRMultiple": -1.003,
+      "geminiAction": "DOWNGRADE",
+      "feesUsd": 1.66,
+      "fundingUsd": 0.28,
+      "mfeR": 0.383,
+      "maeR": 1.011,
+      "closeReason": "Stop Loss Struktur/ATR"
+    },
+    {
+      "id": "tr-pos-smc-1h-bear-ZECUSDT-short-1795644000000",
+      "clientOrderId": "smc-1h-bear-ZECUSDT-1795644000000",
+      "agent": "smc-1h-bear",
+      "symbol": "ZECUSDT",
+      "side": "short",
+      "openedAt": "2026-11-25T23:10:00.000Z",
+      "closedAt": "2026-11-26T00:15:00.000Z",
+      "holdHours": 1.1,
+      "entryPrice": 757.61,
+      "exitPrice": 783.47,
+      "leverage": 2,
+      "partialTpEnabled": true,
+      "tp1Hit": false,
+      "pnlUsd": -29.97,
+      "rMultiple": -1,
+      "quantOnlyPnlUsd": -29.97,
+      "quantOnlyRMultiple": -1,
+      "geminiAction": "APPROVE",
+      "feesUsd": 1.03,
+      "fundingUsd": 0,
+      "mfeR": 0,
+      "maeR": 1.214,
+      "closeReason": "Stop Loss Struktur/ATR"
+    }
+  ]
+}

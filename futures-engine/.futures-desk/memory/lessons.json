@@ -1,0 +1,41 @@
+{
+  "updatedAt": "2026-11-29T14:01:57.149Z",
+  "maxLessons": 10,
+  "lessons": [
+    {
+      "id": "seed-1-macro-blackout",
+      "lesson": "Turunkan leverage minimal 1 tingkat jika jadwal rilis FOMC, CPI, atau NFP kurang dari 12 jam.",
+      "evidence": "Volatilitas rilis makro AS sering memicu wick dua arah yang menyapu SL ketat dalam hitungan menit.",
+      "addedAt": "2026-11-29T14:01:57.149Z",
+      "confidence": "HIGH"
+    },
+    {
+      "id": "seed-2-correlation-cluster",
+      "lesson": "Lakukan DOWNGRADE leverage jika portofolio sudah memegang >= 2 posisi terbuka di arah yang sama pada altcoin berkorelasi tinggi.",
+      "evidence": "Altcoin major (SOL, SUI, DOGE, ADA, LINK) memiliki korelasi >0.80 saat BTC bergerak tajam.",
+      "addedAt": "2026-11-29T14:01:57.149Z",
+      "confidence": "HIGH"
+    },
+    {
+      "id": "seed-3-no-fud-overveto",
+      "lesson": "Jangan mem-VETO setup Wyckoff Short dengan RVOL >= 2.5x hanya karena narasi berita umum masih tampak netral/optimis.",
+      "evidence": "Backtest 3 tahun menunjukkan breakdown bervolume tinggi (Skor 4-5) memiliki Profit Factor 1.67 dan Win Rate 60.1%.",
+      "addedAt": "2026-11-29T14:01:57.149Z",
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "lesson-4-macro-bear-countertrend",
+      "lesson": "Lakukan DOWNGRADE leverage pada setiap setup Long jika harga BTC berada di bawah EMA200 meskipun indikator jangka pendek berstatus riskOn.",
+      "evidence": "BTC konsisten tertahan di bawah EMA200 (59,092 vs EMA200 68,962; diskon -14.3%), menandakan struktur makro bearish yang dominan.",
+      "addedAt": "2026-11-29T14:01:57.149Z",
+      "confidence": "HIGH"
+    },
+    {
+      "id": "lesson-5-low-adx-privacy-chop",
+      "lesson": "Lakukan DOWNGRADE atau VETO pada setup SMC-1H-Bear di altcoin beranomali/privacy (seperti ZEC) ketika ADX14 BTC berada di bawah 20.",
+      "evidence": "Trade ZECUSDT Short saat BTC ADX 19.68 langsung menyentuh SL dalam 1.1 jam dengan MFE 0.00R dan MAE 1.214R (nol tindak lanjut tren).",
+      "addedAt": "2026-11-29T14:01:57.149Z",
+      "confidence": "MEDIUM"
+    }
+  ]
+}

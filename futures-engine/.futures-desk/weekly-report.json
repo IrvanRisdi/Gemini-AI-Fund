@@ -1,0 +1,102 @@
+{
+  "generatedAt": "2026-11-29T14:00:31.572Z",
+  "dateWib": "2026-11-29",
+  "totalEquityUsd": 9970.03,
+  "totalPnlPct": -0.3,
+  "agentStats": [
+    {
+      "agent": "wyckoff-4h",
+      "label": "Wyckoff-4H (Core)",
+      "allocationPct": 70,
+      "equityUsd": 7000,
+      "startEquityUsd": 7000,
+      "pnlPct": 0,
+      "weeklyTrades": 0,
+      "totalTrades": 0,
+      "winRatePct": 0,
+      "profitFactor": 0,
+      "avgMfeR": 0,
+      "avgMaeR": 0,
+      "quantOnlyPnlUsd": 0,
+      "geminiPnlUsd": 0,
+      "vetoSummary": "Belum cukup sampel kalibrasi A/B (gunakan penilaian objektif standar).",
+      "alphaDecay": false
+    },
+    {
+      "agent": "smc-1h-bear",
+      "label": "SMC-1H-Bear (Booster)",
+      "allocationPct": 30,
+      "equityUsd": 2970.03,
+      "startEquityUsd": 3000,
+      "pnlPct": -1,
+      "weeklyTrades": 1,
+      "totalTrades": 1,
+      "winRatePct": 0,
+      "profitFactor": 0,
+      "avgMfeR": 0,
+      "avgMaeR": 1.21,
+      "quantOnlyPnlUsd": -29.97,
+      "geminiPnlUsd": -29.97,
+      "vetoSummary": "Belum cukup sampel kalibrasi A/B (gunakan penilaian objektif standar).",
+      "alphaDecay": false
+    }
+  ],
+  "headline": "Audit Mingguan: Aktivitas Minim di Rezim Choppy Bearish (ADX 19.68), 1 Loss Langsung pada ZECUSDT Short (-0.30% Total Ekuitas)",
+  "keyFindings": [
+    "Wyckoff-4H (Core, alokasi 70%) tidak mengeksekusi transaksi (0 trade), menjaga modal tetap utuh ($7,000) di tengah kondisi pasar risk-off bervolatilitas rendah (BTC ADX 19.68, di bawah EMA9/21/200).",
+    "SMC-1H-Bear (Booster, alokasi 30%) mencatat 1 trade pada ZECUSDT Short yang berakhir loss -1R (-$29.97) hanya dalam waktu 1.1 jam.",
+    "Distribusi MFE/MAE pada ZECUSDT menunjukkan MFE 0.00R dan MAE 1.214R. MFE 0R mengindikasikan harga langsung bergerak berlawanan arah sesaat setelah entry (false breakdown / liquidity sweep di pasar choppy).",
+    "Kinerja Shadow A/B identik (quant_only -$29.97 vs gemini_adjusted -$29.97) karena satu-satunya sinyal yang muncul diberi status APPROVE."
+  ],
+  "vetoAssessment": "Belum ada intervensi VETO maupun DOWNGRADE minggu ini (0 VETO, 0 DOWNGRADE dari 1 sampel evaluasi). Namun, persetujuan (APPROVE) penuh pada ZECUSDT Short di saat ADX BTC lemah (19.68) menghasilkan loss instan (MFE 0R, hold 1.1 jam). Ke depannya, agen pre-trade perlu menerapkan DOWNGRADE pada setup breakout/breakdown 1H ketika kekuatan tren makro BTC berada di bawah ambang batas (ADX < 20) atau pad",
+  "recommendedLessons": [
+    {
+      "id": "seed-1-macro-blackout",
+      "lesson": "Turunkan leverage minimal 1 tingkat jika jadwal rilis FOMC, CPI, atau NFP kurang dari 12 jam.",
+      "evidence": "Volatilitas rilis makro AS sering memicu wick dua arah yang menyapu SL ketat dalam hitungan menit.",
+      "addedAt": "2026-11-29T14:01:57.149Z",
+      "confidence": "HIGH"
+    },
+    {
+      "id": "seed-2-correlation-cluster",
+      "lesson": "Lakukan DOWNGRADE leverage jika portofolio sudah memegang >= 2 posisi terbuka di arah yang sama pada altcoin berkorelasi tinggi.",
+      "evidence": "Altcoin major (SOL, SUI, DOGE, ADA, LINK) memiliki korelasi >0.80 saat BTC bergerak tajam.",
+      "addedAt": "2026-11-29T14:01:57.149Z",
+      "confidence": "HIGH"
+    },
+    {
+      "id": "seed-3-no-fud-overveto",
+      "lesson": "Jangan mem-VETO setup Wyckoff Short dengan RVOL >= 2.5x hanya karena narasi berita umum masih tampak netral/optimis.",
+      "evidence": "Backtest 3 tahun menunjukkan breakdown bervolume tinggi (Skor 4-5) memiliki Profit Factor 1.67 dan Win Rate 60.1%.",
+      "addedAt": "2026-11-29T14:01:57.149Z",
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "lesson-4-macro-bear-countertrend",
+      "lesson": "Lakukan DOWNGRADE leverage pada setiap setup Long jika harga BTC berada di bawah EMA200 meskipun indikator jangka pendek berstatus riskOn.",
+      "evidence": "BTC konsisten tertahan di bawah EMA200 (59,092 vs EMA200 68,962; diskon -14.3%), menandakan struktur makro bearish yang dominan.",
+      "addedAt": "2026-11-29T14:01:57.149Z",
+      "confidence": "HIGH"
+    },
+    {
+      "id": "lesson-5-low-adx-privacy-chop",
+      "lesson": "Lakukan DOWNGRADE atau VETO pada setup SMC-1H-Bear di altcoin beranomali/privacy (seperti ZEC) ketika ADX14 BTC berada di bawah 20.",
+      "evidence": "Trade ZECUSDT Short saat BTC ADX 19.68 langsung menyentuh SL dalam 1.1 jam dengan MFE 0.00R dan MAE 1.214R (nol tindak lanjut tren).",
+      "addedAt": "2026-11-29T14:01:57.149Z",
+      "confidence": "MEDIUM"
+    }
+  ],
+  "modelUsed": "gemini-4-argon",
+  "telegramHtml": "📊 <b>LAPORAN MINGGUAN FUTURES ENGINE</b>\n📅 Tanggal: <b>2026-11-29 WIB</b>  |  🧠 Audit AI: <code>gemini-4-argon</code>\n\n💡 <b>Intisari Audit Minggu Ini:</b>\nAudit Mingguan: Aktivitas Minim di Rezim Choppy Bearish (ADX 19.68), 1 Loss Langsung pada ZECUSDT Short (-0.30% Total Ekuitas)\n\n💼 <b>Portofolio Paper Futures (Isolated 1x–3x):</b>\n• Total Ekuitas: <b>$9,970.03</b> (-0.30%)\n• Kompas Pasar: BTC $59,092 · Rezim 4H EMA200: <b>BEAR (Core + SMC-1H Aktif)</b>\n\n🤖 <b>Kinerja 2 Agen &amp; Kalibrasi Shadow A/B:</b>\n• <b>Wyckoff-4H (Core)</b> (70%): <b>$7,000.00</b> (+0.00%)\n   ↳ Minggu ini: 0 trade · Total: 0 (WR 0% · PF 0)\n   ↳ MFE/MAE: +0R / -0R · A/B Gemini vs Quant: +$0.00\n• <b>SMC-1H-Bear (Booster)</b> (30%): <b>$2,970.03</b> (-1.00%)\n   ↳ Minggu ini: 1 trade · Total: 1 (WR 0% · PF 0)\n   ↳ MFE/MAE: +0R / -1.21R · A/B Gemini vs Quant: +$0.00\n\n🔍 <b>Temuan Forensik (Gemini 4 Carbon):</b>\n1. Wyckoff-4H (Core, alokasi 70%) tidak mengeksekusi transaksi (0 trade), menjaga modal tetap utuh ($7,000) di tengah kondisi pasar risk-off bervolatilitas rendah (BTC ADX 19.68, di bawah EMA9/21/200).\n2. SMC-1H-Bear (Booster, alokasi 30%) mencatat 1 trade pada ZECUSDT Short yang berakhir loss -1R (-$29.97) hanya dalam waktu 1.1 jam.\n3. Distribusi MFE/MAE pada ZECUSDT menunjukkan MFE 0.00R dan MAE 1.214R. MFE 0R mengindikasikan harga langsung bergerak berlawanan arah sesaat setelah entry (false breakdown / liquidity sweep di pasar choppy).\n4. Kinerja Shadow A/B identik (quant_only -$29.97 vs gemini_adjusted -$29.97) karena satu-satunya sinyal yang muncul diberi status APPROVE.\n\n🛡️ <b>Evaluasi Veto &amp; Conviction:</b>\nBelum ada intervensi VETO maupun DOWNGRADE minggu ini (0 VETO, 0 DOWNGRADE dari 1 sampel evaluasi). Namun, persetujuan (APPROVE) penuh pada ZECUSDT Short di saat ADX BTC lemah (19.68) menghasilkan loss instan (MFE 0R, hold 1.1 jam). Ke depannya, agen pre-trade perlu menerapkan DOWNGRADE pada setup breakout/breakdown 1H ketika kekuatan tren makro BTC berada di bawah ambang batas (ADX &lt; 20) atau pad\n\n🧠 <b>Memori Terdistilasi (lessons.json — Aktif Minggu Depan):</b>\n1. Turunkan leverage minimal 1 tingkat jika jadwal rilis FOMC, CPI, atau NFP kurang dari 12 jam.\n2. Lakukan DOWNGRADE leverage jika portofolio sudah memegang &gt;= 2 posisi terbuka di arah yang sama pada altcoin berkorelasi tinggi.\n3. Jangan mem-VETO setup Wyckoff Short dengan RVOL &gt;= 2.5x hanya karena narasi berita umum masih tampak netral/optimis.\n4. Lakukan DOWNGRADE leverage pada setiap setup Long jika harga BTC berada di bawah EMA200 meskipun indikator jangka pendek berstatus riskOn.\n5. Lakukan DOWNGRADE atau VETO pada setup SMC-1H-Bear di altcoin beranomali/privacy (seperti ZEC) ketika ADX14 BTC berada di bawah 20.",
+  "plainText": "LAPORAN MINGGUAN FUTURES ENGINE — 2026-11-29 WIB\nModel Audit: gemini-4-argon\nIntisari: Audit Mingguan: Aktivitas Minim di Rezim Choppy Bearish (ADX 19.68), 1 Loss Langsung pada ZECUSDT Short (-0.30% Total Ekuitas)\nTotal Ekuitas: $9,970.03 (-0.30%)\n\nKinerja Agen:\n- Wyckoff-4H (Core): $7,000.00 (+0.00%) | 0 trade | WR 0% | PF 0\n- SMC-1H-Bear (Booster): $2,970.03 (-1.00%) | 1 trade | WR 0% | PF 0\n\nTemuan Forensik:\n1. Wyckoff-4H (Core, alokasi 70%) tidak mengeksekusi transaksi (0 trade), menjaga modal tetap utuh ($7,000) di tengah kondisi pasar risk-off bervolatilitas rendah (BTC ADX 19.68, di bawah EMA9/21/200).\n2. SMC-1H-Bear (Booster, alokasi 30%) mencatat 1 trade pada ZECUSDT Short yang berakhir loss -1R (-$29.97) hanya dalam waktu 1.1 jam.\n3. Distribusi MFE/MAE pada ZECUSDT menunjukkan MFE 0.00R dan MAE 1.214R. MFE 0R mengindikasikan harga langsung bergerak berlawanan arah sesaat setelah entry (false breakdown / liquidity sweep di pasar choppy).\n4. Kinerja Shadow A/B identik (quant_only -$29.97 vs gemini_adjusted -$29.97) karena satu-satunya sinyal yang muncul diberi status APPROVE.\n\nEvaluasi Veto: Belum ada intervensi VETO maupun DOWNGRADE minggu ini (0 VETO, 0 DOWNGRADE dari 1 sampel evaluasi). Namun, persetujuan (APPROVE) penuh pada ZECUSDT Short di saat ADX BTC lemah (19.68) menghasilkan loss instan (MFE 0R, hold 1.1 jam). Ke depannya, agen pre-trade perlu menerapkan DOWNGRADE pada setup breakout/breakdown 1H ketika kekuatan tren makro BTC berada di bawah ambang batas (ADX < 20) atau pad\n\nLessons Aktif:\n1. Turunkan leverage minimal 1 tingkat jika jadwal rilis FOMC, CPI, atau NFP kurang dari 12 jam.\n2. Lakukan DOWNGRADE leverage jika portofolio sudah memegang >= 2 posisi terbuka di arah yang sama pada altcoin berkorelasi tinggi.\n3. Jangan mem-VETO setup Wyckoff Short dengan RVOL >= 2.5x hanya karena narasi berita umum masih tampak netral/optimis.\n4. Lakukan DOWNGRADE leverage pada setiap setup Long jika harga BTC berada di bawah EMA200 meskipun indikator jangka pendek berstatus riskOn.\n5. Lakukan DOWNGRADE atau VETO pada setup SMC-1H-Bear di altcoin beranomali/privacy (seperti ZEC) ketika ADX14 BTC berada di bawah 20.",
+  "telegramDelivery": {
+    "delivered": true,
+    "deliveredTo": [
+      "Telegram (@NusaQuantBot -> chat_id: 944112243)"
+    ],
+    "tokenConfigured": true,
+    "chatIdConfigured": true,
+    "botUsername": "@NusaQuantBot",
+    "diagnostic": "Terkirim ke Telegram (@NusaQuantBot -> chat_id: 944112243)"
+  }
+}
