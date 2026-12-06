@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "source": "asymmetry-screen",
+  "reportDate": "2026-12-06",
+  "generatedAt": "2026-12-06T00:00:50.244Z",
+  "headline": "Screen otomatis: SKY, JUP, LDO",
+  "btcFilter": {
+    "greenAbove": 66520,
+    "redBelow": 66520
+  },
+  "assets": [
+    {
+      "ticker": "SKY",
+      "name": "Sky",
+      "score": 8,
+      "verdict": "Finalis screen otomatis · akumulasi pullback defensif (tren harian korektif)",
+      "thesis": "MC/HR 7.3x · holder revenue 137 jt USD/thn (+103% 30h) · harga 30h -32%",
+      "invalidation": "Close harian di bawah 0.03566 atau keluar dari shortlist screen",
+      "setups": [
+        {
+          "name": "A · Pullback (draf otomatis)",
+          "kind": "pullback",
+          "primary": true,
+          "entry": [
+            0.039069225,
+            0.0411255
+          ],
+          "stop": 0.035657,
+          "targets": [
+            0.05280498645937814,
+            0.05872,
+            0.06
+          ]
+        }
+      ]
+    },
+    {
+      "ticker": "JUP",
+      "name": "Jupiter",
+      "score": 7,
+      "verdict": "Finalis screen otomatis · akumulasi pullback defensif (tren harian korektif)",
+      "thesis": "MC/HR 12.6x · holder revenue 51 jt USD/thn (+159% 30h) · harga 30h -20%",
+      "invalidation": "Close harian di bawah 0.1579 atau keluar dari shortlist screen",
+      "setups": [
+        {
+          "name": "A · Pullback (draf otomatis)",
+          "kind": "pullback",
+          "primary": true,
+          "entry": [
+            0.17427274999999998,
+            0.183445
+          ],
+          "stop": 0.15792596604999998,
+          "targets": [
+            0.1995,
+            0.2002,
+            0.23779501373751255
+          ]
+        }
+      ]
+    },
+    {
+      "ticker": "LDO",
+      "name": "Lido DAO",
+      "score": 6.6,
+      "verdict": "Finalis screen otomatis · akumulasi pullback defensif (tren harian korektif)",
+      "thesis": "MC/HR 6.8x · holder revenue 22 jt USD/thn (— 30h) · harga 30h -43%",
+      "invalidation": "Close harian di bawah 0.1512 atau keluar dari shortlist screen",
+      "setups": [
+        {
+          "name": "A · Pullback (draf otomatis)",
+          "kind": "pullback",
+          "primary": true,
+          "entry": [
+            0.16687225,
+            0.175655
+          ],
+          "stop": 0.15121963295,
+          "targets": [
+            0.22769703801173524,
+            0.2503,
+            0.3005
+          ]
+        }
+      ]
+    }
+  ]
+}
