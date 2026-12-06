@@ -1,0 +1,108 @@
+{
+  "generatedAt": "2026-12-06T14:00:31.555Z",
+  "dateWib": "2026-12-06",
+  "totalEquityUsd": 9677.8,
+  "totalPnlPct": -3.22,
+  "agentStats": [
+    {
+      "agent": "wyckoff-4h",
+      "label": "Wyckoff-4H (Core)",
+      "allocationPct": 70,
+      "equityUsd": 6722.87,
+      "startEquityUsd": 7000,
+      "pnlPct": -3.96,
+      "weeklyTrades": 4,
+      "totalTrades": 4,
+      "winRatePct": 0,
+      "profitFactor": 0,
+      "avgMfeR": 0.2,
+      "avgMaeR": 1.04,
+      "quantOnlyPnlUsd": -346,
+      "geminiPnlUsd": -277.13,
+      "vetoSummary": "Belum cukup sampel kalibrasi A/B (gunakan penilaian objektif standar).",
+      "alphaDecay": false
+    },
+    {
+      "agent": "smc-1h-bear",
+      "label": "SMC-1H-Bear (Booster)",
+      "allocationPct": 30,
+      "equityUsd": 2954.93,
+      "startEquityUsd": 3000,
+      "pnlPct": -1.5,
+      "weeklyTrades": 1,
+      "totalTrades": 2,
+      "winRatePct": 0,
+      "profitFactor": 0,
+      "avgMfeR": 0.13,
+      "avgMaeR": 1.11,
+      "quantOnlyPnlUsd": -59.69,
+      "geminiPnlUsd": -44.83,
+      "vetoSummary": "Belum cukup sampel kalibrasi A/B (gunakan penilaian objektif standar).",
+      "alphaDecay": false
+    }
+  ],
+  "headline": "Audit Mingguan: Win Rate 0% Akibat Short Squeeze di Fase Rebound BTC ADX Ekstrem, Namun DOWNGRADE Menghemat $83.73",
+  "keyFindings": [
+    "Kegagalan Struktur Short Cepat: 5 dari 6 total posisi adalah Short (ETH, SOL, ZEC) yang tersapu SL dalam waktu singkat (rata-rata hold time 1.1 hingga 7.2 jam) dengan MFE sangat rendah (rata-rata Wyckoff 0.20R, SMC 0.13R). Ini terjadi karena membuka posisi Short tepat saat BTC me",
+    "Kegagalan Counter-Trend Long di Rezim Risk-Off: Posisi NEARUSDT Long bertahan 19.8 jam namun gagal mencapai TP1 (MFE hanya 0.383R) dan berakhir SL (-1.003R), membuktikan lemahnya tindak lanjut beli ketika BTC berada jauh di bawah EMA200 (44,983 vs 64,126) dan berstatus riskOff.",
+    "Efisiensi Mitigasi Risiko Gemini: Di tengah kondisi pasar whipsaw dengan Win Rate 0% di kedua agen, intervensi DOWNGRADE berhasil menekan drawdown portofolio dari potensi kerugian -$405.69 (Quant-Only) menjadi -$321.96 (Gemini-Adjusted)."
+  ],
+  "vetoAssessment": "Sangat positif. Meskipun belum ada keputusan VETO penuh minggu ini (0 veto), 3 keputusan DOWNGRADE (pada NEARUSDT Long, ETHUSDT Short, dan SOLUSDT Short) bekerja sangat akurat karena 100% trade tersebut berakhir di Stop Loss (-1R). Kebijakan pemangkasan risiko/leverage ini secara langsung menyelamatkan ekuitas sebesar $83.73 ($68.87 pada Wyckoff-4H dan $14.86 pada SMC-1H-Bear) tanpa membuang poten",
+  "recommendedLessons": [
+    {
+      "id": "seed-1-macro-blackout",
+      "lesson": "Turunkan leverage minimal 1 tingkat jika jadwal rilis FOMC, CPI, atau NFP kurang dari 12 jam.",
+      "evidence": "Volatilitas rilis makro AS sering memicu wick dua arah yang menyapu SL ketat dalam hitungan menit.",
+      "addedAt": "2026-12-06T14:02:02.729Z",
+      "confidence": "HIGH"
+    },
+    {
+      "id": "seed-2-correlation-cluster",
+      "lesson": "Lakukan DOWNGRADE leverage jika portofolio sudah memegang >= 2 posisi terbuka di arah yang sama pada altcoin berkorelasi tinggi.",
+      "evidence": "Altcoin major (SOL, ETH, NEAR) bergerak serempak dan menyentuh SL beruntun saat BTC berbalik arah jangka pendek.",
+      "addedAt": "2026-12-06T14:02:02.729Z",
+      "confidence": "HIGH"
+    },
+    {
+      "id": "seed-3-no-fud-overveto",
+      "lesson": "Jangan mem-VETO setup Wyckoff Short dengan RVOL >= 2.5x hanya karena narasi berita umum masih tampak netral/optimis.",
+      "evidence": "Backtest 3 tahun menunjukkan breakdown bervolume tinggi (Skor 4-5) memiliki Profit Factor 1.67 dan Win Rate 60.1%.",
+      "addedAt": "2026-12-06T14:02:02.729Z",
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "lesson-4-macro-bear-countertrend",
+      "lesson": "Lakukan DOWNGRADE leverage atau VETO pada setiap setup Long jika harga BTC berada di bawah EMA200 dan berstatus riskOff.",
+      "evidence": "NEARUSDT Long gagal berkembang (MFE 0.383R, berakhir -1.003R setelah 19.8 jam) saat BTC berada 29.8% di bawah EMA200 (44,983 vs 64,126).",
+      "addedAt": "2026-12-06T14:02:02.729Z",
+      "confidence": "HIGH"
+    },
+    {
+      "id": "lesson-5-low-adx-privacy-chop",
+      "lesson": "Lakukan DOWNGRADE atau VETO pada setup SMC-1H-Bear di altcoin beranomali/privacy (seperti ZEC) ketika ADX14 BTC berada di bawah 20.",
+      "evidence": "Trade ZECUSDT Short langsung menyentuh SL dalam 1.1 jam dengan MFE 0.00R dan MAE 1.214R (nol tindak lanjut tren).",
+      "addedAt": "2026-12-06T14:02:02.729Z",
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "lesson-6-overextended-bear-rebound",
+      "lesson": "Lakukan DOWNGRADE pada setup Short baru jika ADX14 BTC > 50 namun harga live BTC memantul naik di atas EMA9 dengan return 24 jam > +3%.",
+      "evidence": "4 trade Short (ETH, SOL) pada minggu ini langsung terkena SL dalam 1.6 - 7.2 jam dengan MFE maksimal hanya 0.26R akibat terjebak relief bounce BTC (+3.48% 24h, live price 46,718 > EMA9 44,862) di fase tren jenuh (ADX 56.",
+      "addedAt": "2026-12-06T14:02:02.729Z",
+      "confidence": "HIGH"
+    }
+  ],
+  "modelUsed": "gemini-4-argon",
+  "telegramHtml": "📊 <b>LAPORAN MINGGUAN FUTURES ENGINE</b>\n📅 Tanggal: <b>2026-12-06 WIB</b>  |  🧠 Audit AI: <code>gemini-4-argon</code>\n\n💡 <b>Intisari Audit Minggu Ini:</b>\nAudit Mingguan: Win Rate 0% Akibat Short Squeeze di Fase Rebound BTC ADX Ekstrem, Namun DOWNGRADE Menghemat $83.73\n\n💼 <b>Portofolio Paper Futures (Isolated 1x–3x):</b>\n• Total Ekuitas: <b>$9,677.80</b> (-3.22%)\n• Kompas Pasar: BTC $44,984 · Rezim 4H EMA200: <b>BEAR (Core + SMC-1H Aktif)</b>\n\n🤖 <b>Kinerja 2 Agen &amp; Kalibrasi Shadow A/B:</b>\n• <b>Wyckoff-4H (Core)</b> (70%): <b>$6,722.87</b> (-3.96%)\n   ↳ Minggu ini: 4 trade · Total: 4 (WR 0% · PF 0)\n   ↳ MFE/MAE: +0.2R / -1.04R · A/B Gemini vs Quant: +$68.87\n• <b>SMC-1H-Bear (Booster)</b> (30%): <b>$2,954.93</b> (-1.50%)\n   ↳ Minggu ini: 1 trade · Total: 2 (WR 0% · PF 0)\n   ↳ MFE/MAE: +0.13R / -1.11R · A/B Gemini vs Quant: +$14.86\n\n🔍 <b>Temuan Forensik (Gemini 4 Carbon):</b>\n1. Kegagalan Struktur Short Cepat: 5 dari 6 total posisi adalah Short (ETH, SOL, ZEC) yang tersapu SL dalam waktu singkat (rata-rata hold time 1.1 hingga 7.2 jam) dengan MFE sangat rendah (rata-rata Wyckoff 0.20R, SMC 0.13R). Ini terjadi karena membuka posisi Short tepat saat BTC me\n2. Kegagalan Counter-Trend Long di Rezim Risk-Off: Posisi NEARUSDT Long bertahan 19.8 jam namun gagal mencapai TP1 (MFE hanya 0.383R) dan berakhir SL (-1.003R), membuktikan lemahnya tindak lanjut beli ketika BTC berada jauh di bawah EMA200 (44,983 vs 64,126) dan berstatus riskOff.\n3. Efisiensi Mitigasi Risiko Gemini: Di tengah kondisi pasar whipsaw dengan Win Rate 0% di kedua agen, intervensi DOWNGRADE berhasil menekan drawdown portofolio dari potensi kerugian -$405.69 (Quant-Only) menjadi -$321.96 (Gemini-Adjusted).\n\n🛡️ <b>Evaluasi Veto &amp; Conviction:</b>\nSangat positif. Meskipun belum ada keputusan VETO penuh minggu ini (0 veto), 3 keputusan DOWNGRADE (pada NEARUSDT Long, ETHUSDT Short, dan SOLUSDT Short) bekerja sangat akurat karena 100% trade tersebut berakhir di Stop Loss (-1R). Kebijakan pemangkasan risiko/leverage ini secara langsung menyelamatkan ekuitas sebesar $83.73 ($68.87 pada Wyckoff-4H dan $14.86 pada SMC-1H-Bear) tanpa membuang poten\n\n🧠 <b>Memori Terdistilasi (lessons.json — Aktif Minggu Depan):</b>\n1. Turunkan leverage minimal 1 tingkat jika jadwal rilis FOMC, CPI, atau NFP kurang dari 12 jam.\n2. Lakukan DOWNGRADE leverage jika portofolio sudah memegang &gt;= 2 posisi terbuka di arah yang sama pada altcoin berkorelasi tinggi.\n3. Jangan mem-VETO setup Wyckoff Short dengan RVOL &gt;= 2.5x hanya karena narasi berita umum masih tampak netral/optimis.\n4. Lakukan DOWNGRADE leverage atau VETO pada setiap setup Long jika harga BTC berada di bawah EMA200 dan berstatus riskOff.\n5. Lakukan DOWNGRADE atau VETO pada setup SMC-1H-Bear di altcoin beranomali/privacy (seperti ZEC) ketika ADX14 BTC berada di bawah 20.",
+  "plainText": "LAPORAN MINGGUAN FUTURES ENGINE — 2026-12-06 WIB\nModel Audit: gemini-4-argon\nIntisari: Audit Mingguan: Win Rate 0% Akibat Short Squeeze di Fase Rebound BTC ADX Ekstrem, Namun DOWNGRADE Menghemat $83.73\nTotal Ekuitas: $9,677.80 (-3.22%)\n\nKinerja Agen:\n- Wyckoff-4H (Core): $6,722.87 (-3.96%) | 4 trade | WR 0% | PF 0\n- SMC-1H-Bear (Booster): $2,954.93 (-1.50%) | 2 trade | WR 0% | PF 0\n\nTemuan Forensik:\n1. Kegagalan Struktur Short Cepat: 5 dari 6 total posisi adalah Short (ETH, SOL, ZEC) yang tersapu SL dalam waktu singkat (rata-rata hold time 1.1 hingga 7.2 jam) dengan MFE sangat rendah (rata-rata Wyckoff 0.20R, SMC 0.13R). Ini terjadi karena membuka posisi Short tepat saat BTC me\n2. Kegagalan Counter-Trend Long di Rezim Risk-Off: Posisi NEARUSDT Long bertahan 19.8 jam namun gagal mencapai TP1 (MFE hanya 0.383R) dan berakhir SL (-1.003R), membuktikan lemahnya tindak lanjut beli ketika BTC berada jauh di bawah EMA200 (44,983 vs 64,126) dan berstatus riskOff.\n3. Efisiensi Mitigasi Risiko Gemini: Di tengah kondisi pasar whipsaw dengan Win Rate 0% di kedua agen, intervensi DOWNGRADE berhasil menekan drawdown portofolio dari potensi kerugian -$405.69 (Quant-Only) menjadi -$321.96 (Gemini-Adjusted).\n\nEvaluasi Veto: Sangat positif. Meskipun belum ada keputusan VETO penuh minggu ini (0 veto), 3 keputusan DOWNGRADE (pada NEARUSDT Long, ETHUSDT Short, dan SOLUSDT Short) bekerja sangat akurat karena 100% trade tersebut berakhir di Stop Loss (-1R). Kebijakan pemangkasan risiko/leverage ini secara langsung menyelamatkan ekuitas sebesar $83.73 ($68.87 pada Wyckoff-4H dan $14.86 pada SMC-1H-Bear) tanpa membuang poten\n\nLessons Aktif:\n1. Turunkan leverage minimal 1 tingkat jika jadwal rilis FOMC, CPI, atau NFP kurang dari 12 jam.\n2. Lakukan DOWNGRADE leverage jika portofolio sudah memegang >= 2 posisi terbuka di arah yang sama pada altcoin berkorelasi tinggi.\n3. Jangan mem-VETO setup Wyckoff Short dengan RVOL >= 2.5x hanya karena narasi berita umum masih tampak netral/optimis.\n4. Lakukan DOWNGRADE leverage atau VETO pada setiap setup Long jika harga BTC berada di bawah EMA200 dan berstatus riskOff.\n5. Lakukan DOWNGRADE atau VETO pada setup SMC-1H-Bear di altcoin beranomali/privacy (seperti ZEC) ketika ADX14 BTC berada di bawah 20.",
+  "telegramDelivery": {
+    "delivered": true,
+    "deliveredTo": [
+      "Telegram (@NusaQuantBot -> chat_id: 944112243)"
+    ],
+    "tokenConfigured": true,
+    "chatIdConfigured": true,
+    "botUsername": "@NusaQuantBot",
+    "diagnostic": "Terkirim ke Telegram (@NusaQuantBot -> chat_id: 944112243)"
+  }
+}
