@@ -178,10 +178,16 @@ function buildStockContext(snapshot: StockDashboard, state: RuntimeState, focusA
 }
 
 function generationConfig(model: string, maxOutputTokens: number) {
-  if (model.startsWith('gemini-3')) {
+  if (model.startsWith('gemini-3.8')) {
     return {
       maxOutputTokens,
       thinkingConfig: { thinkingLevel: 'low' },
+    };
+  }
+  if (model.startsWith('gemini-3')) {
+    return {
+      maxOutputTokens,
+      thinkingConfig: { thinkingLevel: 'minimal' },
     };
   }
   if (model.startsWith('gemini-2.5')) {
@@ -255,15 +261,7 @@ export async function POST(req: Request) {
     } else {
       context = buildDeskContext(await getDeskSnapshot());
     }
-    const modelCandidates =
-      scope === 'futures'
-        ? [
-            'gemini-4-neon',
-            'gemini-4-argon',
-            'gemini-4-hydrogen',
-            ...getGeminiModelCandidates(process.env.GEMINI_MODELS || ''),
-          ].filter((m, idx, arr) => arr.indexOf(m) === idx)
-        : getGeminiModelCandidates(process.env.GEMINI_MODELS || '');
+    const modelCandidates = getGeminiModelCandidates(process.env.GEMINI_MODELS || '');
     const stockResponseFormat = focusAgent ? `
 FOKUS ANALISIS: ${focusAgent.name} (${focusAgent.id}). Analisis hanya agen ini; jangan mengulang perbandingan semua agen.
 Gunakan format berikut dan batasi sekitar 700–1.000 kata:

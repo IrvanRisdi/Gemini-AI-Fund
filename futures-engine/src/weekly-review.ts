@@ -111,7 +111,7 @@ export function buildWeeklyTelegramHtml(params: {
     `🤖 <b>Kinerja 2 Agen &amp; Kalibrasi Shadow A/B:</b>`,
     ...agentLines,
     ``,
-    `🔍 <b>Temuan Forensik (Gemini 4 Carbon):</b>`,
+    `🔍 <b>Temuan Forensik (${e(review.modelUsed)}):</b>`,
     findingsLines,
     ``,
     `🛡️ <b>Evaluasi Veto &amp; Conviction:</b>`,

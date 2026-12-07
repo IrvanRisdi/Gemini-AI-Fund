@@ -39,11 +39,11 @@ jobs:
         working-directory: futures-engine
         run: npm install --no-audit --no-fund
 
-      - name: Run 5m Replay + Signal Scan + Gemini 4 Neon Entry Evaluation
+      - name: Run 5m Replay + Signal Scan + Gemini Flash Entry Evaluation
         working-directory: futures-engine
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_PRETRADE_MODELS: gemini-4-neon,gemini-4-argon,gemini-4-hydrogen,gemini-3.8-flash
+          GEMINI_PRETRADE_MODELS: gemini-3.8-flash,gemini-3.6-flash,gemini-3.5-flash-lite,gemini-3.1-flash-lite
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN || secrets.TELEGRAM_TOKEN || secrets.BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID || secrets.CHAT_ID || secrets.TELEGRAM_CHAT }}
           FUTURES_STARTING_CAPITAL_USD: ${{ vars.FUTURES_STARTING_CAPITAL_USD || '10000' }}

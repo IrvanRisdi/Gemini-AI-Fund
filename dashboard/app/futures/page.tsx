@@ -67,7 +67,7 @@ export default async function FuturesDeskPage() {
               ⚡ Kripto Futures Engine v1 · Isolated 1x–3x
             </span>
             <span className="rounded-full border border-border bg-surface px-2.5 py-0.5 font-mono text-[10px] text-ink-muted">
-              Entry Gate: Gemini 4 Neon · Weekly Audit: Gemini 4 Carbon
+              Entry Gate: Gemini Flash · Weekly Audit: Gemini Flash
             </span>
             {summary.llmHealth ? (
               <span
@@ -445,7 +445,7 @@ export default async function FuturesDeskPage() {
 
         <div className="rounded-xl border border-border bg-surface p-4 sm:p-5">
           <div className="mb-3 flex items-center justify-between">
-            <h2 className="text-lg font-semibold text-ink">Pending Limit Orders (Dievaluasi Gemini 4 Neon)</h2>
+            <h2 className="text-lg font-semibold text-ink">Pending Limit Orders (Dievaluasi Gemini Flash)</h2>
             <span className="rounded-full border border-border px-2.5 py-0.5 font-mono text-[10px] text-ink-muted">
               {summary.pendingOrders.length} pending
             </span>
@@ -460,7 +460,7 @@ export default async function FuturesDeskPage() {
                   <th>Zona Entry</th>
                   <th>Stop</th>
                   <th>Conv / Lev</th>
-                  <th>Keputusan Gemini 4 Neon</th>
+                  <th>Keputusan Gemini Flash</th>
                 </tr>
               </thead>
               <tbody>
@@ -503,7 +503,7 @@ export default async function FuturesDeskPage() {
           <div className="mb-2 flex items-center justify-between gap-2">
             <h2 className="text-lg font-semibold text-ink">Weekly Forensic Report</h2>
             <span className="rounded bg-indigo-500/15 px-2 py-0.5 font-mono text-[10px] text-indigo-300">
-              {weekly?.modelUsed ?? 'gemini-4-carbon'}
+              {weekly?.modelUsed ?? 'gemini-3.8-flash'}
             </span>
           </div>
           {weekly ? (
@@ -524,7 +524,7 @@ export default async function FuturesDeskPage() {
             </div>
           ) : (
             <p className="text-xs sm:text-sm text-ink-faint">
-              Laporan mingguan otomatis dibuat setiap hari Minggu pukul 21:00 WIB oleh <strong>Gemini 4 Carbon</strong> dan langsung dikirim ke Telegram.
+              Laporan mingguan otomatis dibuat setiap hari Minggu pukul 21:00 WIB oleh <strong>Gemini Flash</strong> dan langsung dikirim ke Telegram.
             </p>
           )}
         </div>

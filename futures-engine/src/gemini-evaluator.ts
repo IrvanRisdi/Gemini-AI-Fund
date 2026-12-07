@@ -13,18 +13,21 @@ import { formatNewsBlock, type SanitizedHeadline } from './news.js';
 import { RISK_LIMITS } from './risk-guard.js';
 
 export const PRETRADE_MODEL_PRIORITY = [
-  'gemini-4-neon',
-  'gemini-4-argon',
-  'gemini-4-hydrogen',
   'gemini-3.8-flash',
+  'gemini-3.6-flash',
+  'gemini-3.5-flash-lite',
+  'gemini-3.1-flash-lite',
   'gemini-2.5-flash',
+  'gemini-2.5-flash-lite',
 ] as const;
 
 export const WEEKLY_REVIEW_MODEL_PRIORITY = [
-  'gemini-4-carbon',
-  'gemini-4-neon',
-  'gemini-4-argon',
-  'gemini-3.1-pro',
+  'gemini-3.8-flash',
+  'gemini-3.6-flash',
+  'gemini-3.5-flash-lite',
+  'gemini-3.1-flash-lite',
+  'gemini-2.5-flash',
+  'gemini-2.5-flash-lite',
 ] as const;
 
 const RISK_BY_LEVERAGE: Record<LeverageTier, number> = {
@@ -90,10 +93,41 @@ function parseModelList(envKey: string, defaults: readonly string[]): string[] {
   return [...new Set([...configured, ...defaults])];
 }
 
+function buildJsonGenerationConfig(model: string, maxOutputTokens: number): Record<string, unknown> {
+  if (model.startsWith('gemini-3.8')) {
+    return {
+      maxOutputTokens,
+      responseMimeType: 'application/json',
+      thinkingConfig: { thinkingLevel: 'low' },
+    };
+  }
+  if (model.startsWith('gemini-3')) {
+    return {
+      maxOutputTokens,
+      responseMimeType: 'application/json',
+      thinkingConfig: { thinkingLevel: 'minimal' },
+    };
+  }
+  if (model.startsWith('gemini-2.5')) {
+    return {
+      temperature: 0.15,
+      maxOutputTokens,
+      responseMimeType: 'application/json',
+      thinkingConfig: { thinkingBudget: 0 },
+    };
+  }
+  return {
+    temperature: 0.15,
+    maxOutputTokens,
+    responseMimeType: 'application/json',
+  };
+}
+
 async function callGeminiJson(
   prompt: string,
   models: string[],
   apiKey: string,
+  maxOutputTokens = 1024,
 ): Promise<{ text: string; modelUsed: string }> {
   let lastError = 'No Gemini models attempted';
 
@@ -105,10 +139,7 @@ async function callGeminiJson(
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           contents: [{ role: 'user', parts: [{ text: prompt }] }],
-          generationConfig: {
-            temperature: 0.15,
-            responseMimeType: 'application/json',
-          },
+          generationConfig: buildJsonGenerationConfig(model, maxOutputTokens),
         }),
         signal: AbortSignal.timeout(35_000),
       });
@@ -121,10 +152,11 @@ async function callGeminiJson(
 
       const payload = (await response.json()) as {
         candidates?: Array<{
-          content?: { parts?: Array<{ text?: string }> };
+          content?: { parts?: Array<{ text?: string; thought?: boolean }> };
         }>;
       };
       const text = (payload.candidates?.[0]?.content?.parts ?? [])
+        .filter((p) => !p.thought && typeof p.text === 'string')
         .map((p) => p.text ?? '')
         .join('')
         .trim();
@@ -150,7 +182,7 @@ function extractJsonObject(raw: string): Record<string, unknown> {
 }
 
 /**
- * Pre-Trade Conviction Gate (Primary: Gemini 4 Neon, Fallback: Argon -> Hydrogen -> Flash).
+ * Pre-Trade Conviction Gate (Cost-effective Gemini Flash priority).
  * Never forces entries; only approves, downgrades leverage (-1x), or vetoes extreme risk.
  */
 export async function evaluateSignalWithGemini(params: {
@@ -255,7 +287,7 @@ export async function evaluateSignalWithGemini(params: {
   const models = parseModelList('GEMINI_PRETRADE_MODELS', PRETRADE_MODEL_PRIORITY);
 
   try {
-    const { text, modelUsed } = await callGeminiJson(prompt, models, apiKey);
+    const { text, modelUsed } = await callGeminiJson(prompt, models, apiKey, 1024);
     const parsed = extractJsonObject(text);
     const rawAction = typeof parsed.action === 'string' ? parsed.action : 'APPROVE';
     const rawLev = Number(parsed.finalLeverage ?? candidate.conviction.baseLeverage);
@@ -312,7 +344,7 @@ export interface WeeklyForensicResult {
 }
 
 /**
- * Weekly Forensic Review (Primary: Gemini 4 Carbon -> Neon -> Argon).
+ * Weekly Forensic Review (Cost-effective Gemini Flash priority).
  * Audits closed trades + MFE/MAE + Shadow A/B veto accuracy and distills <= 10 compact lessons.
  */
 export async function runWeeklyForensicWithCarbon(params: {
@@ -323,7 +355,7 @@ export async function runWeeklyForensicWithCarbon(params: {
   if (!apiKey) {
     return {
       headline: 'Weekly Review Dilewati (GEMINI_API_KEY belum terpasang)',
-      keyFindings: ['Pasang GEMINI_API_KEY di GitHub Secrets untuk mengaktifkan audit mingguan Gemini 4 Carbon.'],
+      keyFindings: ['Pasang GEMINI_API_KEY di GitHub Secrets untuk mengaktifkan audit mingguan Gemini Flash.'],
       vetoAssessment: 'N/A',
       recommendedLessons: params.existingLessons,
       modelUsed: 'offline-noop',
@@ -331,12 +363,12 @@ export async function runWeeklyForensicWithCarbon(params: {
   }
 
   const prompt = [
-    'Anda adalah Chief Quantitative Reviewer (Gemini 4 Carbon) yang mengaudit kinerja mingguan sistem crypto futures otomatis.',
+    'Anda adalah Chief Quantitative Reviewer yang mengaudit kinerja mingguan sistem crypto futures otomatis.',
     'Analisa data closed trades, distribusi MFE/MAE, dan akurasi Shadow A/B (quant_only vs gemini_adjusted).',
     'Tugas Anda:',
     '1. Identifikasi pola kegagalan nyata berbasis angka (bukan spekulasi).',
     '2. Evaluasi apakah keputusan VETO dan DOWNGRADE membantu atau justru membuang profit.',
-    '3. Perbarui daftar pelajaran tervalidasi (MAKSIMAL 8 butir singkat & padat) untuk disuntikkan ke Pre-Trade Neon minggu depan. Buang aturan yang sudah tidak relevan.',
+    '3. Perbarui daftar pelajaran tervalidasi (MAKSIMAL 8 butir singkat & padat) untuk disuntikkan ke Pre-Trade Gate minggu depan. Buang aturan yang sudah tidak relevan.',
     '',
     '=== DATA AUDIT MINGGUAN ===',
     JSON.stringify(params.summaryPayload, null, 2),
@@ -349,7 +381,7 @@ export async function runWeeklyForensicWithCarbon(params: {
   ].join('\n');
 
   const models = parseModelList('GEMINI_WEEKLY_MODELS', WEEKLY_REVIEW_MODEL_PRIORITY);
-  const { text, modelUsed } = await callGeminiJson(prompt, models, apiKey);
+  const { text, modelUsed } = await callGeminiJson(prompt, models, apiKey, 2048);
   const parsed = extractJsonObject(text);
   const nowIso = new Date().toISOString();
 
@@ -380,9 +412,9 @@ export async function runWeeklyForensicWithCarbon(params: {
 }
 
 /**
- * Lightweight Gemini 4 Neon connectivity & JSON-schema smoke check (~50 tokens).
+ * Lightweight Gemini Flash connectivity & JSON-schema smoke check (~50 tokens).
  * Run once on first cycle or when LLM health is older than 24 hours so we always
- * know for sure that GEMINI_API_KEY and Gemini 4 Neon work live on GitHub Actions.
+ * know for sure that GEMINI_API_KEY and Gemini Flash work live on GitHub Actions.
  */
 export async function pingGeminiPretradeModel(): Promise<LlmHealthStatus> {
   const checkedAt = new Date().toISOString();
@@ -404,6 +436,7 @@ export async function pingGeminiPretradeModel(): Promise<LlmHealthStatus> {
       'Balas HANYA JSON valid: {"status":"OK","role":"pretrade-gate"}',
       models,
       apiKey,
+      256,
     );
     const parsed = extractJsonObject(text);
     const ok = String(parsed.status ?? '').toUpperCase() === 'OK';

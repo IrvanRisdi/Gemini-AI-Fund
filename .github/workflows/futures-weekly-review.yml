@@ -1,4 +1,4 @@
-name: Futures Engine Weekly Forensic Review & Telegram Delivery (Gemini 4 Carbon)
+name: Futures Engine Weekly Forensic Review & Telegram Delivery (Gemini Flash)
 
 on:
   # Dipicu rutin oleh cron-job.org via Vercel /api/cron/futures-weekly-review (Minggu 21:00 WIB)
@@ -39,11 +39,11 @@ jobs:
         working-directory: futures-engine
         run: npm install --no-audit --no-fund
 
-      - name: Run Weekly Forensic Review (Gemini 4 Carbon) & Deliver to Telegram
+      - name: Run Weekly Forensic Review (Gemini Flash) & Deliver to Telegram
         working-directory: futures-engine
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_WEEKLY_MODELS: gemini-4-carbon,gemini-4-neon,gemini-4-argon
+          GEMINI_WEEKLY_MODELS: gemini-3.8-flash,gemini-3.6-flash,gemini-3.5-flash-lite,gemini-3.1-flash-lite
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN || secrets.TELEGRAM_TOKEN || secrets.BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID || secrets.CHAT_ID || secrets.TELEGRAM_CHAT }}
         run: npm run run:weekly
@@ -57,5 +57,5 @@ jobs:
             echo "No weekly review changes"
             exit 0
           fi
-          git commit -m "chore(futures-bot): weekly Gemini 4 Carbon forensic review [skip ci]"
+          git commit -m "chore(futures-bot): weekly Gemini Flash forensic review [skip ci]"
           git push --force origin HEAD:futures-data

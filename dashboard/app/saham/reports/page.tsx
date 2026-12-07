@@ -46,7 +46,7 @@ export default async function ReportsPage() {
         </summary>
         <div className="border-t border-border p-5 font-sans text-xs leading-relaxed text-ink-muted space-y-3">
           <p>
-            Workflow otomatis (<code className="text-ink">market-evaluation.yml</code>) berjalan setiap hari pukul <strong>07:00 WIB</strong> menggunakan prioritas model <strong>Gemini 4.0 Argon → Gemini 3.1 Pro → Gemini 3.8 Flash</strong> dan mengirimkan dokumen <strong>PDF A4</strong> beserta ringkasan HTML dengan harga Entry, SL, dan TP saham yang sudah disesuaikan dengan <strong>Fraksi Harga (Tick Size) BEI</strong>. Untuk menerima laporan ini otomatis di Telegram Anda:
+            Workflow otomatis (<code className="text-ink">market-evaluation.yml</code>) berjalan setiap hari pukul <strong>07:00 WIB</strong> menggunakan prioritas model <strong>Gemini 3.8 Flash → Gemini 3.6 Flash → Gemini 3.5 Flash-Lite</strong> dan mengirimkan dokumen <strong>PDF A4</strong> beserta ringkasan HTML dengan harga Entry, SL, dan TP saham yang sudah disesuaikan dengan <strong>Fraksi Harga (Tick Size) BEI</strong>. Untuk menerima laporan ini otomatis di Telegram Anda:
           </p>
           <ol className="space-y-1.5 list-decimal list-inside text-ink">
             <li>

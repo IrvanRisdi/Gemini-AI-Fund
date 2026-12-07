@@ -116,7 +116,7 @@ export function checkPortfolioRiskBeforeEntry(
   if (decay.decayed) {
     return {
       allowed: false,
-      reason: `Alpha-Decay Guard: PF ${decay.pf} < ${RISK_LIMITS.alphaDecayMinPf} pada ${decay.trades} trade terakhir (wajib audit Gemini Carbon).`,
+      reason: `Alpha-Decay Guard: PF ${decay.pf} < ${RISK_LIMITS.alphaDecayMinPf} pada ${decay.trades} trade terakhir (wajib audit mingguan Gemini Flash).`,
     };
   }
 

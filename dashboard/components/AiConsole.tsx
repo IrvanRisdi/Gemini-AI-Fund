@@ -175,9 +175,9 @@ const CONSOLE_COPY = {
     ],
   },
   futures: {
-    title: 'Futures Console (Gemini 4 Neon)',
+    title: 'Futures Console (Gemini Flash)',
     placeholder: 'Tanya tentang Wyckoff-4H, SMC-1H-Bear, leverage conviction, Shadow A/B, atau lessons...',
-    loading: 'Sedang menganalisis desk Futures (Long & Short) dengan Gemini 4 Neon...',
+    loading: 'Sedang menganalisis desk Futures (Long & Short) dengan Gemini Flash...',
     prompts: [
       'Evaluasi kinerja Wyckoff-4H vs SMC-1H-Bear dan status rezim BTC 4H EMA200.',
       'Apakah keputusan Veto & Downgrade Gemini membantu dibanding Quant-Only (Shadow A/B)?',

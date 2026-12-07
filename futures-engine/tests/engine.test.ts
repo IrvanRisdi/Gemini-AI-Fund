@@ -3,7 +3,11 @@ import assert from 'node:assert/strict';
 import { getPrecisionForSymbol, planOrderExecution } from '../src/market-data.js';
 import { evaluateMacroWindow, loadMacroEvents } from '../src/macro-calendar.js';
 import { adaptiveStructuralStop, buildConviction } from '../src/strategies.js';
-import { enforceAsymmetricGuardrail } from '../src/gemini-evaluator.js';
+import {
+  enforceAsymmetricGuardrail,
+  PRETRADE_MODEL_PRIORITY,
+  WEEKLY_REVIEW_MODEL_PRIORITY,
+} from '../src/gemini-evaluator.js';
 import { checkPortfolioRiskBeforeEntry, updateKillSwitches } from '../src/risk-guard.js';
 import { sanitizeHeadlineText } from '../src/news.js';
 import type { AgentBook, FuturesLedger, SignalCandidate } from '../src/types.js';
@@ -430,4 +434,12 @@ test('Weekly Telegram HTML report formats cleanly, escapes HTML, and stays withi
   assert.ok(html.includes('gemini-4-carbon'));
   assert.ok(html.includes('&lt;Wyckoff &amp; SMC&gt;'));
   assert.ok(html.length < 3900);
+});
+
+test('Futures Gemini model priorities use cost-effective Flash models only', () => {
+  for (const list of [PRETRADE_MODEL_PRIORITY, WEEKLY_REVIEW_MODEL_PRIORITY]) {
+    assert.equal(list[0], 'gemini-3.8-flash');
+    assert.ok(list.every((m) => m.includes('flash')));
+    assert.ok(list.every((m) => !/(argon|neon|carbon|hydrogen|pro)/i.test(m)));
+  }
 });

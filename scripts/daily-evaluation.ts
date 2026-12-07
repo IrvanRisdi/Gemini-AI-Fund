@@ -488,7 +488,30 @@ Kembalikan HANYA objek JSON valid (tanpa markdown codefence \`\`\`json) dengan 5
 
   for (const model of getSmartestGeminiModelCandidates(process.env.GEMINI_MODEL || process.env.GEMINI_MODELS || '')) {
     try {
-      const isDeepReasoning = model.includes('argon') || model.includes('pro');
+      const generationConfig = model.startsWith('gemini-3.8')
+        ? {
+            maxOutputTokens: 2048,
+            responseMimeType: 'application/json',
+            thinkingConfig: { thinkingLevel: 'low' },
+          }
+        : model.startsWith('gemini-3')
+          ? {
+              maxOutputTokens: 2048,
+              responseMimeType: 'application/json',
+              thinkingConfig: { thinkingLevel: 'minimal' },
+            }
+          : model.startsWith('gemini-2.5')
+            ? {
+                temperature: 0.2,
+                maxOutputTokens: 2048,
+                responseMimeType: 'application/json',
+                thinkingConfig: { thinkingBudget: 0 },
+              }
+            : {
+                temperature: 0.2,
+                maxOutputTokens: 2048,
+                responseMimeType: 'application/json',
+              };
       const response = await fetch(
         `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${API_KEY}`,
         {
@@ -496,12 +519,7 @@ Kembalikan HANYA objek JSON valid (tanpa markdown codefence \`\`\`json) dengan 5
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             contents: [{ parts: [{ text: prompt }] }],
-            generationConfig: {
-              temperature: 0.2,
-              maxOutputTokens: isDeepReasoning ? 4096 : 2048,
-              responseMimeType: 'application/json',
-              ...(isDeepReasoning ? {} : { thinkingConfig: { thinkingBudget: 0 } }),
-            },
+            generationConfig,
           }),
         },
       );
