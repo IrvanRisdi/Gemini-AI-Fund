@@ -1,0 +1,48 @@
+{
+  "updatedAt": "2026-12-06T14:02:02.730Z",
+  "maxLessons": 10,
+  "lessons": [
+    {
+      "id": "seed-1-macro-blackout",
+      "lesson": "Turunkan leverage minimal 1 tingkat jika jadwal rilis FOMC, CPI, atau NFP kurang dari 12 jam.",
+      "evidence": "Volatilitas rilis makro AS sering memicu wick dua arah yang menyapu SL ketat dalam hitungan menit.",
+      "addedAt": "2026-12-06T14:02:02.729Z",
+      "confidence": "HIGH"
+    },
+    {
+      "id": "seed-2-correlation-cluster",
+      "lesson": "Lakukan DOWNGRADE leverage jika portofolio sudah memegang >= 2 posisi terbuka di arah yang sama pada altcoin berkorelasi tinggi.",
+      "evidence": "Altcoin major (SOL, ETH, NEAR) bergerak serempak dan menyentuh SL beruntun saat BTC berbalik arah jangka pendek.",
+      "addedAt": "2026-12-06T14:02:02.729Z",
+      "confidence": "HIGH"
+    },
+    {
+      "id": "seed-3-no-fud-overveto",
+      "lesson": "Jangan mem-VETO setup Wyckoff Short dengan RVOL >= 2.5x hanya karena narasi berita umum masih tampak netral/optimis.",
+      "evidence": "Backtest 3 tahun menunjukkan breakdown bervolume tinggi (Skor 4-5) memiliki Profit Factor 1.67 dan Win Rate 60.1%.",
+      "addedAt": "2026-12-06T14:02:02.729Z",
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "lesson-4-macro-bear-countertrend",
+      "lesson": "Lakukan DOWNGRADE leverage atau VETO pada setiap setup Long jika harga BTC berada di bawah EMA200 dan berstatus riskOff.",
+      "evidence": "NEARUSDT Long gagal berkembang (MFE 0.383R, berakhir -1.003R setelah 19.8 jam) saat BTC berada 29.8% di bawah EMA200 (44,983 vs 64,126).",
+      "addedAt": "2026-12-06T14:02:02.729Z",
+      "confidence": "HIGH"
+    },
+    {
+      "id": "lesson-5-low-adx-privacy-chop",
+      "lesson": "Lakukan DOWNGRADE atau VETO pada setup SMC-1H-Bear di altcoin beranomali/privacy (seperti ZEC) ketika ADX14 BTC berada di bawah 20.",
+      "evidence": "Trade ZECUSDT Short langsung menyentuh SL dalam 1.1 jam dengan MFE 0.00R dan MAE 1.214R (nol tindak lanjut tren).",
+      "addedAt": "2026-12-06T14:02:02.729Z",
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "lesson-6-overextended-bear-rebound",
+      "lesson": "Lakukan DOWNGRADE pada setup Short baru jika ADX14 BTC > 50 namun harga live BTC memantul naik di atas EMA9 dengan return 24 jam > +3%.",
+      "evidence": "4 trade Short (ETH, SOL) pada minggu ini langsung terkena SL dalam 1.6 - 7.2 jam dengan MFE maksimal hanya 0.26R akibat terjebak relief bounce BTC (+3.48% 24h, live price 46,718 > EMA9 44,862) di fase tren jenuh (ADX 56.",
+      "addedAt": "2026-12-06T14:02:02.729Z",
+      "confidence": "HIGH"
+    }
+  ]
+}
