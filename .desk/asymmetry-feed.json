@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "source": "asymmetry-screen",
+  "reportDate": "2026-12-12",
+  "generatedAt": "2026-12-12T00:00:43.014Z",
+  "headline": "Screen otomatis: SKY, JUP, LDO, UNI",
+  "btcFilter": {
+    "greenAbove": 62482,
+    "redBelow": 62482
+  },
+  "assets": [
+    {
+      "ticker": "SKY",
+      "name": "Sky",
+      "score": 8.1,
+      "verdict": "Finalis screen otomatis · akumulasi pullback defensif (tren harian korektif)",
+      "thesis": "MC/HR 6.7x · holder revenue 142 jt USD/thn (+112% 30h) · harga 30h -30%",
+      "invalidation": "Close harian di bawah 0.03566 atau keluar dari shortlist screen",
+      "setups": [
+        {
+          "name": "A · Pullback (draf otomatis)",
+          "kind": "pullback",
+          "primary": true,
+          "entry": [
+            0.036776874999999994,
+            0.0387125
+          ],
+          "stop": 0.035657,
+          "targets": [
+            0.04552242176529587,
+            0.057,
+            0.05872
+          ]
+        }
+      ]
+    },
+    {
+      "ticker": "JUP",
+      "name": "Jupiter",
+      "score": 7.1,
+      "verdict": "Finalis screen otomatis · akumulasi pullback defensif (tren harian korektif)",
+      "thesis": "MC/HR 11.7x · holder revenue 56 jt USD/thn (+156% 30h) · harga 30h -24%",
+      "invalidation": "Close harian di bawah 0.1596 atau keluar dari shortlist screen",
+      "setups": [
+        {
+          "name": "A · Pullback (draf otomatis)",
+          "kind": "pullback",
+          "primary": true,
+          "entry": [
+            0.176168,
+            0.18544
+          ],
+          "stop": 0.1596434416,
+          "targets": [
+            0.1995,
+            0.2002,
+            0.240381080691675
+          ]
+        }
+      ]
+    },
+    {
+      "ticker": "LDO",
+      "name": "Lido DAO",
+      "score": 6.5,
+      "verdict": "Finalis screen otomatis · akumulasi pullback defensif (tren harian korektif)",
+      "thesis": "MC/HR 7.0x · holder revenue 22 jt USD/thn (— 30h) · harga 30h -41%",
+      "invalidation": "Close harian di bawah 0.1619 atau keluar dari shortlist screen",
+      "setups": [
+        {
+          "name": "A · Pullback (draf otomatis)",
+          "kind": "pullback",
+          "primary": true,
+          "entry": [
+            0.17111399999999996,
+            0.18011999999999997
+          ],
+          "stop": 0.161934,
+          "targets": [
+            0.21974391574724164,
+            0.2503,
+            0.3005
+          ]
+        }
+      ]
+    },
+    {
+      "ticker": "UNI",
+      "name": "Uniswap",
+      "score": 5.5,
+      "verdict": "Finalis screen otomatis · akumulasi pullback defensif (tren harian korektif)",
+      "thesis": "MC/HR 24.9x · holder revenue 92 jt USD/thn (-8% 30h) · harga 30h -42%",
+      "invalidation": "Close harian di bawah 3.323 atau keluar dari shortlist screen",
+      "setups": [
+        {
+          "name": "A · Pullback (draf otomatis)",
+          "kind": "pullback",
+          "primary": true,
+          "entry": [
+            3.4051325,
+            3.58435
+          ],
+          "stop": 3.32339,
+          "targets": [
+            3.847,
+            4.095,
+            4.1709824373119355
+          ]
+        }
+      ]
+    }
+  ]
+}
