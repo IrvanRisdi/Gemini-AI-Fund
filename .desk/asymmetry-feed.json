@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "source": "asymmetry-screen",
+  "reportDate": "2026-12-19",
+  "generatedAt": "2026-12-19T00:00:47.720Z",
+  "headline": "Screen otomatis: SKY, CRV",
+  "btcFilter": {
+    "greenAbove": 58365,
+    "redBelow": 58365
+  },
+  "assets": [
+    {
+      "ticker": "SKY",
+      "name": "Sky",
+      "score": 8.7,
+      "verdict": "Finalis screen otomatis · tren harian campuran",
+      "thesis": "MC/HR 7.3x · holder revenue 147 jt USD/thn (+119% 30h) · harga 30h -8%",
+      "invalidation": "Close harian di bawah 0.03938 atau keluar dari shortlist screen",
+      "setups": [
+        {
+          "name": "A · Pullback (draf otomatis)",
+          "kind": "pullback",
+          "primary": true,
+          "entry": [
+            0.044435,
+            0.04491622481108857
+          ],
+          "stop": 0.0393803,
+          "targets": [
+            0.05679899925432849,
+            0.057,
+            0.05872
+          ]
+        }
+      ]
+    },
+    {
+      "ticker": "CRV",
+      "name": "Curve DAO",
+      "score": 6,
+      "verdict": "Finalis screen otomatis · akumulasi pullback defensif (tren harian korektif)",
+      "thesis": "MC/HR 11.1x · holder revenue 19 jt USD/thn (-9% 30h) · harga 30h -34%",
+      "invalidation": "Close harian di bawah 0.1118 atau keluar dari shortlist screen",
+      "setups": [
+        {
+          "name": "A · Pullback (draf otomatis)",
+          "kind": "pullback",
+          "primary": true,
+          "entry": [
+            0.11903974999999997,
+            0.12530499999999997
+          ],
+          "stop": 0.11179750000000001,
+          "targets": [
+            0.15458227683049133,
+            0.2018,
+            0.2172
+          ]
+        }
+      ]
+    }
+  ]
+}
