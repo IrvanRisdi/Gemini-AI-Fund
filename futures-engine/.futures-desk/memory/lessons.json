@@ -1,0 +1,48 @@
+{
+  "updatedAt": "2026-12-13T14:00:41.479Z",
+  "maxLessons": 10,
+  "lessons": [
+    {
+      "id": "lesson-chop-adx-filter",
+      "lesson": "Wajibkan VETO atau minimal DOWNGRADE ke leverage 1x untuk semua setup trend-following jika ADX14 BTC berada di bawah 15.",
+      "evidence": "ADX 13.16 menghasilkan 7 dari 11 trade stop out dengan rata-rata MAE 0.93R dan MFE <0.3R pada setup Short crypto major.",
+      "addedAt": "2026-12-13T14:00:41.478Z",
+      "confidence": "HIGH"
+    },
+    {
+      "id": "lesson-quick-sl-short-duration",
+      "lesson": "Terapkan time-stop ketat atau cut trade jika setelah 2 jam MFE gagal menembus 0.25R pada setup SMC timeframe 1H.",
+      "evidence": "Short ETH, SOL, dan ZEC terkena SL penuh dalam rentang 1.1 hingga 4.1 jam dengan MFE stagnan antara 0.00R hingga 0.14R.",
+      "addedAt": "2026-12-13T14:00:41.478Z",
+      "confidence": "HIGH"
+    },
+    {
+      "id": "lesson-macro-bear-countertrend",
+      "lesson": "Lakukan VETO pada setup Long altcoin jika harga BTC berada di bawah EMA200 dan EMA21.",
+      "evidence": "NEAR Long terhenti di SL -1.003R setelah 19.8 jam saat BTC (47,682) jauh di bawah EMA200 (58,394) dan EMA21 (47,709).",
+      "addedAt": "2026-12-13T14:00:41.478Z",
+      "confidence": "HIGH"
+    },
+    {
+      "id": "lesson-synthetic-asset-divergence",
+      "lesson": "Pertahankan alokasi penuh pada trade short proxy ekuitas/sintetik (seperti SOXLB, NVDAB) saat crypto major berada dalam fase ranging.",
+      "evidence": "NVDAB (+0.783R, MFE 2.163R) dan SOXLB (+0.483R, MFE 2.034R) menjadi satu-satunya kontributor profit saat ETH dan SOL gagal bergerak.",
+      "addedAt": "2026-12-13T14:00:41.478Z",
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "seed-2-correlation-cluster",
+      "lesson": "Lakukan DOWNGRADE leverage jika portofolio memegang >= 2 posisi terbuka searah pada cluster ETH/SOL.",
+      "evidence": "Kekalahan beruntun serempak terjadi pada short ETH dan SOL di kedua agen Wyckoff dan SMC secara simultan.",
+      "addedAt": "2026-12-13T14:00:41.478Z",
+      "confidence": "HIGH"
+    },
+    {
+      "id": "seed-1-macro-blackout",
+      "lesson": "Turunkan leverage minimal 1 tingkat jika rilis data tier-1 makro AS (FOMC, CPI, NFP) berada dalam jendela < 12 jam.",
+      "evidence": "Volatilitas flat menjelang rilis data makro sering memicu false breakout yang menyapu level ATR stop loss.",
+      "addedAt": "2026-12-13T14:00:41.478Z",
+      "confidence": "HIGH"
+    }
+  ]
+}

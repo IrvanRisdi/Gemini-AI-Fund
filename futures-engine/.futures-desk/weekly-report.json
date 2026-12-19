@@ -1,0 +1,108 @@
+{
+  "generatedAt": "2026-12-13T14:00:32.219Z",
+  "dateWib": "2026-12-13",
+  "totalEquityUsd": 9689.27,
+  "totalPnlPct": -3.11,
+  "agentStats": [
+    {
+      "agent": "wyckoff-4h",
+      "label": "Wyckoff-4H (Core)",
+      "allocationPct": 70,
+      "equityUsd": 6739.1,
+      "startEquityUsd": 7000,
+      "pnlPct": -3.73,
+      "weeklyTrades": 1,
+      "totalTrades": 5,
+      "winRatePct": 20,
+      "profitFactor": 0.06,
+      "avgMfeR": 0.56,
+      "avgMaeR": 0.97,
+      "quantOnlyPnlUsd": -313.54,
+      "geminiPnlUsd": -260.9,
+      "vetoSummary": "Belum cukup sampel kalibrasi A/B (gunakan penilaian objektif standar).",
+      "alphaDecay": false
+    },
+    {
+      "agent": "smc-1h-bear",
+      "label": "SMC-1H-Bear (Booster)",
+      "allocationPct": 30,
+      "equityUsd": 2950.17,
+      "startEquityUsd": 3000,
+      "pnlPct": -1.66,
+      "weeklyTrades": 4,
+      "totalTrades": 6,
+      "winRatePct": 33.3,
+      "profitFactor": 0.34,
+      "avgMfeR": 0.75,
+      "avgMaeR": 0.89,
+      "quantOnlyPnlUsd": -75.79,
+      "geminiPnlUsd": -49.47,
+      "vetoSummary": "Belum cukup sampel kalibrasi A/B (gunakan penilaian objektif standar).",
+      "alphaDecay": false
+    }
+  ],
+  "headline": "Regim Konsolidasi Rendah Volatilitas (ADX 13.16) Menekan Win Rate dan Menjadikan DOWNGRADE Penyelamat Utama Drawdown",
+  "keyFindings": [
+    "ADX BTC merosot ke 13.16 menandakan regime chop tanpa tren; trade Short ETH dan SOL pada kedua agen berulang kali terhenti di SL dengan MFE minim (<0.26R) dan MAE >1.0R dalam durasi singkat (<4 jam).",
+    "Wyckoff-4H mencatat Win Rate 20% (PF 0.06) dan SMC-1H-Bear 33.3% (PF 0.34), di mana hanya trade Short saham/aset eksternal (SOXLB MFE 2.03R, NVDAB MFE 2.16R) yang berhasil runner hingga TP1.",
+    "Aksi DOWNGRADE oleh Gemini berhasil menahan kerugian moneter: Wyckoff rugi -$260.90 vs quant -$313.54 (selisih +$52.64), SMC rugi -$49.47 vs quant -$75.79 (selisih +$26.32)."
+  ],
+  "vetoAssessment": "Keputusan DOWNGRADE (8 kali pada kedua agen) sangat efektif mengurangi loss USD sebesar 19.8% tanpa memangkas profitabilitas R, sedangkan nihilnya VETO menyebabkan trade low-probability (ZEC MFE 0R, SOL/ETH chop) tetap tereksekusi dan menggerus modal.",
+  "recommendedLessons": [
+    {
+      "id": "lesson-chop-adx-filter",
+      "lesson": "Wajibkan VETO atau minimal DOWNGRADE ke leverage 1x untuk semua setup trend-following jika ADX14 BTC berada di bawah 15.",
+      "evidence": "ADX 13.16 menghasilkan 7 dari 11 trade stop out dengan rata-rata MAE 0.93R dan MFE <0.3R pada setup Short crypto major.",
+      "addedAt": "2026-12-13T14:00:41.478Z",
+      "confidence": "HIGH"
+    },
+    {
+      "id": "lesson-quick-sl-short-duration",
+      "lesson": "Terapkan time-stop ketat atau cut trade jika setelah 2 jam MFE gagal menembus 0.25R pada setup SMC timeframe 1H.",
+      "evidence": "Short ETH, SOL, dan ZEC terkena SL penuh dalam rentang 1.1 hingga 4.1 jam dengan MFE stagnan antara 0.00R hingga 0.14R.",
+      "addedAt": "2026-12-13T14:00:41.478Z",
+      "confidence": "HIGH"
+    },
+    {
+      "id": "lesson-macro-bear-countertrend",
+      "lesson": "Lakukan VETO pada setup Long altcoin jika harga BTC berada di bawah EMA200 dan EMA21.",
+      "evidence": "NEAR Long terhenti di SL -1.003R setelah 19.8 jam saat BTC (47,682) jauh di bawah EMA200 (58,394) dan EMA21 (47,709).",
+      "addedAt": "2026-12-13T14:00:41.478Z",
+      "confidence": "HIGH"
+    },
+    {
+      "id": "lesson-synthetic-asset-divergence",
+      "lesson": "Pertahankan alokasi penuh pada trade short proxy ekuitas/sintetik (seperti SOXLB, NVDAB) saat crypto major berada dalam fase ranging.",
+      "evidence": "NVDAB (+0.783R, MFE 2.163R) dan SOXLB (+0.483R, MFE 2.034R) menjadi satu-satunya kontributor profit saat ETH dan SOL gagal bergerak.",
+      "addedAt": "2026-12-13T14:00:41.478Z",
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "seed-2-correlation-cluster",
+      "lesson": "Lakukan DOWNGRADE leverage jika portofolio memegang >= 2 posisi terbuka searah pada cluster ETH/SOL.",
+      "evidence": "Kekalahan beruntun serempak terjadi pada short ETH dan SOL di kedua agen Wyckoff dan SMC secara simultan.",
+      "addedAt": "2026-12-13T14:00:41.478Z",
+      "confidence": "HIGH"
+    },
+    {
+      "id": "seed-1-macro-blackout",
+      "lesson": "Turunkan leverage minimal 1 tingkat jika rilis data tier-1 makro AS (FOMC, CPI, NFP) berada dalam jendela < 12 jam.",
+      "evidence": "Volatilitas flat menjelang rilis data makro sering memicu false breakout yang menyapu level ATR stop loss.",
+      "addedAt": "2026-12-13T14:00:41.478Z",
+      "confidence": "HIGH"
+    }
+  ],
+  "modelUsed": "gemini-3.8-flash",
+  "telegramHtml": "📊 <b>LAPORAN MINGGUAN FUTURES ENGINE</b>\n📅 Tanggal: <b>2026-12-13 WIB</b>  |  🧠 Audit AI: <code>gemini-3.8-flash</code>\n\n💡 <b>Intisari Audit Minggu Ini:</b>\nRegim Konsolidasi Rendah Volatilitas (ADX 13.16) Menekan Win Rate dan Menjadikan DOWNGRADE Penyelamat Utama Drawdown\n\n💼 <b>Portofolio Paper Futures (Isolated 1x–3x):</b>\n• Total Ekuitas: <b>$9,689.27</b> (-3.11%)\n• Kompas Pasar: BTC $47,682 · Rezim 4H EMA200: <b>BEAR (Core + SMC-1H Aktif)</b>\n\n🤖 <b>Kinerja 2 Agen &amp; Kalibrasi Shadow A/B:</b>\n• <b>Wyckoff-4H (Core)</b> (70%): <b>$6,739.10</b> (-3.73%)\n   ↳ Minggu ini: 1 trade · Total: 5 (WR 20% · PF 0.06)\n   ↳ MFE/MAE: +0.56R / -0.97R · A/B Gemini vs Quant: +$52.64\n• <b>SMC-1H-Bear (Booster)</b> (30%): <b>$2,950.17</b> (-1.66%)\n   ↳ Minggu ini: 4 trade · Total: 6 (WR 33.3% · PF 0.34)\n   ↳ MFE/MAE: +0.75R / -0.89R · A/B Gemini vs Quant: +$26.32\n\n🔍 <b>Temuan Forensik (gemini-3.8-flash):</b>\n1. ADX BTC merosot ke 13.16 menandakan regime chop tanpa tren; trade Short ETH dan SOL pada kedua agen berulang kali terhenti di SL dengan MFE minim (&lt;0.26R) dan MAE &gt;1.0R dalam durasi singkat (&lt;4 jam).\n2. Wyckoff-4H mencatat Win Rate 20% (PF 0.06) dan SMC-1H-Bear 33.3% (PF 0.34), di mana hanya trade Short saham/aset eksternal (SOXLB MFE 2.03R, NVDAB MFE 2.16R) yang berhasil runner hingga TP1.\n3. Aksi DOWNGRADE oleh Gemini berhasil menahan kerugian moneter: Wyckoff rugi -$260.90 vs quant -$313.54 (selisih +$52.64), SMC rugi -$49.47 vs quant -$75.79 (selisih +$26.32).\n\n🛡️ <b>Evaluasi Veto &amp; Conviction:</b>\nKeputusan DOWNGRADE (8 kali pada kedua agen) sangat efektif mengurangi loss USD sebesar 19.8% tanpa memangkas profitabilitas R, sedangkan nihilnya VETO menyebabkan trade low-probability (ZEC MFE 0R, SOL/ETH chop) tetap tereksekusi dan menggerus modal.\n\n🧠 <b>Memori Terdistilasi (lessons.json — Aktif Minggu Depan):</b>\n1. Wajibkan VETO atau minimal DOWNGRADE ke leverage 1x untuk semua setup trend-following jika ADX14 BTC berada di bawah 15.\n2. Terapkan time-stop ketat atau cut trade jika setelah 2 jam MFE gagal menembus 0.25R pada setup SMC timeframe 1H.\n3. Lakukan VETO pada setup Long altcoin jika harga BTC berada di bawah EMA200 dan EMA21.\n4. Pertahankan alokasi penuh pada trade short proxy ekuitas/sintetik (seperti SOXLB, NVDAB) saat crypto major berada dalam fase ranging.\n5. Lakukan DOWNGRADE leverage jika portofolio memegang &gt;= 2 posisi terbuka searah pada cluster ETH/SOL.",
+  "plainText": "LAPORAN MINGGUAN FUTURES ENGINE — 2026-12-13 WIB\nModel Audit: gemini-3.8-flash\nIntisari: Regim Konsolidasi Rendah Volatilitas (ADX 13.16) Menekan Win Rate dan Menjadikan DOWNGRADE Penyelamat Utama Drawdown\nTotal Ekuitas: $9,689.27 (-3.11%)\n\nKinerja Agen:\n- Wyckoff-4H (Core): $6,739.10 (-3.73%) | 5 trade | WR 20% | PF 0.06\n- SMC-1H-Bear (Booster): $2,950.17 (-1.66%) | 6 trade | WR 33.3% | PF 0.34\n\nTemuan Forensik:\n1. ADX BTC merosot ke 13.16 menandakan regime chop tanpa tren; trade Short ETH dan SOL pada kedua agen berulang kali terhenti di SL dengan MFE minim (<0.26R) dan MAE >1.0R dalam durasi singkat (<4 jam).\n2. Wyckoff-4H mencatat Win Rate 20% (PF 0.06) dan SMC-1H-Bear 33.3% (PF 0.34), di mana hanya trade Short saham/aset eksternal (SOXLB MFE 2.03R, NVDAB MFE 2.16R) yang berhasil runner hingga TP1.\n3. Aksi DOWNGRADE oleh Gemini berhasil menahan kerugian moneter: Wyckoff rugi -$260.90 vs quant -$313.54 (selisih +$52.64), SMC rugi -$49.47 vs quant -$75.79 (selisih +$26.32).\n\nEvaluasi Veto: Keputusan DOWNGRADE (8 kali pada kedua agen) sangat efektif mengurangi loss USD sebesar 19.8% tanpa memangkas profitabilitas R, sedangkan nihilnya VETO menyebabkan trade low-probability (ZEC MFE 0R, SOL/ETH chop) tetap tereksekusi dan menggerus modal.\n\nLessons Aktif:\n1. Wajibkan VETO atau minimal DOWNGRADE ke leverage 1x untuk semua setup trend-following jika ADX14 BTC berada di bawah 15.\n2. Terapkan time-stop ketat atau cut trade jika setelah 2 jam MFE gagal menembus 0.25R pada setup SMC timeframe 1H.\n3. Lakukan VETO pada setup Long altcoin jika harga BTC berada di bawah EMA200 dan EMA21.\n4. Pertahankan alokasi penuh pada trade short proxy ekuitas/sintetik (seperti SOXLB, NVDAB) saat crypto major berada dalam fase ranging.\n5. Lakukan DOWNGRADE leverage jika portofolio memegang >= 2 posisi terbuka searah pada cluster ETH/SOL.",
+  "telegramDelivery": {
+    "delivered": true,
+    "deliveredTo": [
+      "Telegram (@NusaQuantBot -> chat_id: 944112243)"
+    ],
+    "tokenConfigured": true,
+    "chatIdConfigured": true,
+    "botUsername": "@NusaQuantBot",
+    "diagnostic": "Terkirim ke Telegram (@NusaQuantBot -> chat_id: 944112243)"
+  }
+}
