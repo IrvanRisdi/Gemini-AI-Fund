@@ -19,12 +19,7 @@ const STOCK_DESK_DIR = path.join(REPO_ROOT, 'stocks-engine/.stock-desk');
 const BRIEFINGS_DIR = path.join(DESK_DIR, 'briefings');
 const UNIFIED_REPORT_FILE = path.join(DESK_DIR, 'unified-daily-report.json');
 const PRIMARY_AGENTS = [
-  'breakout-specialist',
-  'mean-reversion-trader',
-  'smc-trader',
-  'wyckoff-trader',
   'aggressive-breakout-trader',
-  'asymmetry-journal-trader',
 ];
 
 type AgentBook = {
@@ -285,7 +280,7 @@ function buildFacts(ledger: Ledger, scan: Scan, stockDash: StockDashboard) {
   const pendingOrders = agentRows.reduce((sum, row) => sum + row.pending, 0);
   const totalCash = agentRows.reduce((sum, row) => sum + row.cash, 0);
   const totalExposure = agentRows.reduce((sum, row) => sum + row.exposure, 0);
-  const cryptoEquityIdr = totalCash + totalExposure || 300_000_000;
+  const cryptoEquityIdr = totalCash + totalExposure || 50_000_000;
   const candidateCount = scan.candidates?.length ?? 0;
   const dataHealth = (scan.errors?.length ?? 0) === 0 ? 'NORMAL' : `PERLU DICEK (${scan.errors?.length} error)`;
   const posture =
@@ -295,35 +290,19 @@ function buildFacts(ledger: Ledger, scan: Scan, stockDash: StockDashboard) {
 
   const uptrendDiag = (scan.diagnostics ?? []).filter((d) => d.status === 'uptrend');
 
-  // Top Crypto Setups: combine live scan candidates + Asymmetry watchlist + top 4H uptrends
+  // Top Crypto Setups: combine live Aggressive Breakout scan candidates + top 4H uptrends
   const cryptoTopSetups: UnifiedDailyReport['cryptoSummary']['topSetups'] = [];
-  for (const c of (scan.candidates ?? []).slice(0, 4)) {
+  for (const c of (scan.candidates ?? []).filter((item) => !item.agent || PRIMARY_AGENTS.includes(item.agent)).slice(0, 4)) {
     cryptoTopSetups.push({
       pair: c.pair ? displayPair(c.pair) : '-',
-      agent: c.agent ?? 'scanner',
+      agent: c.agent ?? 'aggressive-breakout-trader',
       entry:
         c.entryLow != null && c.entryHigh != null
           ? `${formatUsdt(c.entryLow)} – ${formatUsdt(c.entryHigh)}`
           : '-',
       stop: c.stopPrice != null ? formatUsdt(c.stopPrice) : '-',
       target: c.targetPrice != null ? formatUsdt(c.targetPrice) : '-',
-      note: c.reason ?? 'Setup teknikal tervalidasi (PF > 1,0)',
-    });
-  }
-  for (const w of (scan.asymmetryJournal?.watchlist ?? []).slice(0, 3)) {
-    if (cryptoTopSetups.length >= 5) break;
-    const pairLabel = w.pair ? displayPair(w.pair) : `${w.symbol ?? 'COIN'}/USDT`;
-    if (cryptoTopSetups.some((s) => s.pair === pairLabel)) continue;
-    cryptoTopSetups.push({
-      pair: pairLabel,
-      agent: 'asymmetry-journal-trader',
-      entry:
-        w.entryLow != null && w.entryHigh != null
-          ? `${formatUsdt(w.entryLow)} – ${formatUsdt(w.entryHigh)}`
-          : 'Area Pullback EMA20/50',
-      stop: w.stopPrice != null ? formatUsdt(w.stopPrice) : '-3,5% s/d -5,0%',
-      target: w.target1 != null ? formatUsdt(w.target1) : '+1,8R s/d +2,2R',
-      note: w.thesis ?? `Skor Fundamental On-Chain ${w.score ?? '-'}/100 · Tunggu pullback sehat`,
+      note: c.reason ?? 'Setup Aggressive Breakout tervalidasi (PF > 1,0)',
     });
   }
   for (const d of uptrendDiag.slice(0, 3)) {

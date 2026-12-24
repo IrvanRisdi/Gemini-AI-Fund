@@ -6,8 +6,6 @@ import path from 'node:path';
 import type { OHLCV } from '../lib/indicators.js';
 import { fetchCoinMarketSnapshot, fetchCoinOhlcv, usdtPriceKey } from '../dashboard/lib/coin-market.js';
 import { AGGRESSIVE_STRATEGY_VERSION } from './aggressive-momentum.js';
-import { SMC_STRATEGY_VERSION } from './smc-strategy.js';
-import { JOURNAL_AGENT, staleJournalOrder, type JournalScan } from './asymmetry-journal.js';
 import { displayPair, type UniversePair } from './coin-universe.js';
 import { breakevenStopPrice, meetsMinimumPaperNotional, MIN_PAPER_NOTIONAL_IDR, netRewardRisk, paperRiskPolicy, paperStrategyCanExecute, STARTING_PAPER_EQUITY_IDR, validNetPlan } from './trading-math.js';
 
@@ -16,15 +14,13 @@ const LEDGER = path.join(DESK, 'paper-ledger.json');
 const SCAN = path.join(DESK, 'latest-scan.json');
 const STATE = path.join(DESK, 'state.json');
 const EQUITY_HISTORY = path.join(DESK, 'equity-history.json');
-const COIN_STRATEGY_VERSION = 'recovery-v6-usdt';
-const ACTIVE_STRATEGY_VERSIONS = new Set([COIN_STRATEGY_VERSION, AGGRESSIVE_STRATEGY_VERSION, SMC_STRATEGY_VERSION]);
+const ACTIVE_STRATEGY_VERSIONS = new Set([AGGRESSIVE_STRATEGY_VERSION]);
 const DEFAULT_MAX_NOTIONAL_PER_PAIR = 0.50;
-const BREAKOUT_INITIAL_ALLOCATION = 0.30;
 const CASH_RESERVE_PCT = 0.10;
 const FEE_RATE = 0.003;
 const ATTEMPT_COOLDOWN_MS = 6 * 60 * 60 * 1000;
 const ALLOW_RESEARCH_ORDERS = process.env.COIN_ALLOW_RESEARCH_ORDERS === 'true';
-const OWNERS = new Set(['breakout-specialist', 'aggressive-breakout-trader', 'mean-reversion-trader', 'smc-trader', 'wyckoff-trader', JOURNAL_AGENT]);
+const OWNERS = new Set(['aggressive-breakout-trader']);
 
 type QuoteCurrency = 'IDR' | 'USDT';
 type Pending = { id: string; campaignId: string; agent?: string; pair: string; side: 'long'; quoteCurrency?: QuoteCurrency; fxRateAtSignal?: number; type: 'limit' | 'stop'; entryLow: number; entryHigh: number; stopPrice: number; targetPrice: number; riskReservedIdr: number; notionalReservedIdr: number; expiresAt: string; createdAt: string; status: 'pending' | 'filled' | 'cancelled' | 'expired' | 'rejected'; confirmations: string[]; reason: string; score?: number; volumeRatio?: number; allocationPct?: number; rewardMultiple?: number; strategyVersion?: string; timeStopHours?: number; breakevenAtR?: number | null; };
@@ -63,16 +59,6 @@ function hasRecentAttempt(book: Book, pair: string, timestamp: string) {
   const cutoff = Date.parse(timestamp) - ATTEMPT_COOLDOWN_MS;
   return book.pendingOrders.some((order) => order.pair === pair && ACTIVE_STRATEGY_VERSIONS.has(order.strategyVersion ?? '') && Date.parse(order.createdAt) >= cutoff);
 }
-function hasRecentMeanReversionCluster(book: Book, agent: string, timestamp: string) {
-  if (agent !== 'mean-reversion-trader') return false;
-  const cutoff = Date.parse(timestamp) - 4 * 3_600_000;
-  return book.pendingOrders.some(
-    (order) =>
-      ACTIVE_STRATEGY_VERSIONS.has(order.strategyVersion ?? '')
-      && (order.status === 'pending' || order.status === 'filled')
-      && Date.parse(order.createdAt) >= cutoff,
-  );
-}
 function accountEquity(book: Book, pricesUsdt: Record<string, number>, usdtIdr: number) {
   return book.balance.IDR + Object.entries(book.positions).reduce((total, [pair, position]) => {
     const market = currentQuotePrice(pair, position.quoteCurrency, pricesUsdt, usdtIdr) || position.entryPrice;
@@ -88,6 +74,17 @@ function jakartaDate(iso: string) {
   return `${get('year')}-${get('month')}-${get('day')}`;
 }
 
+function pruneRetiredAgents(ledger: Ledger, state: DeskState) {
+  for (const agent of Object.keys(ledger.agents ?? {})) {
+    if (!OWNERS.has(agent)) delete ledger.agents[agent];
+  }
+  for (const [agent, meta] of Object.entries(state.agents ?? {})) {
+    if (meta?.role === 'primary' && !OWNERS.has(agent)) delete state.agents![agent];
+  }
+  const startingPerAgent = ledger.starting_balance_per_agent ?? STARTING_PAPER_EQUITY_IDR;
+  ledger.total_starting_capital = startingPerAgent * Object.keys(ledger.agents).length;
+}
+
 function updateDailyEquityHistory(ledger: Ledger, pricesUsdt: Record<string, number>, usdtIdr: number, timestamp: string) {
   let history: EquityHistory = { version: 1, timezone: 'Asia/Jakarta', points: [] };
   try {
@@ -96,6 +93,18 @@ function updateDailyEquityHistory(ledger: Ledger, pricesUsdt: Record<string, num
   } catch {
     // The collector starts from a verified starting-capital baseline.
   }
+
+  // Keep only active Spot agents in historical equity points so totalEquity reflects the focused desk cleanly.
+  history.points = history.points
+    .map((pt) => {
+      const filteredAgents = Object.fromEntries(
+        Object.entries(pt.agents ?? {}).filter(([slug]) => OWNERS.has(slug)),
+      );
+      if (Object.keys(filteredAgents).length === 0) return null;
+      const sum = Math.round(Object.values(filteredAgents).reduce((acc, item) => acc + item.equity, 0) * 100) / 100;
+      return { ...pt, totalEquity: sum, agents: filteredAgents };
+    })
+    .filter((pt): pt is EquityHistoryPoint => pt !== null);
 
   const agents = Object.fromEntries(Object.entries(ledger.agents).map(([slug, book]) => [
     slug,
@@ -155,9 +164,7 @@ function isAgent(order: AllocationContext, agent: string) {
   return order.agent === agent || order.campaignId?.startsWith(`${agent}-`);
 }
 function allocationCap(order: AllocationContext) {
-  if (isAgent(order, 'breakout-specialist')) return BREAKOUT_INITIAL_ALLOCATION;
   if (isAgent(order, 'aggressive-breakout-trader')) return Math.min(0.50, Math.max(0.25, order.allocationPct ?? 0.50));
-  if (isAgent(order, JOURNAL_AGENT)) return Math.min(0.25, Math.max(0.15, order.allocationPct ?? 0.25));
   return Math.min(1, Math.max(.25, order.allocationPct ?? DEFAULT_MAX_NOTIONAL_PER_PAIR));
 }
 function cashReservePct(order: AllocationContext) {
@@ -227,7 +234,7 @@ function agentCircuitBreakerActive(book: Book, timestamp: string): boolean {
 function reserveCandidate(book: Book, candidate: Candidate, timestamp: string, pricesUsdt: Record<string, number>, usdtIdr: number): Pending | null {
   const equity = accountEquity(book, pricesUsdt, usdtIdr);
   const policy = paperRiskPolicy(equity);
-  if (agentCircuitBreakerActive(book, timestamp) || !valid(candidate) || hasLiveCampaign(book, candidate.pair) || hasRecentAttempt(book, candidate.pair, timestamp) || hasRecentMeanReversionCluster(book, candidate.agent, timestamp) || activeCampaigns(book) >= policy.maxCampaigns) return null;
+  if (agentCircuitBreakerActive(book, timestamp) || !valid(candidate) || hasLiveCampaign(book, candidate.pair) || hasRecentAttempt(book, candidate.pair, timestamp) || activeCampaigns(book) >= policy.maxCampaigns) return null;
   const riskPerUnit = netRewardRisk(candidate.entryHigh, candidate.stopPrice, candidate.targetPrice).netRisk * usdtIdr;
   const cap = allocationCap(candidate);
   const cashAvailable = Math.max(0, book.balance.IDR - equity * cashReservePct(candidate) - reservedCash(book));
@@ -282,21 +289,16 @@ function close(book: Book, pair: string, position: Position, price: number, time
 }
 
 async function main() {
-  const ledger = read<Ledger>(LEDGER); const scan = read<{ candidates?: Candidate[]; universe?: UniversePair[]; asymmetryJournal?: JournalScan }>(SCAN); const state = read<DeskState>(STATE); const { pricesUsdt, usdtIdr } = await fetchCoinMarketSnapshot(); const timestamp = now(); const touches = await pendingTouches(ledger);
-  ensureAgentBook(ledger, state, JOURNAL_AGENT, timestamp);
+  const ledger = read<Ledger>(LEDGER); const scan = read<{ candidates?: Candidate[]; universe?: UniversePair[] }>(SCAN); const state = read<DeskState>(STATE); const { pricesUsdt, usdtIdr } = await fetchCoinMarketSnapshot(); const timestamp = now();
+  ensureAgentBook(ledger, state, 'aggressive-breakout-trader', timestamp);
+  pruneRetiredAgents(ledger, state);
+  const touches = await pendingTouches(ledger);
   for (const [agent, book] of Object.entries(ledger.agents)) {
     book.positions ??= {}; book.pendingOrders ??= []; book.trades ??= [];
     cleanDustPositions(book, pricesUsdt, usdtIdr, timestamp);
     for (const order of book.pendingOrders.filter((item) => item.status === 'pending')) {
-      // Cancel unfilled orders produced by the former loose gates. Existing
-      // filled positions continue under their original stop/target plan.
+      // Cancel unfilled orders produced by retired strategy versions.
       if (!ACTIVE_STRATEGY_VERSIONS.has(order.strategyVersion ?? '')) {
-        order.status = 'cancelled';
-        continue;
-      }
-      // Journal orders follow the latest report: revised levels, a dropped
-      // finalist, or a non-green BTC filter withdraw the unfilled order.
-      if (agent === JOURNAL_AGENT && staleJournalOrder(order, scan.asymmetryJournal)) {
         order.status = 'cancelled';
         continue;
       }
@@ -330,14 +332,7 @@ async function main() {
     }
     for (const [pair, position] of Object.entries(book.positions)) {
       const price = currentQuotePrice(pair, position.quoteCurrency, pricesUsdt, usdtIdr); if (!price) continue;
-      const droppedFromJournalShortlist =
-        agent === JOURNAL_AGENT &&
-        scan.asymmetryJournal?.status === 'ok' &&
-        (scan.asymmetryJournal.watchlist?.length ?? 0) > 0 &&
-        !scan.asymmetryJournal.watchlist!.some((item) => item.pair === pair) &&
-        price < position.entryPrice * 0.99;
       if (price <= position.stopPrice) close(book, pair, position, price, timestamp, 'Stop loss struktur', usdtIdr);
-      else if (droppedFromJournalShortlist) close(book, pair, position, price, timestamp, 'Invalidasi tesis: keluar dari shortlist harian Asymmetry', usdtIdr);
       else if (price >= position.targetPrice) close(book, pair, position, price, timestamp, 'Target tercapai', usdtIdr);
       else if (position.timeStopAt && timestamp >= position.timeStopAt) close(book, pair, position, price, timestamp, 'Time stop: momentum tidak berlanjut', usdtIdr);
       else if (position.breakevenAtR !== null && price >= position.entryPrice + position.initialRiskPerUnit * (position.breakevenAtR ?? 1.25)) {
@@ -352,8 +347,7 @@ async function main() {
       state.agents[agent].last_action = breakerActive
         ? `🛡️ Circuit Breaker (Cooldown 24j setelah 4 loss beruntun) · ${open} posisi terbuka`
         : `${open} posisi spot terbuka · ${pending} pending order`;
-      if (agent === JOURNAL_AGENT) state.agents[agent].assets_covered = [...new Set([...Object.keys(book.positions), ...book.pendingOrders.filter((item) => item.status === 'pending').map((item) => item.pair)])].map(displayPair);
-      else if (OWNERS.has(agent) && scan.universe?.length) state.agents[agent].assets_covered = scan.universe.map((item) => displayPair(item.pair));
+      if (OWNERS.has(agent) && scan.universe?.length) state.agents[agent].assets_covered = scan.universe.map((item) => displayPair(item.pair));
     }
   }
   ledger.last_cycle = timestamp;

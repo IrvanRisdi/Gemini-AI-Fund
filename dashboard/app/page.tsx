@@ -23,15 +23,15 @@ export const dynamic = 'force-dynamic';
  * automated paper execution engine.
  */
 const RISK_POLICY = [
-  { label: 'Mode & Modal', value: 'Spot-only · Rp300 jt', detail: 'Enam buku paper trading aktif, masing-masing modal awal Rp50 juta. Tidak ada short atau leverage.' },
+  { label: 'Mode & Modal', value: 'Spot-only · Rp50 jt', detail: 'Fokus 1 buku paper trading aktif (Aggressive Momentum) dengan modal awal Rp50 juta. Tidak ada short atau leverage.' },
   { label: 'Risiko per Campaign', value: '1–3% Equity Adaptif', detail: 'Normal 3%; turun menjadi 2% pada drawdown 5% dan 1% pada drawdown 10%. Stop harga tetap struktural 3–5%.' },
-  { label: 'Batas Notional', value: 'Min. Rp500 rb · Maks. 100% Equity', detail: 'Order atau fill di bawah Rp500.000 ditolak; nilai satu campaign tidak boleh melebihi batas alokasi strategi.' },
-  { label: 'Stop & Target', value: 'Struktural · min. 1,75–3,0R', detail: 'Stop mengikuti invalidasi struktur/ATR (3–5%). Target bersih setelah fee 1,75R hingga 3,0R sesuai karakter strategi.' },
-  { label: 'Biaya & Proteksi', value: 'Fee 0,30% per sisi', detail: 'Breakeven stop dinaikkan ke level net-positif (menutup biaya beli + jual) setelah harga mencapai +1,25R.' },
-  { label: 'Pending Order', value: 'Limit / Buy-stop · 3–32 jam', detail: 'Order otomatis kedaluwarsa; sinyal menggunakan multi-timeframe 15m, 1H, 4H, dan Daily.' },
-  { label: 'Konsentrasi Pair', value: '1 campaign / pair / agen', detail: 'Posisi atau pending order pada pair yang sama mengunci campaign baru dari agen tersebut.' },
-  { label: 'Alokasi Breakout', value: '30% Tunggal · Tanpa Pyramid', detail: 'Inverted pyramiding dihapus agar harga rata-rata entry tidak pernah melampaui stop loss protektif.' },
-  { label: 'Status Strategi', value: '6 validated agents (PF > 1)', detail: 'Seluruh 6 strategi kripto telah divalidasi melalui backtest multi-periode dengan Profit Factor > 1,21–2,42.' },
+  { label: 'Batas Notional', value: 'Min. Rp500 rb · Maks. 50% Equity', detail: 'Order atau fill di bawah Rp500.000 ditolak; alokasi per posisi dibatasi hingga 50% ekuitas.' },
+  { label: 'Stop & Target', value: 'Struktural 3–5% · Target 3,0R', detail: 'Stop mengikuti invalidasi struktur/ATR (3–5%). Target bersih setelah fee 3,0R dengan time stop 96 jam.' },
+  { label: 'Biaya & Proteksi', value: 'Fee 0,30% per sisi', detail: 'Breakeven stop dinaikkan ke level net-positif (menutup biaya beli + jual) setelah harga mencapai +1,5R.' },
+  { label: 'Pending Order', value: 'Buy-stop 1H · TTL 3 jam', detail: 'Order otomatis kedaluwarsa setelah 180 menit; sinyal menggunakan konfirmasi 1H ignition + trend 4H.' },
+  { label: 'Konsentrasi Pair', value: '1 campaign / pair', detail: 'Posisi atau pending order pada pair yang sama mengunci campaign baru hingga posisi selesai.' },
+  { label: 'Circuit Breaker', value: 'Cooldown 24j (4x Loss)', detail: 'Jika terjadi 4 loss beruntun, pembukaan posisi baru dihentikan otomatis selama 24 jam.' },
+  { label: 'Status Strategi', value: '1 active agent (aggressive-rs-v6)', detail: 'Fokus penuh pada Aggressive Momentum (Backtest PF 1,46 · Live Paper PF 2,25) setelah agen lain dinonaktifkan.' },
 ] as const;
 
 const CRYPTO_AGENT_META: Record<
@@ -46,59 +46,14 @@ const CRYPTO_AGENT_META: Record<
     exitRule: string;
   }
 > = {
-  'breakout-specialist': {
-    title: 'Breakout Specialist',
-    role: '4H RS Breakout · Trend Continuation',
-    pf: '1,94',
-    winRate: '51,9%',
-    timeframe: '4H + Daily Macro',
-    entryRule: 'Close > 20-bar High 4H + EMA20 > EMA50 + Volume ≥ 1,3x + Close Strength ≥ 0,68 + RS ≥ BTC',
-    exitRule: 'Stop 3,5–5,0% struktural · Target net +2,5R · Alokasi tunggal 30% (tanpa inverted pyramid)',
-  },
   'aggressive-breakout-trader': {
     title: 'Aggressive Momentum',
-    role: '15m / 1H High-Velocity Impulse',
+    role: '1H High-Velocity Impulse · RS vs BTC',
     pf: '1,46',
-    winRate: '44,8%',
-    timeframe: '15m Trigger + 1H/4H',
-    entryRule: 'Breakout 20-bar High + RVOL ≥ 3,5x + Close Strength ≥ 0,75 + Outperform BTC ≥ +2,0% (24H)',
-    exitRule: 'Stop struktural 3,0–5,0% · Target net +3,0R · Breakeven otomatis saat +1,25R',
-  },
-  'mean-reversion-trader': {
-    title: 'Mean Reversion',
-    role: '4H Capitulation Flush Reclaim',
-    pf: '2,42',
-    winRate: '65,4%',
-    timeframe: '4H + Daily Guard',
-    entryRule: 'RSI(14) < 30 + Low menembus Lower Bollinger Band + Bullish Reclaim Close Strength ≥ 0,55',
-    exitRule: 'Stop di bawah swing low flush (3,0–5,0%) · Target kembali ke 4H EMA20 / BB Mid (min. +1,8R net)',
-  },
-  'wyckoff-trader': {
-    title: 'Wyckoff Specialist',
-    role: '4H Accumulation Spring & Reclaim',
-    pf: '1,84',
-    winRate: '52,4%',
-    timeframe: '4H Struktur + 1H',
-    entryRule: 'Undercut 20-bar support box dengan penutupan kembali di atas support + Close Strength ≥ 0,60',
-    exitRule: 'Stop di bawah ekor spring · Target resistance atas accumulation range (+2,2R net)',
-  },
-  'smc-trader': {
-    title: 'SMC Liquidity Sweep',
-    role: '15m/1H 6-Hour Sweep & Displacement',
-    pf: '1,21',
-    winRate: '51,9%',
-    timeframe: '15m Eksekusi + 1H/4H',
-    entryRule: 'Sweep 24-bar (6 jam) liquidity low dalam uptrend 1H/4H + Bullish Displacement Close ≥ 0,65',
-    exitRule: 'Stop di bawah sweep wick (min. 2,5%) · Target opposing liquidity pool (+2,0R net)',
-  },
-  'asymmetry-journal-trader': {
-    title: 'Asymmetry Journal',
-    role: '4H/1D On-Chain Revenue + Pullback',
-    pf: '1,99',
-    winRate: '54,5%',
-    timeframe: 'Daily On-Chain + 4H',
-    entryRule: 'Top DefiLlama Revenue/Fees + 30d Growth positif + 4H Trend Pullback Reclaim di atas EMA50',
-    exitRule: 'Blokir downtrend Daily & MoM Revenue < -10% · Stop struktural · Target min. +1,75R net',
+    winRate: '41,2%',
+    timeframe: '1H Ignition + 4H Trend',
+    entryRule: 'Breakout 24-bar High 1H + RVOL ≥ 3,5x + Close Strength ≥ 0,75 + Outperform BTC ≥ +2,0% (24H) + 4H EMA9 > EMA21',
+    exitRule: 'Stop struktural 3,0–5,0% · Target net +3,0R · Breakeven otomatis saat +1,5R · Time stop 96 jam',
   },
 };
 
@@ -272,7 +227,7 @@ export default async function DeskPage() {
             <span className="text-ink-muted font-medium">
               {formatWibDateTime(snapshot.lastCycle)}
             </span>{' '}
-            · mode {snapshot.deskMode} · strategi <span className="text-blue-400">recovery-v6-usdt</span>
+            · mode {snapshot.deskMode} · strategi <span className="text-blue-400">aggressive-rs-v6</span>
           </p>
         </div>
 
@@ -301,7 +256,7 @@ export default async function DeskPage() {
       {/* Executive KPI Summary Strip */}
       <section className="mb-6 sm:mb-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4" aria-label="Ringkasan KPI Desk Kripto">
         <div className="rounded-xl border border-border bg-surface p-4">
-          <p className="font-mono text-[10px] uppercase tracking-wide text-ink-faint">Total Ekuitas (6 Agen)</p>
+          <p className="font-mono text-[10px] uppercase tracking-wide text-ink-faint">Total Ekuitas ({snapshot.agents.length} Agen Aktif)</p>
           <p className="mt-1.5 font-mono text-xl font-semibold text-ink">{formatIdr(snapshot.totalEquity)}</p>
           <p className={`mt-1 font-mono text-xs font-medium ${deskPnlPct >= 0 ? 'text-positive' : 'text-negative'}`}>
             {deskPnlPct >= 0 ? '+' : ''}
@@ -320,9 +275,9 @@ export default async function DeskPage() {
         </div>
 
         <div className="rounded-xl border border-border bg-surface p-4">
-          <p className="font-mono text-[10px] uppercase tracking-wide text-ink-faint">Validasi Strategi v6</p>
-          <p className="mt-1.5 font-mono text-xl font-semibold text-positive">6 / 6 Validated</p>
-          <p className="mt-1 font-mono text-xs text-ink-muted">Backtest PF 1,21 – 2,42 (Net Fee)</p>
+          <p className="font-mono text-[10px] uppercase tracking-wide text-ink-faint">Fokus Strategi Spot</p>
+          <p className="mt-1.5 font-mono text-xl font-semibold text-positive">Aggressive Momentum</p>
+          <p className="mt-1 font-mono text-xs text-ink-muted">Backtest PF 1,46 · Target 3R Net</p>
         </div>
 
         <div className="rounded-xl border border-border bg-surface p-4">
@@ -330,7 +285,7 @@ export default async function DeskPage() {
           <p className="mt-1.5 font-mono text-xl font-semibold text-blue-300">
             {snapshot.latestScanCandidates?.length ?? 0} Kandidat
           </p>
-          <p className="mt-1 font-mono text-xs text-ink-muted">Max 1–3% risiko/trade · BE +1,25R</p>
+          <p className="mt-1 font-mono text-xs text-ink-muted">Max 1–3% risiko/trade · BE +1,5R</p>
         </div>
       </section>
 
@@ -380,7 +335,7 @@ export default async function DeskPage() {
       {/* Kartu Agen Trading Aktif */}
       <div className="mb-3 flex items-center justify-between">
         <div>
-          <h2 className="font-sans text-base sm:text-lg font-semibold text-ink">Armada Agen Kripto Spot (6 Buku Aktif)</h2>
+          <h2 className="font-sans text-base sm:text-lg font-semibold text-ink">Agen Kripto Spot Aktif ({snapshot.agents.length} Buku Fokus)</h2>
           <p className="font-mono text-[11px] text-ink-faint">Klik kartu agen untuk membuka rincian trading plan, kurva ekuitas, dan jurnal transaksi.</p>
         </div>
       </div>
@@ -396,16 +351,16 @@ export default async function DeskPage() {
       >
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-wide text-blue-400">Validated Trading Plan · v6.0</p>
+            <p className="font-mono text-[10px] uppercase tracking-wide text-blue-400">Validated Trading Plan · aggressive-rs-v6</p>
             <h2 id="crypto-playbook-heading" className="font-sans text-base sm:text-lg font-semibold text-ink">
-              Matriks Setup &amp; Hasil Backtest 6 Agen Kripto
+              Playbook &amp; Hasil Backtest Aggressive Momentum
             </h2>
             <p className="mt-0.5 font-mono text-[11px] text-ink-faint">
-              Seluruh setup dievaluasi dengan potongan biaya transaksi realistis (0,30% per sisi / 0,60% round-trip) dan breakeven otomatis saat +1,25R.
+              Setup dievaluasi dengan potongan biaya transaksi realistis (0,30% per sisi / 0,60% round-trip) dan breakeven otomatis saat +1,5R.
             </p>
           </div>
           <span className="rounded-full border border-positive/30 bg-positive-bg px-2.5 py-1 font-mono text-[10px] font-medium text-positive">
-            Semua Agen PF &gt; 1,00
+            Fokus Tunggal · PF &gt; 1,00
           </span>
         </div>
 

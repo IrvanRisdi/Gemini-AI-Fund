@@ -200,12 +200,7 @@ interface CoinEquityHistoryFile {
 }
 
 export const DEFAULT_AGENTS = [
-  'mean-reversion-trader',
-  'smc-trader',
-  'breakout-specialist',
-  'wyckoff-trader',
   'aggressive-breakout-trader',
-  'asymmetry-journal-trader',
 ];
 
 const DEFAULT_STARTING_BALANCE = 50000000;
@@ -254,7 +249,15 @@ export async function getCoinEquityHistory(): Promise<CoinEquityHistoryPoint[]> 
   const history = await readJson<CoinEquityHistoryFile>('equity-history.json');
   if (!history?.points?.length) return [];
   return history.points
-    .filter((point) => point.date && Number.isFinite(point.totalEquity))
+    .map((point) => {
+      const filteredAgents = Object.fromEntries(
+        Object.entries(point.agents ?? {}).filter(([slug]) => DEFAULT_AGENTS.includes(slug)),
+      );
+      if (Object.keys(filteredAgents).length === 0) return null;
+      const totalEquity = Math.round(Object.values(filteredAgents).reduce((sum, item) => sum + item.equity, 0) * 100) / 100;
+      return { ...point, totalEquity, agents: filteredAgents };
+    })
+    .filter((point): point is CoinEquityHistoryPoint => point !== null && Boolean(point.date) && Number.isFinite(point.totalEquity))
     .sort((left, right) => left.date.localeCompare(right.date));
 }
 
@@ -335,7 +338,7 @@ export async function getDeskSnapshot(): Promise<DeskSnapshot> {
   }
 
   const activeRoster = Object.keys(state.agents || {}).filter(
-    (slug) => state.agents[slug]?.status === 'active' && ledger.agents?.[slug]?.balance
+    (slug) => DEFAULT_AGENTS.includes(slug) && state.agents[slug]?.status === 'active' && ledger.agents?.[slug]?.balance
   );
 
   const rosterToUse = activeRoster.length > 0 ? activeRoster : DEFAULT_AGENTS;

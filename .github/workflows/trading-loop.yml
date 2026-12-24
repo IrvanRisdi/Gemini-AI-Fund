@@ -39,14 +39,7 @@ jobs:
       - name: Install Dependencies
         run: npm ci
 
-      - name: 0. Daily Asymmetry Screen
-        # Rebuilds .desk/asymmetry-feed.json once per UTC day (later cycles
-        # skip). A failed rebuild keeps the previous feed; the agent blocks new
-        # entries once it is older than 48 hours.
-        continue-on-error: true
-        run: npx tsx scripts/asymmetry-screen.ts
-
-      - name: 1. Scan Market Signals
+      - name: 1. Scan Market Signals (Aggressive Breakout Only)
         run: npx tsx scripts/scan-signals.ts
 
       - name: 2. Execute Paper Orders & Update Ledger
