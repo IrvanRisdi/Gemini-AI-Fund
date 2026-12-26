@@ -3,28 +3,717 @@
   "timezone": "Asia/Jakarta",
   "points": [
     {
-      "date": "2026-10-25",
-      "capturedAt": "2026-10-25T00:00:00.000Z",
+      "date": "2026-10-24",
+      "capturedAt": "2026-10-24T16:45:41.500Z",
       "kind": "snapshot",
-      "totalEquity": 300000000,
+      "totalEquity": 50000000,
       "agents": {
-        "breakout-specialist": {
-          "equity": 50000000
-        },
-        "mean-reversion-trader": {
-          "equity": 50000000
-        },
-        "smc-trader": {
-          "equity": 50000000
-        },
-        "wyckoff-trader": {
-          "equity": 50000000
-        },
         "aggressive-breakout-trader": {
           "equity": 50000000
-        },
-        "asymmetry-journal-trader": {
+        }
+      }
+    },
+    {
+      "date": "2026-10-25",
+      "capturedAt": "2026-10-25T16:45:44.936Z",
+      "kind": "snapshot",
+      "totalEquity": 50000000,
+      "agents": {
+        "aggressive-breakout-trader": {
           "equity": 50000000
+        }
+      }
+    },
+    {
+      "date": "2026-10-26",
+      "capturedAt": "2026-10-26T16:45:46.960Z",
+      "kind": "snapshot",
+      "totalEquity": 50000000,
+      "agents": {
+        "aggressive-breakout-trader": {
+          "equity": 50000000
+        }
+      }
+    },
+    {
+      "date": "2026-10-27",
+      "capturedAt": "2026-10-27T16:45:42.998Z",
+      "kind": "snapshot",
+      "totalEquity": 50000000,
+      "agents": {
+        "aggressive-breakout-trader": {
+          "equity": 50000000
+        }
+      }
+    },
+    {
+      "date": "2026-10-28",
+      "capturedAt": "2026-10-28T16:45:47.323Z",
+      "kind": "snapshot",
+      "totalEquity": 50348403.69,
+      "agents": {
+        "aggressive-breakout-trader": {
+          "equity": 50348403.69
+        }
+      }
+    },
+    {
+      "date": "2026-10-29",
+      "capturedAt": "2026-10-29T16:45:44.739Z",
+      "kind": "snapshot",
+      "totalEquity": 50544854.56,
+      "agents": {
+        "aggressive-breakout-trader": {
+          "equity": 50544854.56
+        }
+      }
+    },
+    {
+      "date": "2026-10-30",
+      "capturedAt": "2026-10-30T16:45:46.874Z",
+      "kind": "snapshot",
+      "totalEquity": 48156175.81,
+      "agents": {
+        "aggressive-breakout-trader": {
+          "equity": 48156175.81
+        }
+      }
+    },
+    {
+      "date": "2026-10-31",
+      "capturedAt": "2026-10-31T16:45:38.837Z",
+      "kind": "snapshot",
+      "totalEquity": 47283567.75,
+      "agents": {
+        "aggressive-breakout-trader": {
+          "equity": 47283567.75
+        }
+      }
+    },
+    {
+      "date": "2026-11-01",
+      "capturedAt": "2026-11-01T16:45:46.414Z",
+      "kind": "snapshot",
+      "totalEquity": 47283567.75,
+      "agents": {
+        "aggressive-breakout-trader": {
+          "equity": 47283567.75
+        }
+      }
+    },
+    {
+      "date": "2026-11-02",
+      "capturedAt": "2026-11-02T16:46:04.944Z",
+      "kind": "snapshot",
+      "totalEquity": 47283567.75,
+      "agents": {
+        "aggressive-breakout-trader": {
+          "equity": 47283567.75
+        }
+      }
+    },
+    {
+      "date": "2026-11-03",
+      "capturedAt": "2026-11-03T16:45:45.554Z",
+      "kind": "snapshot",
+      "totalEquity": 47283567.75,
+      "agents": {
+        "aggressive-breakout-trader": {
+          "equity": 47283567.75
+        }
+      }
+    },
+    {
+      "date": "2026-11-04",
+      "capturedAt": "2026-11-04T16:45:45.240Z",
+      "kind": "snapshot",
+      "totalEquity": 47283567.75,
+      "agents": {
+        "aggressive-breakout-trader": {
+          "equity": 47283567.75
+        }
+      }
+    },
+    {
+      "date": "2026-11-05",
+      "capturedAt": "2026-11-05T16:45:38.276Z",
+      "kind": "snapshot",
+      "totalEquity": 47283567.75,
+      "agents": {
+        "aggressive-breakout-trader": {
+          "equity": 47283567.75
+        }
+      }
+    },
+    {
+      "date": "2026-11-06",
+      "capturedAt": "2026-11-06T16:45:47.568Z",
+      "kind": "snapshot",
+      "totalEquity": 50102787.54,
+      "agents": {
+        "aggressive-breakout-trader": {
+          "equity": 50102787.54
+        }
+      }
+    },
+    {
+      "date": "2026-11-07",
+      "capturedAt": "2026-11-07T16:45:38.907Z",
+      "kind": "snapshot",
+      "totalEquity": 50102787.54,
+      "agents": {
+        "aggressive-breakout-trader": {
+          "equity": 50102787.54
+        }
+      }
+    },
+    {
+      "date": "2026-11-08",
+      "capturedAt": "2026-11-08T16:45:44.424Z",
+      "kind": "snapshot",
+      "totalEquity": 50102787.54,
+      "agents": {
+        "aggressive-breakout-trader": {
+          "equity": 50102787.54
+        }
+      }
+    },
+    {
+      "date": "2026-11-09",
+      "capturedAt": "2026-11-09T16:45:44.213Z",
+      "kind": "snapshot",
+      "totalEquity": 50102787.54,
+      "agents": {
+        "aggressive-breakout-trader": {
+          "equity": 50102787.54
+        }
+      }
+    },
+    {
+      "date": "2026-11-10",
+      "capturedAt": "2026-11-10T16:45:48.909Z",
+      "kind": "snapshot",
+      "totalEquity": 50102787.54,
+      "agents": {
+        "aggressive-breakout-trader": {
+          "equity": 50102787.54
+        }
+      }
+    },
+    {
+      "date": "2026-11-11",
+      "capturedAt": "2026-11-11T16:45:40.237Z",
+      "kind": "snapshot",
+      "totalEquity": 50102787.54,
+      "agents": {
+        "aggressive-breakout-trader": {
+          "equity": 50102787.54
+        }
+      }
+    },
+    {
+      "date": "2026-11-12",
+      "capturedAt": "2026-11-12T16:45:39.626Z",
+      "kind": "snapshot",
+      "totalEquity": 50102787.54,
+      "agents": {
+        "aggressive-breakout-trader": {
+          "equity": 50102787.54
+        }
+      }
+    },
+    {
+      "date": "2026-11-13",
+      "capturedAt": "2026-11-13T16:45:44.032Z",
+      "kind": "snapshot",
+      "totalEquity": 48573321.82,
+      "agents": {
+        "aggressive-breakout-trader": {
+          "equity": 48573321.82
+        }
+      }
+    },
+    {
+      "date": "2026-11-14",
+      "capturedAt": "2026-11-14T16:45:47.524Z",
+      "kind": "snapshot",
+      "totalEquity": 58369215.18,
+      "agents": {
+        "aggressive-breakout-trader": {
+          "equity": 58369215.18
+        }
+      }
+    },
+    {
+      "date": "2026-11-15",
+      "capturedAt": "2026-11-15T16:45:40.464Z",
+      "kind": "snapshot",
+      "totalEquity": 58369215.18,
+      "agents": {
+        "aggressive-breakout-trader": {
+          "equity": 58369215.18
+        }
+      }
+    },
+    {
+      "date": "2026-11-16",
+      "capturedAt": "2026-11-16T16:45:44.187Z",
+      "kind": "snapshot",
+      "totalEquity": 58369215.18,
+      "agents": {
+        "aggressive-breakout-trader": {
+          "equity": 58369215.18
+        }
+      }
+    },
+    {
+      "date": "2026-11-17",
+      "capturedAt": "2026-11-17T16:45:45.469Z",
+      "kind": "snapshot",
+      "totalEquity": 58369215.18,
+      "agents": {
+        "aggressive-breakout-trader": {
+          "equity": 58369215.18
+        }
+      }
+    },
+    {
+      "date": "2026-11-18",
+      "capturedAt": "2026-11-18T16:45:42.598Z",
+      "kind": "snapshot",
+      "totalEquity": 58369215.18,
+      "agents": {
+        "aggressive-breakout-trader": {
+          "equity": 58369215.18
+        }
+      }
+    },
+    {
+      "date": "2026-11-19",
+      "capturedAt": "2026-11-19T16:45:46.513Z",
+      "kind": "snapshot",
+      "totalEquity": 58369215.18,
+      "agents": {
+        "aggressive-breakout-trader": {
+          "equity": 58369215.18
+        }
+      }
+    },
+    {
+      "date": "2026-11-20",
+      "capturedAt": "2026-11-20T16:45:41.788Z",
+      "kind": "snapshot",
+      "totalEquity": 58369215.18,
+      "agents": {
+        "aggressive-breakout-trader": {
+          "equity": 58369215.18
+        }
+      }
+    },
+    {
+      "date": "2026-11-21",
+      "capturedAt": "2026-11-21T16:58:25.276Z",
+      "kind": "snapshot",
+      "totalEquity": 58369215.18,
+      "agents": {
+        "aggressive-breakout-trader": {
+          "equity": 58369215.18
+        }
+      }
+    },
+    {
+      "date": "2026-11-22",
+      "capturedAt": "2026-11-22T16:45:43.138Z",
+      "kind": "snapshot",
+      "totalEquity": 58369215.18,
+      "agents": {
+        "aggressive-breakout-trader": {
+          "equity": 58369215.18
+        }
+      }
+    },
+    {
+      "date": "2026-11-23",
+      "capturedAt": "2026-11-22T18:15:44.642Z",
+      "kind": "snapshot",
+      "totalEquity": 58369215.18,
+      "agents": {
+        "aggressive-breakout-trader": {
+          "equity": 58369215.18
+        }
+      }
+    },
+    {
+      "date": "2026-11-24",
+      "capturedAt": "2026-11-24T16:45:45.141Z",
+      "kind": "snapshot",
+      "totalEquity": 58369215.18,
+      "agents": {
+        "aggressive-breakout-trader": {
+          "equity": 58369215.18
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "capturedAt": "2026-11-25T16:45:48.494Z",
+      "kind": "snapshot",
+      "totalEquity": 58369215.18,
+      "agents": {
+        "aggressive-breakout-trader": {
+          "equity": 58369215.18
+        }
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "capturedAt": "2026-11-26T16:45:46.442Z",
+      "kind": "snapshot",
+      "totalEquity": 58369215.18,
+      "agents": {
+        "aggressive-breakout-trader": {
+          "equity": 58369215.18
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "capturedAt": "2026-11-27T16:45:47.291Z",
+      "kind": "snapshot",
+      "totalEquity": 58369215.18,
+      "agents": {
+        "aggressive-breakout-trader": {
+          "equity": 58369215.18
+        }
+      }
+    },
+    {
+      "date": "2026-11-28",
+      "capturedAt": "2026-11-28T16:45:43.492Z",
+      "kind": "snapshot",
+      "totalEquity": 57431721.22,
+      "agents": {
+        "aggressive-breakout-trader": {
+          "equity": 57431721.22
+        }
+      }
+    },
+    {
+      "date": "2026-11-29",
+      "capturedAt": "2026-11-29T16:45:45.272Z",
+      "kind": "snapshot",
+      "totalEquity": 57134322.68,
+      "agents": {
+        "aggressive-breakout-trader": {
+          "equity": 57134322.68
+        }
+      }
+    },
+    {
+      "date": "2026-11-30",
+      "capturedAt": "2026-11-30T16:45:37.797Z",
+      "kind": "snapshot",
+      "totalEquity": 56945690.7,
+      "agents": {
+        "aggressive-breakout-trader": {
+          "equity": 56945690.7
+        }
+      }
+    },
+    {
+      "date": "2026-12-01",
+      "capturedAt": "2026-12-01T16:45:44.467Z",
+      "kind": "snapshot",
+      "totalEquity": 60800294.42,
+      "agents": {
+        "aggressive-breakout-trader": {
+          "equity": 60800294.42
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "capturedAt": "2026-12-02T16:45:46.660Z",
+      "kind": "snapshot",
+      "totalEquity": 56178182.6,
+      "agents": {
+        "aggressive-breakout-trader": {
+          "equity": 56178182.6
+        }
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "capturedAt": "2026-12-03T16:45:45.074Z",
+      "kind": "snapshot",
+      "totalEquity": 53930152.54,
+      "agents": {
+        "aggressive-breakout-trader": {
+          "equity": 53930152.54
+        }
+      }
+    },
+    {
+      "date": "2026-12-04",
+      "capturedAt": "2026-12-04T16:45:43.916Z",
+      "kind": "snapshot",
+      "totalEquity": 53967867.42,
+      "agents": {
+        "aggressive-breakout-trader": {
+          "equity": 53967867.42
+        }
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "capturedAt": "2026-12-05T16:45:46.791Z",
+      "kind": "snapshot",
+      "totalEquity": 54318402.21,
+      "agents": {
+        "aggressive-breakout-trader": {
+          "equity": 54318402.21
+        }
+      }
+    },
+    {
+      "date": "2026-12-06",
+      "capturedAt": "2026-12-06T16:45:40.825Z",
+      "kind": "snapshot",
+      "totalEquity": 54169856.91,
+      "agents": {
+        "aggressive-breakout-trader": {
+          "equity": 54169856.91
+        }
+      }
+    },
+    {
+      "date": "2026-12-07",
+      "capturedAt": "2026-12-07T16:45:41.429Z",
+      "kind": "snapshot",
+      "totalEquity": 54000068.88,
+      "agents": {
+        "aggressive-breakout-trader": {
+          "equity": 54000068.88
+        }
+      }
+    },
+    {
+      "date": "2026-12-08",
+      "capturedAt": "2026-12-08T16:45:47.203Z",
+      "kind": "snapshot",
+      "totalEquity": 54000068.88,
+      "agents": {
+        "aggressive-breakout-trader": {
+          "equity": 54000068.88
+        }
+      }
+    },
+    {
+      "date": "2026-12-09",
+      "capturedAt": "2026-12-09T16:45:46.568Z",
+      "kind": "snapshot",
+      "totalEquity": 54690470.16,
+      "agents": {
+        "aggressive-breakout-trader": {
+          "equity": 54690470.16
+        }
+      }
+    },
+    {
+      "date": "2026-12-10",
+      "capturedAt": "2026-12-10T16:45:45.613Z",
+      "kind": "snapshot",
+      "totalEquity": 69038054.9,
+      "agents": {
+        "aggressive-breakout-trader": {
+          "equity": 69038054.9
+        }
+      }
+    },
+    {
+      "date": "2026-12-11",
+      "capturedAt": "2026-12-11T16:45:40.409Z",
+      "kind": "snapshot",
+      "totalEquity": 69660860.7,
+      "agents": {
+        "aggressive-breakout-trader": {
+          "equity": 69660860.7
+        }
+      }
+    },
+    {
+      "date": "2026-12-12",
+      "capturedAt": "2026-12-12T16:45:43.222Z",
+      "kind": "snapshot",
+      "totalEquity": 70611773.65,
+      "agents": {
+        "aggressive-breakout-trader": {
+          "equity": 70611773.65
+        }
+      }
+    },
+    {
+      "date": "2026-12-13",
+      "capturedAt": "2026-12-13T16:45:39.111Z",
+      "kind": "snapshot",
+      "totalEquity": 70024696.94,
+      "agents": {
+        "aggressive-breakout-trader": {
+          "equity": 70024696.94
+        }
+      }
+    },
+    {
+      "date": "2026-12-14",
+      "capturedAt": "2026-12-14T16:45:44.703Z",
+      "kind": "snapshot",
+      "totalEquity": 66993821.02,
+      "agents": {
+        "aggressive-breakout-trader": {
+          "equity": 66993821.02
+        }
+      }
+    },
+    {
+      "date": "2026-12-15",
+      "capturedAt": "2026-12-15T16:45:52.515Z",
+      "kind": "snapshot",
+      "totalEquity": 66076532,
+      "agents": {
+        "aggressive-breakout-trader": {
+          "equity": 66076532
+        }
+      }
+    },
+    {
+      "date": "2026-12-16",
+      "capturedAt": "2026-12-16T16:45:44.762Z",
+      "kind": "snapshot",
+      "totalEquity": 66076532,
+      "agents": {
+        "aggressive-breakout-trader": {
+          "equity": 66076532
+        }
+      }
+    },
+    {
+      "date": "2026-12-17",
+      "capturedAt": "2026-12-17T16:46:02.443Z",
+      "kind": "snapshot",
+      "totalEquity": 66076532,
+      "agents": {
+        "aggressive-breakout-trader": {
+          "equity": 66076532
+        }
+      }
+    },
+    {
+      "date": "2026-12-18",
+      "capturedAt": "2026-12-18T16:45:52.391Z",
+      "kind": "snapshot",
+      "totalEquity": 71754857.69,
+      "agents": {
+        "aggressive-breakout-trader": {
+          "equity": 71754857.69
+        }
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "capturedAt": "2026-12-19T16:45:47.955Z",
+      "kind": "snapshot",
+      "totalEquity": 73680318.95,
+      "agents": {
+        "aggressive-breakout-trader": {
+          "equity": 73680318.95
+        }
+      }
+    },
+    {
+      "date": "2026-12-20",
+      "capturedAt": "2026-12-20T16:47:24.309Z",
+      "kind": "snapshot",
+      "totalEquity": 74563937.59,
+      "agents": {
+        "aggressive-breakout-trader": {
+          "equity": 74563937.59
+        }
+      }
+    },
+    {
+      "date": "2026-12-21",
+      "capturedAt": "2026-12-21T16:58:58.974Z",
+      "kind": "snapshot",
+      "totalEquity": 71701824.15,
+      "agents": {
+        "aggressive-breakout-trader": {
+          "equity": 71701824.15
+        }
+      }
+    },
+    {
+      "date": "2026-12-22",
+      "capturedAt": "2026-12-22T16:45:51.809Z",
+      "kind": "snapshot",
+      "totalEquity": 71701824.15,
+      "agents": {
+        "aggressive-breakout-trader": {
+          "equity": 71701824.15
+        }
+      }
+    },
+    {
+      "date": "2026-12-23",
+      "capturedAt": "2026-12-23T16:45:49.596Z",
+      "kind": "snapshot",
+      "totalEquity": 69516598.12,
+      "agents": {
+        "aggressive-breakout-trader": {
+          "equity": 69516598.12
+        }
+      }
+    },
+    {
+      "date": "2026-12-24",
+      "capturedAt": "2026-12-24T16:45:45.312Z",
+      "kind": "snapshot",
+      "totalEquity": 69516598.12,
+      "agents": {
+        "aggressive-breakout-trader": {
+          "equity": 69516598.12
+        }
+      }
+    },
+    {
+      "date": "2026-12-25",
+      "capturedAt": "2026-12-25T16:45:47.765Z",
+      "kind": "snapshot",
+      "totalEquity": 73286068.71,
+      "agents": {
+        "aggressive-breakout-trader": {
+          "equity": 73286068.71
+        }
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "capturedAt": "2026-12-26T16:45:47.245Z",
+      "kind": "snapshot",
+      "totalEquity": 73286068.71,
+      "agents": {
+        "aggressive-breakout-trader": {
+          "equity": 73286068.71
+        }
+      }
+    },
+    {
+      "date": "2026-12-27",
+      "capturedAt": "2026-12-26T20:45:54.577Z",
+      "kind": "snapshot",
+      "totalEquity": 73286068.71,
+      "agents": {
+        "aggressive-breakout-trader": {
+          "equity": 73286068.71
         }
       }
     }

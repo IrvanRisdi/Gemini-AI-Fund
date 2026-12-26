@@ -1,40 +1,48 @@
 {
-  "generatedAt": "2026-10-27T11:48:28.889Z",
-  "dateWib": "2026-10-27",
+  "generatedAt": "2026-12-26T04:43:13.960Z",
+  "dateWib": "2026-12-26",
   "session": "ASIA_OPEN",
-  "modelUsed": "gemini-4-argon",
+  "modelUsed": "gemini-3.8-flash",
   "portfolio": {
-    "cryptoEquityIdr": 300000000,
-    "cryptoCashIdr": 300000000,
+    "cryptoEquityIdr": 73286068.7149573,
+    "cryptoCashIdr": 73286068.7149573,
     "cryptoOpenPositions": 0,
     "cryptoPendingOrders": 0,
-    "stockEquityIdr": 500000000,
-    "stockOpenPositions": 0,
-    "totalCombinedEquityIdr": 800000000
+    "stockEquityIdr": 486111715.3500001,
+    "stockOpenPositions": 11,
+    "totalCombinedEquityIdr": 559397784.0649574
   },
   "cryptoSummary": {
     "posture": "WAIT / SELEKTIF — menunggu konfirmasi setup probabilitas tinggi",
-    "regimeReason": "BTC 4H belum memenuhi EMA9/21, harga, dan ADX",
-    "btcPriceUsdt": 80599.41,
-    "btcChange24hPct": null,
-    "pairsScanned": 40,
-    "uptrendCount": 2,
+    "regimeReason": "BTC 4H bullish dan ADX ≥ 18",
+    "btcPriceUsdt": 49024.12,
+    "btcChange24hPct": -0.00706118253490029,
+    "pairsScanned": 38,
+    "uptrendCount": 6,
     "topSetups": [
       {
-        "pair": "BMT/USDT",
+        "pair": "TRX/USDT",
         "agent": "Watchlist 4H Uptrend",
         "entry": "-",
         "stop": "-",
         "target": "-",
-        "note": "Struktur 4H Uptrend (RSI -, RVOL 1.2x) — pantau breakout/pullback"
+        "note": "Struktur 4H Uptrend (RSI -, RVOL 0.4x) — pantau breakout/pullback"
       },
       {
-        "pair": "BOME/USDT",
+        "pair": "TON/USDT",
         "agent": "Watchlist 4H Uptrend",
         "entry": "-",
         "stop": "-",
         "target": "-",
-        "note": "Struktur 4H Uptrend (RSI -, RVOL 1.1x) — pantau breakout/pullback"
+        "note": "Struktur 4H Uptrend (RSI -, RVOL 1.0x) — pantau breakout/pullback"
+      },
+      {
+        "pair": "ZEC/USDT",
+        "agent": "Watchlist 4H Uptrend",
+        "entry": "-",
+        "stop": "-",
+        "target": "-",
+        "note": "Struktur 4H Uptrend (RSI -, RVOL 0.4x) — pantau breakout/pullback"
       }
     ]
   },
@@ -46,68 +54,79 @@
     "regimeLabel": "SELECTIVE",
     "topSetups": [
       {
-        "symbol": "AALI",
-        "name": "Astra Agro Lestari Tbk.",
+        "symbol": "IDEA",
+        "name": "Idea Indonesia Akademi Tbk.",
         "agent": "Top Screener IDX",
-        "price": "Rp 9.625",
-        "entry": "Rp 9.625",
-        "stop": "Rp 9.225",
-        "target": "Rp 10.400",
-        "score": 100,
-        "note": "Sektor  · Skor teknikal & likuiditas 100/100"
+        "price": "Rp 595",
+        "entry": "Rp 595",
+        "stop": "Rp 570",
+        "target": "Rp 645",
+        "score": 95,
+        "note": "Sektor  · Skor teknikal & likuiditas 95/100"
       },
       {
-        "symbol": "SGER",
-        "name": "Sumber Global Energy Tbk.",
-        "agent": "Actionable Setup",
-        "price": "Rp 840",
-        "entry": "Rp 840",
-        "stop": "Rp 805",
-        "target": "Rp 910",
-        "score": 94,
-        "note": "Sektor  · Skor teknikal & likuiditas 94/100"
-      },
-      {
-        "symbol": "INPS",
-        "name": "Indah Prakasa Sentosa Tbk.",
+        "symbol": "ECII",
+        "name": "Electronic City Indonesia Tbk.",
         "agent": "Top Screener IDX",
-        "price": "Rp 1.065",
-        "entry": "Rp 1.065",
-        "stop": "Rp 1.020",
-        "target": "Rp 1.155",
+        "price": "Rp 161",
+        "entry": "Rp 161",
+        "stop": "Rp 154",
+        "target": "Rp 174",
         "score": 85,
         "note": "Sektor  · Skor teknikal & likuiditas 85/100"
       },
       {
-        "symbol": "ISSP",
-        "name": "Steel Pipe Industry of Indones",
+        "symbol": "VICI",
+        "name": "Victoria Care Indonesia Tbk.",
         "agent": "Top Screener IDX",
-        "price": "Rp 450",
-        "entry": "Rp 450",
-        "stop": "Rp 432",
-        "target": "Rp 486",
+        "price": "Rp 1.135",
+        "entry": "Rp 1.135",
+        "stop": "Rp 1.085",
+        "target": "Rp 1.230",
         "score": 85,
         "note": "Sektor  · Skor teknikal & likuiditas 85/100"
       },
       {
-        "symbol": "PTSP",
-        "name": "Pioneerindo Gourmet Internatio",
+        "symbol": "WIDI",
+        "name": "Widiant Jaya Krenindo Tbk.",
         "agent": "Top Screener IDX",
-        "price": "Rp 2.250",
-        "entry": "Rp 2.250",
-        "stop": "Rp 2.160",
-        "target": "Rp 2.430",
+        "price": "Rp 55",
+        "entry": "Rp 55",
+        "stop": "Rp 52",
+        "target": "Rp 60",
         "score": 85,
         "note": "Sektor  · Skor teknikal & likuiditas 85/100"
+      },
+      {
+        "symbol": "GIAA",
+        "name": "Garuda Indonesia (Persero) Tbk",
+        "agent": "Top Screener IDX",
+        "price": "Rp 50",
+        "entry": "Rp 50",
+        "stop": "Rp 50",
+        "target": "Rp 50",
+        "score": 82,
+        "note": "Sektor  · Skor teknikal & likuiditas 82/100"
       }
     ]
   },
   "aiDigest": {
-    "headline": "Fokus Selektif: Pantau BMT/USDT, BOME/USDT di Kripto & AALI, SGER, INPS di Saham IDX dengan Disiplin Stop-Loss Ketat",
-    "marketWeather": "Pasar Kripto saat ini berada pada fase Selektif / Konsolidasi dengan harga acuan BTC di 80,599.41 USDT (2 pair dalam tren naik 4H). Sementara itu, indeks saham Indonesia (IHSG) berada di level menunggu penutupan BEI dengan kecenderungan NEUTRAL (fase pasar: POSTCLOSE). Artinya, kita tidak perlu terburu-buru mengejar harga yang sudah naik tinggi; fokuslah pada aset yang sedang berada di area beli (pullback/breakout valid).",
-    "cryptoRecommendation": "Prioritaskan pemantauan pada BMT/USDT, BOME/USDT. Gunakan strategi antre beli (limit/pullback) atau tunggu penutupan candle 4H yang kuat. Pastikan batas rugi (stop-loss) selalu terpasang sekitar 3,5%–5% di bawah harga beli dan geser stop ke titik impas (breakeven) segera setelah profit berjalan +1,25R.",
-    "stockRecommendation": "Di Bursa Efek Indonesia (BEI), saham dengan skor dan struktur terbaik hari ini adalah AALI, SGER, INPS. Seluruh order harian menggunakan aturan NEXT_OPEN (eksekusi pada pembukaan sesi berikutnya jika tidak terjadi gap >2%) serta dilindungi buffer 30 menit pertama (09:00–09:30 WIB) agar tidak terkena gocekan jarum bawah pembukaan pasar.",
-    "actionableTakeaway": "Total modal kelolaan gabungan saat ini adalah Rp 800.000.000 (Rp 300.000.000 di Kripto Spot & Rp 500.000.000 di Saham IDX). Gunakan maksimal 1–3% risiko per transaksi dan biarkan sistem mengeksekusi hanya peluang dengan rasio untung-rugi (Reward/Risk) minimal 1,8x hingga 3,0x setelah biaya."
+    "headline": "Kripto Masih Menunggu Konfirmasi Tren, Sementara Saham IDX Menawarkan Peluang Taktikal Terpilih",
+    "marketWeather": "Pasar kripto saat ini relatif tenang dan bergerak mendatar dengan Bitcoin bertengger di kisaran 49.024 USDT, mempertahankan struktur tren naik jangka pendek namun volume transaksi masih selektif. Di sisi domestik, IHSG berada dalam fase netral pasca-penutupan perdagangan, menuntut kita untuk lebih cermat dan fokus pada saham-saham dengan kekuatan teknikal tersaring.",
+    "cryptoRecommendation": "Saat ini portofolio kripto berada dalam posisi kas penuh (100% tunai), yang merupakan langkah bijak sembari memantau TRX, TON, dan ZEC yang masuk radar tren naik 4 jam. Belum ada level beli instan (entry/stop/target masih menunggu pola konfirmasi yang matang), sehingga strategi terbaik adalah 'wait and see' hingga terbentuk penembusan harga (breakout) atau koreksi sehat dengan volume yang meyakinkan.",
+    "stockRecommendation": "Dari bursa saham, kami melihat peluang menarik pada IDEA (Entry Rp 595, Stop Rp 570, Target Rp 645) dengan skor tertinggi 95/100, didukung oleh ECII (Entry Rp 161, Stop Rp 154, Target Rp 174) dan VICI (Entry Rp 1.135, Stop Rp 1.085, Target Rp 1.230) yang memiliki rasio risiko-imbalan sangat sehat. Opsi tambahan dengan risiko terukur mencakup WIDI (Entry Rp 55, Stop Rp 52, Target Rp 60), sementara GIAA di harga Rp 50 disarankan hanya untuk dipantau mengingat ruang gerak fraksi batas bawah.",
+    "actionableTakeaway": "Pertahankan disiplin eksekusi Stop Loss pada portofolio saham dan jangan terburu-buru masuk ke pasar kripto sebelum ada sinyal masuk yang tegas. Kunci pertumbuhan modal jangka panjang adalah menjaga risiko tetap kecil saat pasar sedang berkonsolidasi."
   },
-  "whatsappText": "📊 LAPORAN HARIAN GEMINI AI-FUND\n📅 Tanggal: 2026-10-27 (Edisi Pagi Terpadu)\n🧠 Analis AI: gemini-4-argon\n\n💡 Intisari Hari Ini:\nFokus Selektif: Pantau BMT/USDT, BOME/USDT di Kripto & AALI, SGER, INPS di Saham IDX dengan Disiplin Stop-Loss Ketat\n\n🌤️ Cuaca Pasar (Kripto & Saham IDX):\nPasar Kripto saat ini berada pada fase Selektif / Konsolidasi dengan harga acuan BTC di 80,599.41 USDT (2 pair dalam tren naik 4H). Sementara itu, indeks saham Indonesia (IHSG) berada di level menunggu penutupan BEI dengan kecenderungan NEUTRAL (fase pasar: POSTCLOSE). Artinya, kita tidak perlu terburu-buru mengejar harga yang sudah naik tinggi; fokuslah pada aset yang sedang berada di area beli (pullback/breakout valid).\n\n🪙 Rekomendasi & Pantauan Kripto Spot:\nPrioritaskan pemantauan pada BMT/USDT, BOME/USDT. Gunakan strategi antre beli (limit/pullback) atau tunggu penutupan candle 4H yang kuat. Pastikan batas rugi (stop-loss) selalu terpasang sekitar 3,5%–5% di bawah harga beli dan geser stop ke titik impas (breakeven) segera setelah profit berjalan +1,25R.\n1. BMT/USDT (Watchlist 4H Uptrend)\n   • Area Beli: -\n   • Stop: - | Target: -\n   • Catatan: Struktur 4H Uptrend (RSI -, RVOL 1.2x) — pantau breakout/pullback\n2. BOME/USDT (Watchlist 4H Uptrend)\n   • Area Beli: -\n   • Stop: - | Target: -\n   • Catatan: Struktur 4H Uptrend (RSI -, RVOL 1.1x) — pantau breakout/pullback\n\n📈 Rekomendasi & Pantauan Saham IDX (BEI):\nDi Bursa Efek Indonesia (BEI), saham dengan skor dan struktur terbaik hari ini adalah AALI, SGER, INPS. Seluruh order harian menggunakan aturan NEXT_OPEN (eksekusi pada pembukaan sesi berikutnya jika tidak terjadi gap >2%) serta dilindungi buffer 30 menit pertama (09:00–09:30 WIB) agar tidak terkena gocekan jarum bawah pembukaan pasar.\n1. AALI (Astra Agro Lestari Tbk.)\n   • Entry: Rp 9.625 | Stop: Rp 9.225 | Target: Rp 10.400\n   • Catatan: Sektor  · Skor teknikal & likuiditas 100/100\n2. SGER (Sumber Global Energy Tbk.)\n   • Entry: Rp 840 | Stop: Rp 805 | Target: Rp 910\n   • Catatan: Sektor  · Skor teknikal & likuiditas 94/100\n3. INPS (Indah Prakasa Sentosa Tbk.)\n   • Entry: Rp 1.065 | Stop: Rp 1.020 | Target: Rp 1.155\n   • Catatan: Sektor  · Skor teknikal & likuiditas 85/100\n\n💼 Status Portofolio Paper Trading:\n• Total Ekuitas Gabungan: Rp 800.000.000\n• Desk Kripto (6 Agen): Rp 300.000.000 (0 posisi aktif)\n• Desk Saham IDX (5 Agen): Rp 500.000.000 (0 posisi aktif)\n\n🛡️ Panduan Risiko:\nTotal modal kelolaan gabungan saat ini adalah Rp 800.000.000 (Rp 300.000.000 di Kripto Spot & Rp 500.000.000 di Saham IDX). Gunakan maksimal 1–3% risiko per transaksi dan biarkan sistem mengeksekusi hanya peluang dengan rasio untung-rugi (Reward/Risk) minimal 1,8x hingga 3,0x setelah biaya."
+  "whatsappText": "📊 LAPORAN HARIAN GEMINI AI-FUND\n📅 Tanggal: 2026-12-26 (Edisi Pagi Terpadu)\n🧠 Analis AI: gemini-3.8-flash\n\n💡 Intisari Hari Ini:\nKripto Masih Menunggu Konfirmasi Tren, Sementara Saham IDX Menawarkan Peluang Taktikal Terpilih\n\n🌤️ Cuaca Pasar (Kripto & Saham IDX):\nPasar kripto saat ini relatif tenang dan bergerak mendatar dengan Bitcoin bertengger di kisaran 49.024 USDT, mempertahankan struktur tren naik jangka pendek namun volume transaksi masih selektif. Di sisi domestik, IHSG berada dalam fase netral pasca-penutupan perdagangan, menuntut kita untuk lebih cermat dan fokus pada saham-saham dengan kekuatan teknikal tersaring.\n\n🪙 Rekomendasi & Pantauan Kripto Spot:\nSaat ini portofolio kripto berada dalam posisi kas penuh (100% tunai), yang merupakan langkah bijak sembari memantau TRX, TON, dan ZEC yang masuk radar tren naik 4 jam. Belum ada level beli instan (entry/stop/target masih menunggu pola konfirmasi yang matang), sehingga strategi terbaik adalah 'wait and see' hingga terbentuk penembusan harga (breakout) atau koreksi sehat dengan volume yang meyakinkan.\n1. TRX/USDT (Watchlist 4H Uptrend)\n   • Area Beli: -\n   • Stop: - | Target: -\n   • Catatan: Struktur 4H Uptrend (RSI -, RVOL 0.4x) — pantau breakout/pullback\n2. TON/USDT (Watchlist 4H Uptrend)\n   • Area Beli: -\n   • Stop: - | Target: -\n   • Catatan: Struktur 4H Uptrend (RSI -, RVOL 1.0x) — pantau breakout/pullback\n3. ZEC/USDT (Watchlist 4H Uptrend)\n   • Area Beli: -\n   • Stop: - | Target: -\n   • Catatan: Struktur 4H Uptrend (RSI -, RVOL 0.4x) — pantau breakout/pullback\n\n📈 Rekomendasi & Pantauan Saham IDX (BEI):\nDari bursa saham, kami melihat peluang menarik pada IDEA (Entry Rp 595, Stop Rp 570, Target Rp 645) dengan skor tertinggi 95/100, didukung oleh ECII (Entry Rp 161, Stop Rp 154, Target Rp 174) dan VICI (Entry Rp 1.135, Stop Rp 1.085, Target Rp 1.230) yang memiliki rasio risiko-imbalan sangat sehat. Opsi tambahan dengan risiko terukur mencakup WIDI (Entry Rp 55, Stop Rp 52, Target Rp 60), sementara GIAA di harga Rp 50 disarankan hanya untuk dipantau mengingat ruang gerak fraksi batas bawah.\n1. IDEA (Idea Indonesia Akademi Tbk.)\n   • Entry: Rp 595 | Stop: Rp 570 | Target: Rp 645\n   • Catatan: Sektor  · Skor teknikal & likuiditas 95/100\n2. ECII (Electronic City Indonesia Tbk.)\n   • Entry: Rp 161 | Stop: Rp 154 | Target: Rp 174\n   • Catatan: Sektor  · Skor teknikal & likuiditas 85/100\n3. VICI (Victoria Care Indonesia Tbk.)\n   • Entry: Rp 1.135 | Stop: Rp 1.085 | Target: Rp 1.230\n   • Catatan: Sektor  · Skor teknikal & likuiditas 85/100\n\n💼 Status Portofolio Paper Trading:\n• Total Ekuitas Gabungan: Rp 559.397.784\n• Desk Kripto (6 Agen): Rp 73.286.069 (0 posisi aktif)\n• Desk Saham IDX (5 Agen): Rp 486.111.715 (11 posisi aktif)\n\n🛡️ Panduan Risiko:\nPertahankan disiplin eksekusi Stop Loss pada portofolio saham dan jangan terburu-buru masuk ke pasar kripto sebelum ada sinyal masuk yang tegas. Kunci pertumbuhan modal jangka panjang adalah menjaga risiko tetap kecil saat pasar sedang berkonsolidasi.",
+  "telegramDelivery": {
+    "delivered": true,
+    "deliveredTo": [
+      "Telegram Bot PDF + HTML (@NusaQuantBot -> chat_id: 944112243)"
+    ],
+    "tokenConfigured": true,
+    "chatIdConfigured": true,
+    "botUsername": "@NusaQuantBot",
+    "autoDiscoveredChats": 0,
+    "diagnostic": "PDF & Laporan Harian berhasil dikirim ke Telegram melalui @NusaQuantBot."
+  }
 }

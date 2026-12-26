@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "source": "asymmetry-screen",
+  "reportDate": "2026-12-24",
+  "generatedAt": "2026-12-24T00:00:54.644Z",
+  "headline": "Screen otomatis: SKY",
+  "btcFilter": {
+    "greenAbove": 56259,
+    "redBelow": 56259
+  },
+  "assets": [
+    {
+      "ticker": "SKY",
+      "name": "Sky",
+      "score": 7.1,
+      "verdict": "Finalis screen otomatis · akumulasi pullback defensif (tren harian korektif)",
+      "thesis": "MC/HR 8.3x · holder revenue 126 jt USD/thn (+38% 30h) · harga 30h +11%",
+      "invalidation": "Close harian di bawah 0.03867 atau keluar dari shortlist screen",
+      "setups": [
+        {
+          "name": "A · Pullback (draf otomatis)",
+          "kind": "pullback",
+          "primary": true,
+          "entry": [
+            0.04221325,
+            0.044435
+          ],
+          "stop": 0.0386711,
+          "targets": [
+            0.04979,
+            0.05676503671013039,
+            0.057
+          ]
+        }
+      ]
+    }
+  ]
+}
