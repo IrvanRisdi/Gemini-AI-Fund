@@ -1,0 +1,869 @@
+{
+  "generatedAt": "2026-12-26T20:32:21.257Z",
+  "mode": "paper-cron",
+  "startingCapitalUsd": 10000,
+  "totalEquityUsd": 9622.09,
+  "totalPnlPct": -3.78,
+  "btcRegime": {
+    "timestamp": 1798300800000,
+    "close": 49504.36,
+    "ema9": 49326.37205925584,
+    "ema21": 48721.40935544081,
+    "ema200": 51866.79959847542,
+    "adx14": 41.64031887236449,
+    "return24h": 0.0008562126771636258,
+    "macroBull": false,
+    "riskOn": true,
+    "riskOff": false,
+    "livePrice": 49467.12
+  },
+  "llmHealth": {
+    "checkedAt": "2026-12-26T06:32:32.490Z",
+    "ok": true,
+    "modelUsed": "gemini-3.8-flash",
+    "latencyMs": 1189,
+    "detail": "Koneksi & JSON schema gemini-3.8-flash aktif (1189 ms)."
+  },
+  "universe": [
+    "ETHUSDT",
+    "SOLUSDT",
+    "ZECUSDT",
+    "XRPUSDT",
+    "DOGEUSDT",
+    "ADAUSDT",
+    "LINKUSDT",
+    "SUIUSDT",
+    "AVAXUSDT"
+  ],
+  "universeDiagnostics": [
+    {
+      "symbol": "ETHUSDT",
+      "lastPrice": 1579.82,
+      "change24hPct": 0.25,
+      "trend4h": "UPTREND",
+      "atr4hPct": 1.93,
+      "rvol4h": 0.32,
+      "rsVsBtcPct": 0.17,
+      "wyckoff4h": {
+        "status": "WAIT",
+        "directionBias": "long",
+        "passedChecks": [
+          "Volatilitas aman (ATR 1.93% ≤ 8%)",
+          "Range 45-bar padat (5.9 ATR ≤ 7)",
+          "Tren 4H bullish (EMA9 > EMA21)",
+          "Regime BTC/RS mendukung Long"
+        ],
+        "failedChecks": [
+          "Volume kurang (RVOL 0.32x < 1.6x)",
+          "Diblokir: BTC Macro Bear (< 4H EMA200) menolak Long counter-trend",
+          "Close belum tembus Range High ($1625.73)",
+          "Close strength lemah (43% < 65%)"
+        ]
+      },
+      "smc1hBear": {
+        "status": "WAIT",
+        "directionBias": "short",
+        "passedChecks": [
+          "Rezim Bear aktif (BTC < 4H EMA200 -> cari Short)",
+          "Body reclaim sehat (0.19 ATR < 1.6)",
+          "Terjadi Sweep High 16 jam"
+        ],
+        "failedChecks": [
+          "4H Close masih di atas EMA21",
+          "Belum rejection di bawah sweep low / CS 75% > 40%"
+        ]
+      }
+    },
+    {
+      "symbol": "SOLUSDT",
+      "lastPrice": 60.32,
+      "change24hPct": -1.13,
+      "trend4h": "UPTREND",
+      "atr4hPct": 1.88,
+      "rvol4h": 0.3,
+      "rsVsBtcPct": -1.22,
+      "wyckoff4h": {
+        "status": "WAIT",
+        "directionBias": "long",
+        "passedChecks": [
+          "Volatilitas aman (ATR 1.88% ≤ 8%)",
+          "Range 45-bar padat (5.7 ATR ≤ 7)",
+          "Tren 4H bullish (EMA9 > EMA21)",
+          "Close strength kuat (71% ≥ 65%)",
+          "Regime BTC/RS mendukung Long"
+        ],
+        "failedChecks": [
+          "Volume kurang (RVOL 0.30x < 1.6x)",
+          "Diblokir: BTC Macro Bear (< 4H EMA200) menolak Long counter-trend",
+          "Close belum tembus Range High ($62.69)"
+        ]
+      },
+      "smc1hBear": {
+        "status": "WAIT",
+        "directionBias": "short",
+        "passedChecks": [
+          "Rezim Bear aktif (BTC < 4H EMA200 -> cari Short)",
+          "Body reclaim sehat (0.18 ATR < 1.6)"
+        ],
+        "failedChecks": [
+          "4H Close masih di atas EMA21",
+          "Belum ada Sweep High 16 jam",
+          "Belum rejection di bawah sweep low / CS 75% > 40%"
+        ]
+      }
+    },
+    {
+      "symbol": "ZECUSDT",
+      "lastPrice": 807.8,
+      "change24hPct": 0.72,
+      "trend4h": "UPTREND",
+      "atr4hPct": 3.55,
+      "rvol4h": 0.25,
+      "rsVsBtcPct": 0.64,
+      "wyckoff4h": {
+        "status": "WAIT",
+        "directionBias": "long",
+        "passedChecks": [
+          "Volatilitas aman (ATR 3.55% ≤ 8%)",
+          "Tren 4H bullish (EMA9 > EMA21)",
+          "Regime BTC/RS mendukung Long"
+        ],
+        "failedChecks": [
+          "Range 45-bar terlalu lebar (9.0 ATR > 7)",
+          "Volume kurang (RVOL 0.25x < 1.6x)",
+          "Diblokir: BTC Macro Bear (< 4H EMA200) menolak Long counter-trend",
+          "Close belum tembus Range High ($845.00)",
+          "Close strength lemah (58% < 65%)"
+        ]
+      },
+      "smc1hBear": {
+        "status": "WAIT",
+        "directionBias": "short",
+        "passedChecks": [
+          "Rezim Bear aktif (BTC < 4H EMA200 -> cari Short)",
+          "Body reclaim sehat (0.09 ATR < 1.6)"
+        ],
+        "failedChecks": [
+          "4H Close masih di atas EMA21",
+          "Belum ada Sweep High 16 jam",
+          "Belum rejection di bawah sweep low / CS 84% > 40%"
+        ]
+      }
+    },
+    {
+      "symbol": "XRPUSDT",
+      "lastPrice": 0.8075,
+      "change24hPct": -0.91,
+      "trend4h": "UPTREND",
+      "atr4hPct": 1.78,
+      "rvol4h": 0.33,
+      "rsVsBtcPct": -0.99,
+      "wyckoff4h": {
+        "status": "WAIT",
+        "directionBias": "long",
+        "passedChecks": [
+          "Volatilitas aman (ATR 1.78% ≤ 8%)",
+          "Range 45-bar padat (6.8 ATR ≤ 7)",
+          "Tren 4H bullish (EMA9 > EMA21)",
+          "Close strength kuat (69% ≥ 65%)",
+          "Regime BTC/RS mendukung Long"
+        ],
+        "failedChecks": [
+          "Volume kurang (RVOL 0.33x < 1.6x)",
+          "Diblokir: BTC Macro Bear (< 4H EMA200) menolak Long counter-trend",
+          "Close belum tembus Range High ($0.8329)"
+        ]
+      },
+      "smc1hBear": {
+        "status": "WAIT",
+        "directionBias": "short",
+        "passedChecks": [
+          "Rezim Bear aktif (BTC < 4H EMA200 -> cari Short)",
+          "Body reclaim sehat (0.15 ATR < 1.6)"
+        ],
+        "failedChecks": [
+          "4H Close masih di atas EMA21",
+          "Belum ada Sweep High 16 jam",
+          "Belum rejection di bawah sweep low / CS 83% > 40%"
+        ]
+      }
+    },
+    {
+      "symbol": "DOGEUSDT",
+      "lastPrice": 0.0492,
+      "change24hPct": -1.52,
+      "trend4h": "DOWNTREND",
+      "atr4hPct": 1.94,
+      "rvol4h": 0.41,
+      "rsVsBtcPct": -1.61,
+      "wyckoff4h": {
+        "status": "WAIT",
+        "directionBias": "short",
+        "passedChecks": [
+          "Volatilitas aman (ATR 1.94% ≤ 8%)",
+          "Range 45-bar padat (6.2 ATR ≤ 7)",
+          "Tren 4H bearish (EMA9 < EMA21)",
+          "BTC Macro Bear (< 4H EMA200)",
+          "Regime BTC/RS mendukung Short"
+        ],
+        "failedChecks": [
+          "Volume kurang (RVOL 0.41x < 1.6x)",
+          "Close belum jebol Range Low ($0.0467)",
+          "Close strength kurang bearish (38% > 35%)"
+        ]
+      },
+      "smc1hBear": {
+        "status": "WAIT",
+        "directionBias": "short",
+        "passedChecks": [
+          "Rezim Bear aktif (BTC < 4H EMA200 -> cari Short)",
+          "Body reclaim sehat (0.41 ATR < 1.6)",
+          "Bias 4H di bawah EMA21"
+        ],
+        "failedChecks": [
+          "Belum ada Sweep High 16 jam",
+          "Belum rejection di bawah sweep low / CS 52% > 40%"
+        ]
+      }
+    },
+    {
+      "symbol": "ADAUSDT",
+      "lastPrice": 0.1278,
+      "change24hPct": -1.01,
+      "trend4h": "DOWNTREND",
+      "atr4hPct": 2.29,
+      "rvol4h": 0.46,
+      "rsVsBtcPct": -1.09,
+      "wyckoff4h": {
+        "status": "WAIT",
+        "directionBias": "short",
+        "passedChecks": [
+          "Volatilitas aman (ATR 2.29% ≤ 8%)",
+          "Tren 4H bearish (EMA9 < EMA21)",
+          "BTC Macro Bear (< 4H EMA200)"
+        ],
+        "failedChecks": [
+          "Range 45-bar terlalu lebar (11.3 ATR > 7)",
+          "Volume kurang (RVOL 0.46x < 1.6x)",
+          "Close belum jebol Range Low ($0.1218)",
+          "Close strength kurang bearish (69% > 35%)",
+          "Regime BTC belum riskOff & RS -1.1% > -1.5%"
+        ]
+      },
+      "smc1hBear": {
+        "status": "WAIT",
+        "directionBias": "short",
+        "passedChecks": [
+          "Rezim Bear aktif (BTC < 4H EMA200 -> cari Short)",
+          "Body reclaim sehat (0.20 ATR < 1.6)",
+          "Bias 4H di bawah EMA21"
+        ],
+        "failedChecks": [
+          "Belum ada Sweep High 16 jam",
+          "Belum rejection di bawah sweep low / CS 63% > 40%"
+        ]
+      }
+    },
+    {
+      "symbol": "LINKUSDT",
+      "lastPrice": 7.842,
+      "change24hPct": 0.04,
+      "trend4h": "UPTREND",
+      "atr4hPct": 1.84,
+      "rvol4h": 0.51,
+      "rsVsBtcPct": -0.05,
+      "wyckoff4h": {
+        "status": "WAIT",
+        "directionBias": "long",
+        "passedChecks": [
+          "Volatilitas aman (ATR 1.84% ≤ 8%)",
+          "Range 45-bar padat (4.4 ATR ≤ 7)",
+          "Tren 4H bullish (EMA9 > EMA21)",
+          "Close strength kuat (69% ≥ 65%)",
+          "Regime BTC/RS mendukung Long"
+        ],
+        "failedChecks": [
+          "Volume kurang (RVOL 0.51x < 1.6x)",
+          "Diblokir: BTC Macro Bear (< 4H EMA200) menolak Long counter-trend",
+          "Close belum tembus Range High ($8.1170)"
+        ]
+      },
+      "smc1hBear": {
+        "status": "WAIT",
+        "directionBias": "short",
+        "passedChecks": [
+          "Rezim Bear aktif (BTC < 4H EMA200 -> cari Short)",
+          "Body reclaim sehat (0.18 ATR < 1.6)"
+        ],
+        "failedChecks": [
+          "4H Close masih di atas EMA21",
+          "Belum ada Sweep High 16 jam",
+          "Belum rejection di bawah sweep low / CS 76% > 40%"
+        ]
+      }
+    },
+    {
+      "symbol": "SUIUSDT",
+      "lastPrice": 0.5727,
+      "change24hPct": -1.53,
+      "trend4h": "DOWNTREND",
+      "atr4hPct": 2.11,
+      "rvol4h": 0.55,
+      "rsVsBtcPct": -1.62,
+      "wyckoff4h": {
+        "status": "WAIT",
+        "directionBias": "short",
+        "passedChecks": [
+          "Volatilitas aman (ATR 2.11% ≤ 8%)",
+          "Range 45-bar padat (6.6 ATR ≤ 7)",
+          "Tren 4H bearish (EMA9 < EMA21)",
+          "BTC Macro Bear (< 4H EMA200)",
+          "Regime BTC/RS mendukung Short"
+        ],
+        "failedChecks": [
+          "Volume kurang (RVOL 0.55x < 1.6x)",
+          "Close belum jebol Range Low ($0.5445)",
+          "Close strength kurang bearish (81% > 35%)"
+        ]
+      },
+      "smc1hBear": {
+        "status": "WAIT",
+        "directionBias": "short",
+        "passedChecks": [
+          "Rezim Bear aktif (BTC < 4H EMA200 -> cari Short)",
+          "Body reclaim sehat (0.11 ATR < 1.6)",
+          "Bias 4H di bawah EMA21"
+        ],
+        "failedChecks": [
+          "Belum ada Sweep High 16 jam",
+          "Belum rejection di bawah sweep low / CS 64% > 40%"
+        ]
+      }
+    },
+    {
+      "symbol": "AVAXUSDT",
+      "lastPrice": 5.747,
+      "change24hPct": -2.51,
+      "trend4h": "DOWNTREND",
+      "atr4hPct": 1.82,
+      "rvol4h": 0.56,
+      "rsVsBtcPct": -2.59,
+      "wyckoff4h": {
+        "status": "WAIT",
+        "directionBias": "short",
+        "passedChecks": [
+          "Volatilitas aman (ATR 1.82% ≤ 8%)",
+          "Range 45-bar padat (6.5 ATR ≤ 7)",
+          "Tren 4H bearish (EMA9 < EMA21)",
+          "BTC Macro Bear (< 4H EMA200)",
+          "Regime BTC/RS mendukung Short"
+        ],
+        "failedChecks": [
+          "Volume kurang (RVOL 0.56x < 1.6x)",
+          "Close belum jebol Range Low ($5.5400)",
+          "Close strength kurang bearish (74% > 35%)"
+        ]
+      },
+      "smc1hBear": {
+        "status": "WAIT",
+        "directionBias": "short",
+        "passedChecks": [
+          "Rezim Bear aktif (BTC < 4H EMA200 -> cari Short)",
+          "Body reclaim sehat (0.13 ATR < 1.6)",
+          "Bias 4H di bawah EMA21"
+        ],
+        "failedChecks": [
+          "Belum ada Sweep High 16 jam",
+          "Belum rejection di bawah sweep low / CS 76% > 40%"
+        ]
+      }
+    }
+  ],
+  "agents": [
+    {
+      "agent": "wyckoff-4h",
+      "allocationShare": 0.7,
+      "equityUsd": 6686.67,
+      "freeCashUsd": 6686.67,
+      "pnlPct": -4.48,
+      "maxDrawdownPct": 4.56,
+      "openPositions": 0,
+      "pendingOrders": 0,
+      "closedTrades": 7,
+      "winRatePct": 28.6,
+      "profitFactor": 0.09,
+      "shadowAbComparison": {
+        "quantOnlyNetPnlUsd": -384.16,
+        "geminiAdjustedNetPnlUsd": -313.34,
+        "vetoCalibration": {
+          "totalEvaluated": 7,
+          "vetoCount": 0,
+          "vetoSavedR": 0,
+          "vetoMissedR": 0,
+          "downgradeCount": 5,
+          "downgradeNetDeltaR": 0,
+          "summary": "Belum cukup sampel kalibrasi A/B (gunakan penilaian objektif standar)."
+        }
+      },
+      "killSwitchActive": false,
+      "killSwitchReason": "DAILY_LOSS_LOCK: Rugi harian 2.50% >= 2% (cooldown 24j hingga 2026-12-04T23:32:19.977Z)"
+    },
+    {
+      "agent": "smc-1h-bear",
+      "allocationShare": 0.3,
+      "equityUsd": 2935.42,
+      "freeCashUsd": 2935.42,
+      "pnlPct": -2.15,
+      "maxDrawdownPct": 2.15,
+      "openPositions": 0,
+      "pendingOrders": 0,
+      "closedTrades": 10,
+      "winRatePct": 40,
+      "profitFactor": 0.46,
+      "shadowAbComparison": {
+        "quantOnlyNetPnlUsd": -91.11,
+        "geminiAdjustedNetPnlUsd": -64.59,
+        "vetoCalibration": {
+          "totalEvaluated": 10,
+          "vetoCount": 0,
+          "vetoSavedR": 0,
+          "vetoMissedR": 0,
+          "downgradeCount": 9,
+          "downgradeNetDeltaR": 0,
+          "summary": "Belum cukup sampel kalibrasi A/B (gunakan penilaian objektif standar)."
+        }
+      },
+      "killSwitchActive": false,
+      "killSwitchReason": null
+    }
+  ],
+  "openPositions": [],
+  "pendingOrders": [],
+  "recentTrades": [
+    {
+      "id": "tr-pos-wyckoff-4h-BNBUSDT-short-1797307200000",
+      "clientOrderId": "wyckoff-4h-BNBUSDT-1797307200000",
+      "agent": "wyckoff-4h",
+      "symbol": "BNBUSDT",
+      "side": "short",
+      "openedAt": "2026-12-15T10:25:00.000Z",
+      "closedAt": "2026-12-17T14:50:00.000Z",
+      "holdHours": 52.4,
+      "entryPrice": 428.44,
+      "exitPrice": 443.36,
+      "leverage": 2,
+      "partialTpEnabled": true,
+      "tp1Hit": false,
+      "pnlUsd": -68.5,
+      "rMultiple": -1.016,
+      "quantOnlyPnlUsd": -102.75,
+      "quantOnlyRMultiple": -1.016,
+      "geminiAction": "DOWNGRADE",
+      "feesUsd": 2.28,
+      "fundingUsd": 1.12,
+      "mfeR": 0.826,
+      "maeR": 1.11,
+      "closeReason": "Stop Loss Struktur/ATR"
+    },
+    {
+      "id": "tr-pos-wyckoff-4h-ETHUSDT-short-1797278400000",
+      "clientOrderId": "wyckoff-4h-ETHUSDT-1797278400000",
+      "agent": "wyckoff-4h",
+      "symbol": "ETHUSDT",
+      "side": "short",
+      "openedAt": "2026-12-15T12:30:00.000Z",
+      "closedAt": "2026-12-17T01:40:00.000Z",
+      "holdHours": 37.2,
+      "entryPrice": 1397.84,
+      "exitPrice": 1394.77,
+      "leverage": 1,
+      "partialTpEnabled": true,
+      "tp1Hit": true,
+      "pnlUsd": 16.06,
+      "rMultiple": 0.479,
+      "quantOnlyPnlUsd": 32.13,
+      "quantOnlyRMultiple": 0.479,
+      "geminiAction": "DOWNGRADE",
+      "feesUsd": 0.84,
+      "fundingUsd": 0.21,
+      "mfeR": 1.455,
+      "maeR": 0.391,
+      "closeReason": "Chandelier Trailing Stop (Runner)"
+    },
+    {
+      "id": "tr-pos-smc-1h-bear-ZECUSDT-short-1797454800000",
+      "clientOrderId": "smc-1h-bear-ZECUSDT-1797454800000",
+      "agent": "smc-1h-bear",
+      "symbol": "ZECUSDT",
+      "side": "short",
+      "openedAt": "2026-12-16T22:00:00.000Z",
+      "closedAt": "2026-12-16T23:40:00.000Z",
+      "holdHours": 1.7,
+      "entryPrice": 630.11,
+      "exitPrice": 653.31,
+      "leverage": 1,
+      "partialTpEnabled": true,
+      "tp1Hit": false,
+      "pnlUsd": -14.74,
+      "rMultiple": -1,
+      "quantOnlyPnlUsd": -29.48,
+      "quantOnlyRMultiple": -1,
+      "geminiAction": "DOWNGRADE",
+      "feesUsd": 0.47,
+      "fundingUsd": 0,
+      "mfeR": 0,
+      "maeR": 1.003,
+      "closeReason": "Stop Loss Struktur/ATR"
+    },
+    {
+      "id": "tr-pos-smc-1h-bear-NVDABUSDT-short-1797433200000",
+      "clientOrderId": "smc-1h-bear-NVDABUSDT-1797433200000",
+      "agent": "smc-1h-bear",
+      "symbol": "NVDABUSDT",
+      "side": "short",
+      "openedAt": "2026-12-16T18:35:00.000Z",
+      "closedAt": "2026-12-16T20:50:00.000Z",
+      "holdHours": 2.3,
+      "entryPrice": 120.9,
+      "exitPrice": 124.14,
+      "leverage": 2,
+      "partialTpEnabled": true,
+      "tp1Hit": false,
+      "pnlUsd": -29.8,
+      "rMultiple": -1,
+      "quantOnlyPnlUsd": -44.69,
+      "quantOnlyRMultiple": -1,
+      "geminiAction": "DOWNGRADE",
+      "feesUsd": 1.29,
+      "fundingUsd": 0,
+      "mfeR": 0,
+      "maeR": 1.031,
+      "closeReason": "Stop Loss Struktur/ATR"
+    },
+    {
+      "id": "tr-pos-smc-1h-bear-NVDABUSDT-short-1797019200000",
+      "clientOrderId": "smc-1h-bear-NVDABUSDT-1797019200000",
+      "agent": "smc-1h-bear",
+      "symbol": "NVDABUSDT",
+      "side": "short",
+      "openedAt": "2026-12-11T21:10:00.000Z",
+      "closedAt": "2026-12-16T04:50:00.000Z",
+      "holdHours": 103.7,
+      "entryPrice": 128,
+      "exitPrice": 120.9463,
+      "leverage": 1,
+      "partialTpEnabled": true,
+      "tp1Hit": true,
+      "pnlUsd": 22.62,
+      "rMultiple": 1.526,
+      "quantOnlyPnlUsd": 45.25,
+      "quantOnlyRMultiple": 1.526,
+      "geminiAction": "DOWNGRADE",
+      "feesUsd": 0.71,
+      "fundingUsd": 0.49,
+      "mfeR": 3.647,
+      "maeR": 0.556,
+      "closeReason": "Chandelier Trailing Stop (Runner)"
+    },
+    {
+      "id": "tr-pos-smc-1h-bear-SOLUSDT-short-1797231600000",
+      "clientOrderId": "smc-1h-bear-SOLUSDT-1797231600000",
+      "agent": "smc-1h-bear",
+      "symbol": "SOLUSDT",
+      "side": "short",
+      "openedAt": "2026-12-14T08:00:00.000Z",
+      "closedAt": "2026-12-14T13:50:00.000Z",
+      "holdHours": 5.8,
+      "entryPrice": 57.92,
+      "exitPrice": 57.79,
+      "leverage": 1,
+      "partialTpEnabled": true,
+      "tp1Hit": true,
+      "pnlUsd": 6.8,
+      "rMultiple": 0.461,
+      "quantOnlyPnlUsd": 13.6,
+      "quantOnlyRMultiple": 0.461,
+      "geminiAction": "DOWNGRADE",
+      "feesUsd": 1.06,
+      "fundingUsd": 0,
+      "mfeR": 1.071,
+      "maeR": 0,
+      "closeReason": "Chandelier Trailing Stop (Runner)"
+    },
+    {
+      "id": "tr-pos-smc-1h-bear-HYPEUSDT-short-1797062400000",
+      "clientOrderId": "smc-1h-bear-HYPEUSDT-1797062400000",
+      "agent": "smc-1h-bear",
+      "symbol": "HYPEUSDT",
+      "side": "short",
+      "openedAt": "2026-12-12T09:00:00.000Z",
+      "closedAt": "2026-12-13T04:50:00.000Z",
+      "holdHours": 19.8,
+      "entryPrice": 60.09,
+      "exitPrice": 61.19,
+      "leverage": 1,
+      "partialTpEnabled": true,
+      "tp1Hit": false,
+      "pnlUsd": -15.02,
+      "rMultiple": -1.013,
+      "quantOnlyPnlUsd": -30.04,
+      "quantOnlyRMultiple": -1.013,
+      "geminiAction": "DOWNGRADE",
+      "feesUsd": 0.92,
+      "fundingUsd": 0.15,
+      "mfeR": 0.948,
+      "maeR": 1.194,
+      "closeReason": "Stop Loss Struktur/ATR"
+    },
+    {
+      "id": "tr-pos-wyckoff-4h-SOXLBUSDT-short-1796644800000",
+      "clientOrderId": "wyckoff-4h-SOXLBUSDT-1796644800000",
+      "agent": "wyckoff-4h",
+      "symbol": "SOXLBUSDT",
+      "side": "short",
+      "openedAt": "2026-12-08T02:05:00.000Z",
+      "closedAt": "2026-12-09T14:35:00.000Z",
+      "holdHours": 36.5,
+      "entryPrice": 34.65,
+      "exitPrice": 34.57,
+      "leverage": 1,
+      "partialTpEnabled": true,
+      "tp1Hit": true,
+      "pnlUsd": 16.23,
+      "rMultiple": 0.483,
+      "quantOnlyPnlUsd": 32.46,
+      "quantOnlyRMultiple": 0.483,
+      "geminiAction": "DOWNGRADE",
+      "feesUsd": 0.65,
+      "fundingUsd": 0.11,
+      "mfeR": 2.034,
+      "maeR": 0.672,
+      "closeReason": "Chandelier Trailing Stop (Runner)"
+    },
+    {
+      "id": "tr-pos-smc-1h-bear-NVDABUSDT-short-1796716800000",
+      "clientOrderId": "smc-1h-bear-NVDABUSDT-1796716800000",
+      "agent": "smc-1h-bear",
+      "symbol": "NVDABUSDT",
+      "side": "short",
+      "openedAt": "2026-12-08T09:00:00.000Z",
+      "closedAt": "2026-12-09T12:35:00.000Z",
+      "holdHours": 27.6,
+      "entryPrice": 133.62,
+      "exitPrice": 131.46,
+      "leverage": 1,
+      "partialTpEnabled": true,
+      "tp1Hit": true,
+      "pnlUsd": 11.51,
+      "rMultiple": 0.783,
+      "quantOnlyPnlUsd": 23.03,
+      "quantOnlyRMultiple": 0.783,
+      "geminiAction": "DOWNGRADE",
+      "feesUsd": 0.81,
+      "fundingUsd": 0.1,
+      "mfeR": 2.163,
+      "maeR": 0.208,
+      "closeReason": "Chandelier Trailing Stop (Runner)"
+    },
+    {
+      "id": "tr-pos-smc-1h-bear-SOLUSDT-short-1796731200000",
+      "clientOrderId": "smc-1h-bear-SOLUSDT-1796731200000",
+      "agent": "smc-1h-bear",
+      "symbol": "SOLUSDT",
+      "side": "short",
+      "openedAt": "2026-12-08T18:00:00.000Z",
+      "closedAt": "2026-12-09T07:05:00.000Z",
+      "holdHours": 13.1,
+      "entryPrice": 60.24,
+      "exitPrice": 60.11,
+      "leverage": 2,
+      "partialTpEnabled": true,
+      "tp1Hit": true,
+      "pnlUsd": 13.66,
+      "rMultiple": 0.463,
+      "quantOnlyPnlUsd": 20.48,
+      "quantOnlyRMultiple": 0.463,
+      "geminiAction": "DOWNGRADE",
+      "feesUsd": 1.54,
+      "fundingUsd": 0.13,
+      "mfeR": 1.043,
+      "maeR": 0.705,
+      "closeReason": "Chandelier Trailing Stop (Runner)"
+    },
+    {
+      "id": "tr-pos-smc-1h-bear-ETHUSDT-short-1796554800000",
+      "clientOrderId": "smc-1h-bear-ETHUSDT-1796554800000",
+      "agent": "smc-1h-bear",
+      "symbol": "ETHUSDT",
+      "side": "short",
+      "openedAt": "2026-12-06T12:15:00.000Z",
+      "closedAt": "2026-12-06T16:20:00.000Z",
+      "holdHours": 4.1,
+      "entryPrice": 1413,
+      "exitPrice": 1463.78,
+      "leverage": 1,
+      "partialTpEnabled": true,
+      "tp1Hit": false,
+      "pnlUsd": -14.79,
+      "rMultiple": -1,
+      "quantOnlyPnlUsd": -29.57,
+      "quantOnlyRMultiple": -1,
+      "geminiAction": "DOWNGRADE",
+      "feesUsd": 0.49,
+      "fundingUsd": 0,
+      "mfeR": 0.1,
+      "maeR": 1.019,
+      "closeReason": "Stop Loss Struktur/ATR"
+    },
+    {
+      "id": "tr-pos-smc-1h-bear-SOLUSDT-short-1796529600000",
+      "clientOrderId": "smc-1h-bear-SOLUSDT-1796529600000",
+      "agent": "smc-1h-bear",
+      "symbol": "SOLUSDT",
+      "side": "short",
+      "openedAt": "2026-12-06T05:20:00.000Z",
+      "closedAt": "2026-12-06T12:30:00.000Z",
+      "holdHours": 7.2,
+      "entryPrice": 59.02,
+      "exitPrice": 61.6,
+      "leverage": 1,
+      "partialTpEnabled": true,
+      "tp1Hit": false,
+      "pnlUsd": -14.86,
+      "rMultiple": -1.001,
+      "quantOnlyPnlUsd": -29.72,
+      "quantOnlyRMultiple": -1.001,
+      "geminiAction": "DOWNGRADE",
+      "feesUsd": 0.41,
+      "fundingUsd": 0,
+      "mfeR": 0.26,
+      "maeR": 1.016,
+      "closeReason": "Stop Loss Struktur/ATR"
+    },
+    {
+      "id": "tr-pos-wyckoff-4h-ETHUSDT-short-1796472000000",
+      "clientOrderId": "wyckoff-4h-ETHUSDT-1796472000000",
+      "agent": "wyckoff-4h",
+      "symbol": "ETHUSDT",
+      "side": "short",
+      "openedAt": "2026-12-05T16:00:00.000Z",
+      "closedAt": "2026-12-05T17:35:00.000Z",
+      "holdHours": 1.6,
+      "entryPrice": 1289.82,
+      "exitPrice": 1367.21,
+      "leverage": 1,
+      "partialTpEnabled": true,
+      "tp1Hit": false,
+      "pnlUsd": -33.78,
+      "rMultiple": -1,
+      "quantOnlyPnlUsd": -67.56,
+      "quantOnlyRMultiple": -1,
+      "geminiAction": "DOWNGRADE",
+      "feesUsd": 0.68,
+      "fundingUsd": 0,
+      "mfeR": 0.216,
+      "maeR": 1.023,
+      "closeReason": "Stop Loss Struktur/ATR"
+    },
+    {
+      "id": "tr-pos-wyckoff-4h-ETHUSDT-short-1796284800000",
+      "clientOrderId": "wyckoff-4h-ETHUSDT-1796284800000",
+      "agent": "wyckoff-4h",
+      "symbol": "ETHUSDT",
+      "side": "short",
+      "openedAt": "2026-12-03T14:00:00.000Z",
+      "closedAt": "2026-12-03T16:00:00.000Z",
+      "holdHours": 2,
+      "entryPrice": 1561.71,
+      "exitPrice": 1621.23,
+      "leverage": 2,
+      "partialTpEnabled": true,
+      "tp1Hit": false,
+      "pnlUsd": -69.3,
+      "rMultiple": -1,
+      "quantOnlyPnlUsd": -69.3,
+      "quantOnlyRMultiple": -1,
+      "geminiAction": "APPROVE",
+      "feesUsd": 2.15,
+      "fundingUsd": 0,
+      "mfeR": 0.14,
+      "maeR": 1.038,
+      "closeReason": "Stop Loss Struktur/ATR"
+    },
+    {
+      "id": "tr-pos-wyckoff-4h-SOLUSDT-short-1796284800000",
+      "clientOrderId": "wyckoff-4h-SOLUSDT-1796284800000",
+      "agent": "wyckoff-4h",
+      "symbol": "SOLUSDT",
+      "side": "short",
+      "openedAt": "2026-12-03T14:00:00.000Z",
+      "closedAt": "2026-12-03T16:00:00.000Z",
+      "holdHours": 2,
+      "entryPrice": 65.93,
+      "exitPrice": 68.63,
+      "leverage": 3,
+      "partialTpEnabled": true,
+      "tp1Hit": false,
+      "pnlUsd": -103.87,
+      "rMultiple": -0.999,
+      "quantOnlyPnlUsd": -103.87,
+      "quantOnlyRMultiple": -0.999,
+      "geminiAction": "APPROVE",
+      "feesUsd": 3.02,
+      "fundingUsd": 0,
+      "mfeR": 0.048,
+      "maeR": 1.099,
+      "closeReason": "Stop Loss Struktur/ATR"
+    },
+    {
+      "id": "tr-pos-wyckoff-4h-NEARUSDT-long-1796083200000",
+      "clientOrderId": "wyckoff-4h-NEARUSDT-1796083200000",
+      "agent": "wyckoff-4h",
+      "symbol": "NEARUSDT",
+      "side": "long",
+      "openedAt": "2026-12-01T04:10:00.000Z",
+      "closedAt": "2026-12-02T00:00:00.000Z",
+      "holdHours": 19.8,
+      "entryPrice": 3.296,
+      "exitPrice": 3.137,
+      "leverage": 2,
+      "partialTpEnabled": true,
+      "tp1Hit": false,
+      "pnlUsd": -70.18,
+      "rMultiple": -1.003,
+      "quantOnlyPnlUsd": -105.27,
+      "quantOnlyRMultiple": -1.003,
+      "geminiAction": "DOWNGRADE",
+      "feesUsd": 1.66,
+      "fundingUsd": 0.28,
+      "mfeR": 0.383,
+      "maeR": 1.011,
+      "closeReason": "Stop Loss Struktur/ATR"
+    },
+    {
+      "id": "tr-pos-smc-1h-bear-ZECUSDT-short-1795644000000",
+      "clientOrderId": "smc-1h-bear-ZECUSDT-1795644000000",
+      "agent": "smc-1h-bear",
+      "symbol": "ZECUSDT",
+      "side": "short",
+      "openedAt": "2026-11-25T23:10:00.000Z",
+      "closedAt": "2026-11-26T00:15:00.000Z",
+      "holdHours": 1.1,
+      "entryPrice": 757.61,
+      "exitPrice": 783.47,
+      "leverage": 2,
+      "partialTpEnabled": true,
+      "tp1Hit": false,
+      "pnlUsd": -29.97,
+      "rMultiple": -1,
+      "quantOnlyPnlUsd": -29.97,
+      "quantOnlyRMultiple": -1,
+      "geminiAction": "APPROVE",
+      "feesUsd": 1.03,
+      "fundingUsd": 0,
+      "mfeR": 0,
+      "maeR": 1.214,
+      "closeReason": "Stop Loss Struktur/ATR"
+    }
+  ]
+}

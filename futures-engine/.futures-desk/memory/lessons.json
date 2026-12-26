@@ -1,0 +1,55 @@
+{
+  "updatedAt": "2026-12-20T14:00:39.672Z",
+  "maxLessons": 10,
+  "lessons": [
+    {
+      "id": "lesson-chop-adx-filter",
+      "lesson": "Lakukan DOWNGRADE ke 1x leverage atau VETO setup short crypto major jika ADX14 BTC berada di bawah 18.",
+      "evidence": "ADX 15.96 menyebabkan 6 stop out beruntun pada ETH, SOL, dan ZEC dengan rerata MAE 1.05R dan rerata MFE hanya 0.12R.",
+      "addedAt": "2026-12-20T14:00:39.672Z",
+      "confidence": "HIGH"
+    },
+    {
+      "id": "lesson-fast-invalidation-time-stop",
+      "lesson": "Wajibkan cut manual jika posisi SMC 1H berjalan >= 2 jam dengan MFE < 0.25R dan MAE > 0.8R.",
+      "evidence": "4 trade short (ZEC 1.1j & 1.7j, ETH 1.6j, SOL 2j) langsung tersapu SL penuh dengan MFE maksimum 0.216R.",
+      "addedAt": "2026-12-20T14:00:39.672Z",
+      "confidence": "HIGH"
+    },
+    {
+      "id": "lesson-macro-trend-alignment",
+      "lesson": "Larang (VETO) setup Long altcoin saat BTC berada di bawah EMA200 dan EMA9 berada di bawah EMA21.",
+      "evidence": "NEARUSDT Long terhenti pada SL penuh -1.003R dengan MAE 1.011R ketika BTC berada di 46,505 vs EMA200 54,311.",
+      "addedAt": "2026-12-20T14:00:39.672Z",
+      "confidence": "HIGH"
+    },
+    {
+      "id": "lesson-synthetic-stock-priority",
+      "lesson": "Pertahankan eksekusi short pada proxy saham AS (NVDAB, SOXLB) saat volume altcoin melemah.",
+      "evidence": "Tiga trade short NVDAB dan SOXLB menghasilkan gabungan +2.792R (MFE hingga 3.647R), menjadi penyumbang return positif terbesar.",
+      "addedAt": "2026-12-20T14:00:39.672Z",
+      "confidence": "HIGH"
+    },
+    {
+      "id": "lesson-correlation-major-cap",
+      "lesson": "Batasi akumulasi exposure searah pada pair berkorelasi tinggi (ETH & SOL) maksimal 1 posisi aktif di seluruh agen.",
+      "evidence": "Short serentak pada ETH dan SOL terhenti di SL secara bersamaan pada durasi 2 jam dengan kerugian masing-masing -1.0R.",
+      "addedAt": "2026-12-20T14:00:39.672Z",
+      "confidence": "HIGH"
+    },
+    {
+      "id": "lesson-trailing-lock-mfe2r",
+      "lesson": "Kunci minimal 1.0R profit terproteksi jika MFE trade telah melampaui 2.0R untuk menghindari over-giveback Chandelier.",
+      "evidence": "NVDABUSDT mencatat MFE 3.647R namun hanya merealisasikan 1.526R, SOXLBUSDT MFE 2.034R hanya menghasilkan 0.483R.",
+      "addedAt": "2026-12-20T14:00:39.672Z",
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "lesson-downgrade-regime-validation",
+      "lesson": "Terapkan aksi DOWNGRADE leverage otomatis ke batas minimum saat kondisi market teridentifikasi neutral-chop.",
+      "evidence": "14 aksi DOWNGRADE berhasil menghemat total $97.34 loss di kedua agen tanpa memicu vetoMissedR sama sekali.",
+      "addedAt": "2026-12-20T14:00:39.672Z",
+      "confidence": "HIGH"
+    }
+  ]
+}

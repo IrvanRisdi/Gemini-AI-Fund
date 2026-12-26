@@ -1,0 +1,116 @@
+{
+  "generatedAt": "2026-12-20T14:00:29.689Z",
+  "dateWib": "2026-12-20",
+  "totalEquityUsd": 9622.09,
+  "totalPnlPct": -3.78,
+  "agentStats": [
+    {
+      "agent": "wyckoff-4h",
+      "label": "Wyckoff-4H (Core)",
+      "allocationPct": 70,
+      "equityUsd": 6686.67,
+      "startEquityUsd": 7000,
+      "pnlPct": -4.48,
+      "weeklyTrades": 2,
+      "totalTrades": 7,
+      "winRatePct": 28.6,
+      "profitFactor": 0.09,
+      "avgMfeR": 0.73,
+      "avgMaeR": 0.91,
+      "quantOnlyPnlUsd": -384.16,
+      "geminiPnlUsd": -313.34,
+      "vetoSummary": "Belum cukup sampel kalibrasi A/B (gunakan penilaian objektif standar).",
+      "alphaDecay": false
+    },
+    {
+      "agent": "smc-1h-bear",
+      "label": "SMC-1H-Bear (Booster)",
+      "allocationPct": 30,
+      "equityUsd": 2935.42,
+      "startEquityUsd": 3000,
+      "pnlPct": -2.15,
+      "weeklyTrades": 4,
+      "totalTrades": 10,
+      "winRatePct": 40,
+      "profitFactor": 0.46,
+      "avgMfeR": 0.92,
+      "avgMaeR": 0.79,
+      "quantOnlyPnlUsd": -91.11,
+      "geminiPnlUsd": -64.59,
+      "vetoSummary": "Belum cukup sampel kalibrasi A/B (gunakan penilaian objektif standar).",
+      "alphaDecay": false
+    }
+  ],
+  "headline": "Koreksi Terbendung oleh Eksekusi DOWNGRADE: ADX Rendah Picu False Breakdown pada Crypto Major, Runner Ekuitas Sintetis Selamatkan Portofolio",
+  "keyFindings": [
+    "SMC-1H-Bear mengungguli Wyckoff-4H dengan PnL -2.15% vs -4.48% didorong oleh reli short NVDABUSDT (+1.526R dan +0.783R) dan SOXLBUSDT (+0.483R).",
+    "BTC berada pada zona non-trending dengan ADX14 sebesar 15.96 di bawah EMA200 (54,311.55), memicu 6 dari 7 posisi crypto major (ETH, SOL, BNB, ZEC) terkena SL dalam durasi hold 1.1–7.2 jam.",
+    "Semua posisi yang terkena SL cepat (<4.1 jam) menunjukkan MFE sangat rendah (0.00R - 0.26R) dengan MAE langsung menembus 1.0R - 1.21R.",
+    "Slippage atau penalti trailing tampak signifikan pada trade pemenang: MFE NVDABUSDT mencapai 3.647R namun direalisasikan di 1.526R, SOXLBUSDT MFE 2.034R terealisasi di 0.483R."
+  ],
+  "vetoAssessment": "Keputusan DOWNGRADE terbukti sangat defensif dan efektif memangkas kerugian nominal (Gemini PnL gabungan -$377.93 vs Quant-Only -$475.27, menghemat $97.34 atau ~20.5% loss), tanpa adanya missed-profit karena pemenang tetap tereksekusi dengan ukuran proporsional.",
+  "recommendedLessons": [
+    {
+      "id": "lesson-chop-adx-filter",
+      "lesson": "Lakukan DOWNGRADE ke 1x leverage atau VETO setup short crypto major jika ADX14 BTC berada di bawah 18.",
+      "evidence": "ADX 15.96 menyebabkan 6 stop out beruntun pada ETH, SOL, dan ZEC dengan rerata MAE 1.05R dan rerata MFE hanya 0.12R.",
+      "addedAt": "2026-12-20T14:00:39.672Z",
+      "confidence": "HIGH"
+    },
+    {
+      "id": "lesson-fast-invalidation-time-stop",
+      "lesson": "Wajibkan cut manual jika posisi SMC 1H berjalan >= 2 jam dengan MFE < 0.25R dan MAE > 0.8R.",
+      "evidence": "4 trade short (ZEC 1.1j & 1.7j, ETH 1.6j, SOL 2j) langsung tersapu SL penuh dengan MFE maksimum 0.216R.",
+      "addedAt": "2026-12-20T14:00:39.672Z",
+      "confidence": "HIGH"
+    },
+    {
+      "id": "lesson-macro-trend-alignment",
+      "lesson": "Larang (VETO) setup Long altcoin saat BTC berada di bawah EMA200 dan EMA9 berada di bawah EMA21.",
+      "evidence": "NEARUSDT Long terhenti pada SL penuh -1.003R dengan MAE 1.011R ketika BTC berada di 46,505 vs EMA200 54,311.",
+      "addedAt": "2026-12-20T14:00:39.672Z",
+      "confidence": "HIGH"
+    },
+    {
+      "id": "lesson-synthetic-stock-priority",
+      "lesson": "Pertahankan eksekusi short pada proxy saham AS (NVDAB, SOXLB) saat volume altcoin melemah.",
+      "evidence": "Tiga trade short NVDAB dan SOXLB menghasilkan gabungan +2.792R (MFE hingga 3.647R), menjadi penyumbang return positif terbesar.",
+      "addedAt": "2026-12-20T14:00:39.672Z",
+      "confidence": "HIGH"
+    },
+    {
+      "id": "lesson-correlation-major-cap",
+      "lesson": "Batasi akumulasi exposure searah pada pair berkorelasi tinggi (ETH & SOL) maksimal 1 posisi aktif di seluruh agen.",
+      "evidence": "Short serentak pada ETH dan SOL terhenti di SL secara bersamaan pada durasi 2 jam dengan kerugian masing-masing -1.0R.",
+      "addedAt": "2026-12-20T14:00:39.672Z",
+      "confidence": "HIGH"
+    },
+    {
+      "id": "lesson-trailing-lock-mfe2r",
+      "lesson": "Kunci minimal 1.0R profit terproteksi jika MFE trade telah melampaui 2.0R untuk menghindari over-giveback Chandelier.",
+      "evidence": "NVDABUSDT mencatat MFE 3.647R namun hanya merealisasikan 1.526R, SOXLBUSDT MFE 2.034R hanya menghasilkan 0.483R.",
+      "addedAt": "2026-12-20T14:00:39.672Z",
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": "lesson-downgrade-regime-validation",
+      "lesson": "Terapkan aksi DOWNGRADE leverage otomatis ke batas minimum saat kondisi market teridentifikasi neutral-chop.",
+      "evidence": "14 aksi DOWNGRADE berhasil menghemat total $97.34 loss di kedua agen tanpa memicu vetoMissedR sama sekali.",
+      "addedAt": "2026-12-20T14:00:39.672Z",
+      "confidence": "HIGH"
+    }
+  ],
+  "modelUsed": "gemini-3.8-flash",
+  "telegramHtml": "📊 <b>LAPORAN MINGGUAN FUTURES ENGINE</b>\n📅 Tanggal: <b>2026-12-20 WIB</b>  |  🧠 Audit AI: <code>gemini-3.8-flash</code>\n\n💡 <b>Intisari Audit Minggu Ini:</b>\nKoreksi Terbendung oleh Eksekusi DOWNGRADE: ADX Rendah Picu False Breakdown pada Crypto Major, Runner Ekuitas Sintetis Selamatkan Portofolio\n\n💼 <b>Portofolio Paper Futures (Isolated 1x–3x):</b>\n• Total Ekuitas: <b>$9,622.09</b> (-3.78%)\n• Kompas Pasar: BTC $46,506 · Rezim 4H EMA200: <b>BEAR (Core + SMC-1H Aktif)</b>\n\n🤖 <b>Kinerja 2 Agen &amp; Kalibrasi Shadow A/B:</b>\n• <b>Wyckoff-4H (Core)</b> (70%): <b>$6,686.67</b> (-4.48%)\n   ↳ Minggu ini: 2 trade · Total: 7 (WR 28.6% · PF 0.09)\n   ↳ MFE/MAE: +0.73R / -0.91R · A/B Gemini vs Quant: +$70.82\n• <b>SMC-1H-Bear (Booster)</b> (30%): <b>$2,935.42</b> (-2.15%)\n   ↳ Minggu ini: 4 trade · Total: 10 (WR 40% · PF 0.46)\n   ↳ MFE/MAE: +0.92R / -0.79R · A/B Gemini vs Quant: +$26.52\n\n🔍 <b>Temuan Forensik (gemini-3.8-flash):</b>\n1. SMC-1H-Bear mengungguli Wyckoff-4H dengan PnL -2.15% vs -4.48% didorong oleh reli short NVDABUSDT (+1.526R dan +0.783R) dan SOXLBUSDT (+0.483R).\n2. BTC berada pada zona non-trending dengan ADX14 sebesar 15.96 di bawah EMA200 (54,311.55), memicu 6 dari 7 posisi crypto major (ETH, SOL, BNB, ZEC) terkena SL dalam durasi hold 1.1–7.2 jam.\n3. Semua posisi yang terkena SL cepat (&lt;4.1 jam) menunjukkan MFE sangat rendah (0.00R - 0.26R) dengan MAE langsung menembus 1.0R - 1.21R.\n4. Slippage atau penalti trailing tampak signifikan pada trade pemenang: MFE NVDABUSDT mencapai 3.647R namun direalisasikan di 1.526R, SOXLBUSDT MFE 2.034R terealisasi di 0.483R.\n\n🛡️ <b>Evaluasi Veto &amp; Conviction:</b>\nKeputusan DOWNGRADE terbukti sangat defensif dan efektif memangkas kerugian nominal (Gemini PnL gabungan -$377.93 vs Quant-Only -$475.27, menghemat $97.34 atau ~20.5% loss), tanpa adanya missed-profit karena pemenang tetap tereksekusi dengan ukuran proporsional.\n\n🧠 <b>Memori Terdistilasi (lessons.json — Aktif Minggu Depan):</b>\n1. Lakukan DOWNGRADE ke 1x leverage atau VETO setup short crypto major jika ADX14 BTC berada di bawah 18.\n2. Wajibkan cut manual jika posisi SMC 1H berjalan &gt;= 2 jam dengan MFE &lt; 0.25R dan MAE &gt; 0.8R.\n3. Larang (VETO) setup Long altcoin saat BTC berada di bawah EMA200 dan EMA9 berada di bawah EMA21.\n4. Pertahankan eksekusi short pada proxy saham AS (NVDAB, SOXLB) saat volume altcoin melemah.\n5. Batasi akumulasi exposure searah pada pair berkorelasi tinggi (ETH &amp; SOL) maksimal 1 posisi aktif di seluruh agen.",
+  "plainText": "LAPORAN MINGGUAN FUTURES ENGINE — 2026-12-20 WIB\nModel Audit: gemini-3.8-flash\nIntisari: Koreksi Terbendung oleh Eksekusi DOWNGRADE: ADX Rendah Picu False Breakdown pada Crypto Major, Runner Ekuitas Sintetis Selamatkan Portofolio\nTotal Ekuitas: $9,622.09 (-3.78%)\n\nKinerja Agen:\n- Wyckoff-4H (Core): $6,686.67 (-4.48%) | 7 trade | WR 28.6% | PF 0.09\n- SMC-1H-Bear (Booster): $2,935.42 (-2.15%) | 10 trade | WR 40% | PF 0.46\n\nTemuan Forensik:\n1. SMC-1H-Bear mengungguli Wyckoff-4H dengan PnL -2.15% vs -4.48% didorong oleh reli short NVDABUSDT (+1.526R dan +0.783R) dan SOXLBUSDT (+0.483R).\n2. BTC berada pada zona non-trending dengan ADX14 sebesar 15.96 di bawah EMA200 (54,311.55), memicu 6 dari 7 posisi crypto major (ETH, SOL, BNB, ZEC) terkena SL dalam durasi hold 1.1–7.2 jam.\n3. Semua posisi yang terkena SL cepat (<4.1 jam) menunjukkan MFE sangat rendah (0.00R - 0.26R) dengan MAE langsung menembus 1.0R - 1.21R.\n4. Slippage atau penalti trailing tampak signifikan pada trade pemenang: MFE NVDABUSDT mencapai 3.647R namun direalisasikan di 1.526R, SOXLBUSDT MFE 2.034R terealisasi di 0.483R.\n\nEvaluasi Veto: Keputusan DOWNGRADE terbukti sangat defensif dan efektif memangkas kerugian nominal (Gemini PnL gabungan -$377.93 vs Quant-Only -$475.27, menghemat $97.34 atau ~20.5% loss), tanpa adanya missed-profit karena pemenang tetap tereksekusi dengan ukuran proporsional.\n\nLessons Aktif:\n1. Lakukan DOWNGRADE ke 1x leverage atau VETO setup short crypto major jika ADX14 BTC berada di bawah 18.\n2. Wajibkan cut manual jika posisi SMC 1H berjalan >= 2 jam dengan MFE < 0.25R dan MAE > 0.8R.\n3. Larang (VETO) setup Long altcoin saat BTC berada di bawah EMA200 dan EMA9 berada di bawah EMA21.\n4. Pertahankan eksekusi short pada proxy saham AS (NVDAB, SOXLB) saat volume altcoin melemah.\n5. Batasi akumulasi exposure searah pada pair berkorelasi tinggi (ETH & SOL) maksimal 1 posisi aktif di seluruh agen.",
+  "telegramDelivery": {
+    "delivered": true,
+    "deliveredTo": [
+      "Telegram (@NusaQuantBot -> chat_id: 944112243)"
+    ],
+    "tokenConfigured": true,
+    "chatIdConfigured": true,
+    "botUsername": "@NusaQuantBot",
+    "diagnostic": "Terkirim ke Telegram (@NusaQuantBot -> chat_id: 944112243)"
+  }
+}
