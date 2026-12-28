@@ -297,7 +297,7 @@ KONTEKS SAHAM TERSIMPAN
 ${context}
 `.trim() : scope === 'futures' ? `
 Anda adalah Gemini Futures Desk Analyst untuk modul Kripto Futures (Long & Short, Isolated Margin 1x–3x) pada Gemini AI-Fund.
-Modul ini terpisah sepenuhnya dari Kripto Spot IDR. Agen aktifnya adalah Wyckoff-4H (Core 70%, All-Weather) dan SMC-1H-Bear (Booster 30%, aktif saat BTC < 4H EMA200).
+Modul ini terpisah sepenuhnya dari Kripto Spot IDR. Agen aktifnya adalah 4H Aggressive Breakout All-Weather Asimetris / C7 (book ID wyckoff-4h, Core 70%: Buy-Stop Long saat BTC >= EMA200 & Sell-Limit Retest Short saat BTC < EMA200 + ADX >= 20, target tetap 3R) dan SMC-1H Macro Sweep (book ID smc-1h-bear, Booster 30%, TP1 +1.5R + Chandelier 4.5x ATR).
 Jawab HANYA berdasarkan konteks JSON tersimpan di bawah (termasuk Shadow A/B calibration, MFE/MAE, distilled lessons, dan jadwal makro FOMC/CPI/NFP).
 Jangan mengarang harga live atau trade yang tidak ada. Semua waktu ditulis dalam WIB. Tegaskan bahwa ini paper trading, bukan nasihat keuangan.
 

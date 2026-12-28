@@ -60,21 +60,33 @@ function simulateCandidate(
   const expiryBars = sig.timeframe === '4h' ? Math.ceil(sig.expiryHours / 4) : sig.expiryHours;
   const timeStopBars = sig.timeframe === '4h' ? Math.ceil(sig.timeStopHours / 4) : sig.timeStopHours;
 
+  const isStopOrder = sig.orderType === 'stop';
   let filledAt = -1;
   let entry = 0;
   for (let j = idx + 1; j <= Math.min(bars.length - 1, idx + expiryBars); j++) {
     const b = bars[j]!;
-    if (sig.side === 'long' && b.low <= sig.stopPrice) return null;
-    if (sig.side === 'short' && b.high >= sig.stopPrice) return null;
+    if (isStopOrder) {
+      if (sig.side === 'long' && b.low <= sig.stopPrice && b.high < sig.entryHigh) return null;
+      if (sig.side === 'short' && b.high >= sig.stopPrice && b.low > sig.entryLow) return null;
+    } else {
+      if (sig.side === 'long' && b.low <= sig.stopPrice) return null;
+      if (sig.side === 'short' && b.high >= sig.stopPrice) return null;
+    }
 
-    const touched =
-      sig.side === 'long'
+    const touched = isStopOrder
+      ? sig.side === 'long'
+        ? b.high >= sig.entryHigh
+        : b.low <= sig.entryLow
+      : sig.side === 'long'
         ? b.low <= sig.entryHigh * (1 - strictPenetration) && b.high >= sig.entryLow
         : b.high >= sig.entryLow * (1 + strictPenetration) && b.low <= sig.entryHigh;
     if (touched) {
       filledAt = j;
-      entry =
-        sig.side === 'long'
+      entry = isStopOrder
+        ? sig.side === 'long'
+          ? Math.max(sig.entryHigh, b.open)
+          : Math.min(sig.entryLow, b.open)
+        : sig.side === 'long'
           ? Math.min(sig.entryHigh, Math.max(sig.entryLow, b.open))
           : Math.max(sig.entryLow, Math.min(sig.entryHigh, b.open));
       break;
@@ -89,7 +101,13 @@ function simulateCandidate(
   const netRiskPct = (initRisk + DEFAULT_FEE_PER_SIDE * (entry + sig.stopPrice)) / entry;
   const targetNotional = (equityRef * sig.conviction.baseRiskPct) / netRiskPct;
   const precision = getPrecisionForSymbol(sig.symbol, precisionMap);
-  const execPlan = planOrderExecution(targetNotional, entry, sig.tp1Price, precision, 0.5);
+  const execPlan = planOrderExecution(
+    targetNotional,
+    entry,
+    sig.tp1Price,
+    precision,
+    sig.disablePartialTp ? 0 : 0.5,
+  );
   if (!execPlan.accepted) return null;
 
   let activeStop = sig.stopPrice;

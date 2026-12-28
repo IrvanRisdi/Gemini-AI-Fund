@@ -300,6 +300,18 @@ export function planOrderExecution(
     };
   }
 
+  if (!(partialRatio > 0 && partialRatio < 1)) {
+    return {
+      accepted: true,
+      totalQty,
+      totalNotionalUsd,
+      tp1Qty: totalQty,
+      runnerQty: 0,
+      partialTpEnabled: false,
+      precisionNote: `Fixed 100% Target Exit: qty=${totalQty} ($${totalNotionalUsd.toFixed(2)}) [step=${precision.stepSize}, minNotional=$${precision.minNotional}].`,
+    };
+  }
+
   const tp1Qty = floorToStep(totalQty * partialRatio, precision.stepSize);
   const runnerQty = floorToStep(totalQty - tp1Qty, precision.stepSize);
   const tp1Notional = tp1Qty * tp1Price;

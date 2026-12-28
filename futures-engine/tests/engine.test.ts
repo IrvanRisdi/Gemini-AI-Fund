@@ -1,8 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { computeIndicators } from '../src/indicators.js';
 import { getPrecisionForSymbol, planOrderExecution } from '../src/market-data.js';
 import { evaluateMacroWindow, loadMacroEvents } from '../src/macro-calendar.js';
-import { adaptiveStructuralStop, buildConviction } from '../src/strategies.js';
+import {
+  adaptiveStructuralStop,
+  buildConviction,
+  CHANDELIER_TRAIL_ATR,
+  evaluateWyckoff4HAt,
+  TP1_R_MULTIPLE,
+} from '../src/strategies.js';
 import {
   enforceAsymmetricGuardrail,
   PRETRADE_MODEL_PRIORITY,
@@ -442,4 +449,106 @@ test('Futures Gemini model priorities use cost-effective Flash models only', () 
     assert.ok(list.every((m) => m.includes('flash')));
     assert.ok(list.every((m) => !/(argon|neon|carbon|hydrogen|pro)/i.test(m)));
   }
+});
+
+test('C7 All-Weather 4H Aggressive Breakout fires Buy-Stop in Bull, Sell-Limit Retest in Bear (ADX>=20), and disables partial TP', () => {
+  // Build 70 synthetic 4H bars with steady base then decisive breakout / breakdown
+  const makeBars = (mode: 'bull' | 'bear') => {
+    const bars = [];
+    const baseTs = Date.UTC(2026, 0, 1);
+    for (let i = 0; i < 69; i++) {
+      // Gentle uptrend (bull) or downtrend (bear) for EMA9 vs EMA21 alignment, flat in last 20 bars
+      const drift = i < 48 ? (mode === 'bull' ? 95 + i * 0.1 : 105 - i * 0.1) : 100;
+      bars.push({
+        timestamp: baseTs + i * 4 * 3_600_000,
+        open: drift,
+        high: drift + 1.2,
+        low: drift - 1.2,
+        close: drift + (mode === 'bull' ? 0.1 : -0.1),
+        volume: 1000,
+      });
+    }
+    if (mode === 'bull') {
+      // Bar 69: breakout above 20-bar high (101.2) within 1.2 ATR (~0.88 ATR), RVOL 2.5x, CS > 0.75, +3.3% 24h
+      bars.push({
+        timestamp: baseTs + 69 * 4 * 3_600_000,
+        open: 100.8,
+        high: 103.6,
+        low: 100.6,
+        close: 103.3,
+        volume: 2500,
+      });
+    } else {
+      // Bar 69: breakdown below 20-bar low (98.8) within 1.2 ATR (~0.88 ATR), RVOL 2.0x, CS < 0.25, -3.3% 24h
+      bars.push({
+        timestamp: baseTs + 69 * 4 * 3_600_000,
+        open: 99.2,
+        high: 99.4,
+        low: 96.4,
+        close: 96.7,
+        volume: 2000,
+      });
+    }
+    return computeIndicators(bars);
+  };
+
+  // 1. Bull Macro -> Buy-Stop Breakout, Fixed 3R, max 2x leverage
+  const bullInd = makeBars('bull');
+  const bullBtc = {
+    timestamp: Date.UTC(2026, 0, 12),
+    close: 70_000,
+    ema9: 69_500,
+    ema21: 68_000,
+    ema200: 60_000,
+    adx14: 18,
+    return24h: 0.005, // pair +3.0% -> RS +2.5% >= +2%
+    macroBull: true,
+    riskOn: true,
+    riskOff: false,
+  };
+  const longSig = evaluateWyckoff4HAt('SOLUSDT', bullInd, 69, bullBtc);
+  assert.ok(longSig, 'Expected C7 Bull Buy-Stop signal');
+  assert.equal(longSig.side, 'long');
+  assert.equal(longSig.orderType, 'stop');
+  assert.equal(longSig.disablePartialTp, true);
+  assert.ok(longSig.conviction.baseLeverage >= 1 && longSig.conviction.baseLeverage <= 2);
+  assert.equal(longSig.expiryHours, 12);
+
+  // 2. Bear Macro with low ADX (< 20) -> MUST be blocked (chop filter)
+  const bearInd = makeBars('bear');
+  const bearChopBtc = {
+    ...bullBtc,
+    close: 50_000,
+    ema9: 50_500,
+    ema21: 52_000,
+    ema200: 60_000,
+    adx14: 15, // below 20 -> chop!
+    return24h: -0.005,
+    macroBull: false,
+    riskOn: false,
+    riskOff: false,
+  };
+  assert.equal(evaluateWyckoff4HAt('SOLUSDT', bearInd, 69, bearChopBtc), null);
+
+  // 3. Bear Macro with ADX >= 20 -> Sell-Limit Retest, Fixed 3R, max 2x leverage
+  const bearTrendBtc = { ...bearChopBtc, adx14: 24, riskOff: true };
+  const shortSig = evaluateWyckoff4HAt('SOLUSDT', bearInd, 69, bearTrendBtc);
+  assert.ok(shortSig, 'Expected C7 Bear Sell-Limit Retest signal');
+  assert.equal(shortSig.side, 'short');
+  assert.equal(shortSig.orderType, 'limit');
+  assert.equal(shortSig.disablePartialTp, true);
+  assert.ok(shortSig.conviction.baseLeverage >= 1 && shortSig.conviction.baseLeverage <= 2);
+  assert.equal(shortSig.expiryHours, 24);
+
+  // 4. planOrderExecution with partialRatio=0 enforces Fixed 100% Target Exit
+  const solPrec = getPrecisionForSymbol('SOLUSDT');
+  const fixedPlan = planOrderExecution(200, 100, 115, solPrec, 0);
+  assert.equal(fixedPlan.accepted, true);
+  assert.equal(fixedPlan.partialTpEnabled, false);
+  assert.equal(fixedPlan.tp1Qty, fixedPlan.totalQty);
+  assert.equal(fixedPlan.runnerQty, 0);
+
+  // 5. SMC widened exit parameters verified
+  assert.equal(TP1_R_MULTIPLE, 1.5);
+  assert.equal(CHANDELIER_TRAIL_ATR, 4.5);
 });

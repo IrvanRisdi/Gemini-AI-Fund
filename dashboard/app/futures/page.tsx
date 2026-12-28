@@ -33,18 +33,18 @@ const AGENT_META: Record<
   { title: string; badge: string; timeframe: string; desc: string; backtest: string }
 > = {
   'wyckoff-4h': {
-    title: 'Wyckoff-4H (Core)',
-    badge: '70% Modal · All-Weather',
-    timeframe: '4H · Long & Short',
-    desc: 'Breakout/Breakdown konsolidasi padat 45 bar 4H + limit retest. SL adaptif Struktur/1,5×ATR, Partial TP1 50% @ +1,2R, runner Chandelier 3,0×ATR.',
-    backtest: 'Uji 3 Thn: PF 1,47 · WR 56,0% · DD 13,9%',
+    title: '4H Aggressive Breakout (Core)',
+    badge: '70% Modal · All-Weather Asimetris (C7)',
+    timeframe: '4H · Buy-Stop Bull / Limit-Retest Bear',
+    desc: 'All-Weather 4H Asimetris: Bull (BTC ≥ EMA200) entry Buy-Stop breakout 20-bar (RVOL ≥ 2,0x, RS ≥ +2%); Bear (BTC < EMA200 & ADX ≥ 20) entry Sell-Limit retest breakdown (RVOL ≥ 1,8x, RS ≤ -2%). SL 3–5%, Fixed Target 3,0R, maks 2x.',
+    backtest: 'Uji 3 Thn (2024–2026): PF 1,28 · +127,9% · Bull 1,46 / Chop 1,22 / Bear 1,18',
   },
   'smc-1h-bear': {
-    title: 'SMC-1H-Bear (Booster)',
-    badge: '30% Modal · Bear Specialist',
-    timeframe: '1H (Bias 4H) · Aktif saat BTC < EMA200',
-    desc: 'Sapuan likuiditas 24 jam + reclaim kuat pada rezim bear makro. SL adaptif 1,2%–6,0%, Partial TP1 50% @ +1,2R + Chandelier 3,0×ATR.',
-    backtest: 'Uji 3 Thn (Bear): PF 1,22 · WR 53,2%',
+    title: 'SMC-1H Macro Sweep (Booster)',
+    badge: '30% Modal · Macro-Aligned Sweep',
+    timeframe: '1H (Bias 4H) · Long Bull / Short Bear',
+    desc: 'Sapuan likuiditas 16 jam + reclaim kuat searah rezim BTC EMA200. SL 1,8×ATR (1,2%–6,0%), Partial TP1 50% @ +1,5R + Chandelier Runner lebar 4,5×ATR.',
+    backtest: 'Uji 3 Thn: Macro-Aligned Sweep · TP1 +1,5R & Trail 4,5×ATR',
   },
 };
 
@@ -135,8 +135,8 @@ export default async function FuturesDeskPage() {
               <>
                 <span className={summary.btcRegime.macroBull ? 'text-positive' : 'text-amber-300'}>
                   {summary.btcRegime.macroBull
-                    ? 'BULL MACRO (Wyckoff Core)'
-                    : 'BEAR MACRO (Core + SMC-1H Aktif)'}
+                    ? 'BULL MACRO (4H Buy-Stop + SMC Long)'
+                    : 'BEAR MACRO (4H Limit-Retest + SMC Short)'}
                 </span>
                 <span className="block text-[10px] text-ink-faint">
                   Close 4H: {fmtPrice(summary.btcRegime.close)} · EMA200: {fmtPrice(summary.btcRegime.ema200)}
@@ -269,8 +269,8 @@ export default async function FuturesDeskPage() {
               <tr>
                 <th className="py-2 pr-3">Token &amp; Harga</th>
                 <th className="px-3 py-2">Metrik 4H</th>
-                <th className="px-3 py-2">Evaluasi Wyckoff-4H (Core)</th>
-                <th className="py-2 pl-3">Evaluasi SMC-1H-Bear (Booster)</th>
+                <th className="px-3 py-2">Evaluasi 4H Aggressive Breakout (Core)</th>
+                <th className="py-2 pl-3">Evaluasi SMC-1H Macro Sweep (Booster)</th>
               </tr>
             </thead>
             <tbody>

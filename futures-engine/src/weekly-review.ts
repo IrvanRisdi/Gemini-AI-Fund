@@ -75,7 +75,7 @@ export function buildWeeklyTelegramHtml(params: {
 
   const regimeText =
     btcClose != null
-      ? `BTC $${btcClose.toLocaleString('en-US', { maximumFractionDigits: 0 })} · Rezim 4H EMA200: <b>${btcMacroBull ? 'BULL (Core Wyckoff)' : 'BEAR (Core + SMC-1H Aktif)'}</b>`
+      ? `BTC $${btcClose.toLocaleString('en-US', { maximumFractionDigits: 0 })} · Rezim 4H EMA200: <b>${btcMacroBull ? 'BULL (4H Buy-Stop + SMC Long)' : 'BEAR (4H Limit-Retest + SMC Short)'}</b>`
       : 'Data BTC belum tersedia';
 
   const agentLines = agentStats.map((a) => {
@@ -182,7 +182,7 @@ async function main() {
 
     return {
       agent: book.agent,
-      label: book.agent === 'wyckoff-4h' ? 'Wyckoff-4H (Core)' : 'SMC-1H-Bear (Booster)',
+      label: book.agent === 'wyckoff-4h' ? '4H Aggressive Breakout (Core)' : 'SMC-1H Macro Sweep (Booster)',
       allocationPct: Math.round(book.allocationShare * 100),
       equityUsd: Number(eq.toFixed(2)),
       startEquityUsd: Number(startEq.toFixed(2)),

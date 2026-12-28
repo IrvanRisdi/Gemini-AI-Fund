@@ -1,4 +1,5 @@
 export type Side = 'long' | 'short';
+export type OrderType = 'limit' | 'stop';
 export type AgentId = 'wyckoff-4h' | 'smc-1h-bear';
 export type Timeframe = '5m' | '1h' | '4h';
 export type LeverageTier = 0 | 1 | 2 | 3;
@@ -62,6 +63,8 @@ export interface SignalCandidate {
   agent: AgentId;
   symbol: string; // e.g. SOLUSDT
   side: Side;
+  orderType?: OrderType; // 'limit' (default) or 'stop' (Buy-Stop Breakout)
+  disablePartialTp?: boolean; // true = 100% fixed exit at tp1Price (no partial/Chandelier)
   timeframe: '1h' | '4h';
   signalBarAt: number;
   entryLow: number;
@@ -119,6 +122,8 @@ export interface PendingOrder {
   agent: AgentId;
   symbol: string;
   side: Side;
+  orderType?: OrderType;
+  disablePartialTp?: boolean;
   timeframe: '1h' | '4h';
   createdAt: string;
   expiresAt: string;
@@ -164,6 +169,7 @@ export interface OpenPosition {
   remainingQty: number;
   tp1Qty: number;
   partialTpEnabled: boolean;
+  disablePartialTp?: boolean;
   tp1Hit: boolean;
   realizedPartialPnlUsd: number;
   fundingPaidUsd: number;
@@ -209,6 +215,8 @@ export interface ShadowVetoedSignal {
   agent: AgentId;
   symbol: string;
   side: Side;
+  orderType?: OrderType;
+  disablePartialTp?: boolean;
   createdAt: string;
   expiresAt: string;
   entryLow: number;

@@ -139,29 +139,50 @@ function resolvePendingOrderOnBars(
 
   const createdMs = Date.parse(order.createdAt);
   const relevant = bars5m.filter((b) => b.timestamp + 300_000 >= createdMs);
+  const isStopOrder = order.orderType === 'stop';
 
   for (const bar of relevant) {
-    // Invalidate pending limit if stop touched before entry
-    if (order.side === 'long' && bar.low <= order.stopPrice) {
-      order.status = 'cancelled';
-      order.statusNote = 'Stop level touched before limit fill.';
-      return {};
-    }
-    if (order.side === 'short' && bar.high >= order.stopPrice) {
-      order.status = 'cancelled';
-      order.statusNote = 'Stop level touched before limit fill.';
-      return {};
+    if (isStopOrder) {
+      // Cancel pending stop order if protective stop hit BEFORE entry trigger
+      if (order.side === 'long' && bar.low <= order.stopPrice && bar.high < order.entryHigh) {
+        order.status = 'cancelled';
+        order.statusNote = 'Stop level touched before buy-stop trigger.';
+        return {};
+      }
+      if (order.side === 'short' && bar.high >= order.stopPrice && bar.low > order.entryLow) {
+        order.status = 'cancelled';
+        order.statusNote = 'Stop level touched before sell-stop trigger.';
+        return {};
+      }
+    } else {
+      // Invalidate pending limit if stop touched before entry
+      if (order.side === 'long' && bar.low <= order.stopPrice) {
+        order.status = 'cancelled';
+        order.statusNote = 'Stop level touched before limit fill.';
+        return {};
+      }
+      if (order.side === 'short' && bar.high >= order.stopPrice) {
+        order.status = 'cancelled';
+        order.statusNote = 'Stop level touched before limit fill.';
+        return {};
+      }
     }
 
-    const touched =
-      order.side === 'long'
+    const touched = isStopOrder
+      ? order.side === 'long'
+        ? bar.high >= order.entryHigh
+        : bar.low <= order.entryLow
+      : order.side === 'long'
         ? bar.low <= order.entryHigh && bar.high >= order.entryLow
         : bar.high >= order.entryLow && bar.low <= order.entryHigh;
 
     if (!touched) continue;
 
-    const rawFill =
-      order.side === 'long'
+    const rawFill = isStopOrder
+      ? order.side === 'long'
+        ? Math.max(order.entryHigh, bar.open)
+        : Math.min(order.entryLow, bar.open)
+      : order.side === 'long'
         ? Math.min(order.entryHigh, Math.max(order.entryLow, bar.open))
         : Math.max(order.entryLow, Math.min(order.entryHigh, bar.open));
     const entryPrice = roundToTick(rawFill, precision.tickSize);
@@ -195,13 +216,13 @@ function resolvePendingOrderOnBars(
       targetNotional = requiredMargin * order.finalLeverage;
     }
 
-    // Solusi Nomer 4: Precision, stepSize, minNotional & Partial TP1 auto-fallback
+    // Solusi Nomer 4: Precision, stepSize, minNotional & Partial TP1 (disabled for C7 Fixed 3R)
     const execPlan = planOrderExecution(
       targetNotional,
       entryPrice,
       order.tp1Price,
       precision,
-      0.5,
+      order.disablePartialTp ? 0 : 0.5,
     );
     if (!execPlan.accepted) {
       order.status = 'rejected';
@@ -247,6 +268,7 @@ function resolvePendingOrderOnBars(
       remainingQty: execPlan.totalQty,
       tp1Qty: execPlan.tp1Qty,
       partialTpEnabled: execPlan.partialTpEnabled,
+      disablePartialTp: order.disablePartialTp,
       tp1Hit: false,
       realizedPartialPnlUsd: 0,
       fundingPaidUsd: 0,
@@ -261,6 +283,17 @@ function resolvePendingOrderOnBars(
     };
 
     book.positions.push(pos);
+
+    // Conservative same-bar SL check on stop-order trigger candle
+    if (
+      isStopOrder &&
+      ((pos.side === 'long' && bar.low <= pos.stopPrice) ||
+        (pos.side === 'short' && bar.high >= pos.stopPrice))
+    ) {
+      closePosition(book, pos, pos.stopPrice, filledAtIso, 'Stop Loss pada candle entry', feeRate, false);
+      return { note: 'Filled stop order and hit SL on same entry bar.' };
+    }
+
     return { filledPos: pos, note: execPlan.precisionNote };
   }
 
@@ -332,16 +365,18 @@ function advanceOpenPositionOnBars(
       pos.extremeFavorablePrice = bar.low;
     }
 
-    // 4. Check Partial TP1 (or 100% TP1 if Solusi #4 disabled split)
+    // 4. Check Partial TP1 (or 100% Fixed Target if disablePartialTp or minNotional fallback)
     const hitTp1 = pos.side === 'long' ? bar.high >= pos.tp1Price : bar.low <= pos.tp1Price;
     if (!pos.tp1Hit && hitTp1) {
-      if (!pos.partialTpEnabled || pos.tp1Qty >= pos.remainingQty) {
+      if (pos.disablePartialTp || !pos.partialTpEnabled || pos.tp1Qty >= pos.remainingQty) {
         return closePosition(
           book,
           pos,
           pos.tp1Price,
           barIso,
-          'TP1 Full Exit (auto-fallback minNotional)',
+          pos.disablePartialTp
+            ? 'Target 3.0R Tercapai (All-Weather 4H)'
+            : 'TP1 Full Exit (auto-fallback minNotional)',
           feeRate,
           false,
         );
@@ -488,15 +523,22 @@ function advanceShadowVetoed(
         shadow.status = 'expired';
         return;
       }
-      const touched =
-        shadow.side === 'long'
+      const isStop = shadow.orderType === 'stop';
+      const touched = isStop
+        ? shadow.side === 'long'
+          ? bar.high >= shadow.entryHigh
+          : bar.low <= shadow.entryLow
+        : shadow.side === 'long'
           ? bar.low <= shadow.entryHigh && bar.high >= shadow.entryLow
           : bar.high >= shadow.entryLow && bar.low <= shadow.entryHigh;
       if (touched) {
         shadow.status = 'open';
         shadow.filledAt = barIso;
-        shadow.entryPrice =
-          shadow.side === 'long'
+        shadow.entryPrice = isStop
+          ? shadow.side === 'long'
+            ? Math.max(shadow.entryHigh, bar.open)
+            : Math.min(shadow.entryLow, bar.open)
+          : shadow.side === 'long'
             ? Math.min(shadow.entryHigh, Math.max(shadow.entryLow, bar.open))
             : Math.max(shadow.entryLow, Math.min(shadow.entryHigh, bar.open));
         shadow.activeStop = shadow.stopPrice;
@@ -521,12 +563,22 @@ function advanceShadowVetoed(
           shadow.side === 'long'
             ? (shadow.activeStop - shadow.entryPrice) / initRisk
             : (shadow.entryPrice - shadow.activeStop) / initRisk;
-        shadow.realizedR = Number(((shadow.tp1Hit ? 0.6 + 0.5 * remR : remR) - 0.05).toFixed(2));
+        shadow.realizedR = Number(((shadow.tp1Hit ? 0.75 + 0.5 * remR : remR) - 0.05).toFixed(2));
         shadow.status = 'closed';
         shadow.closedAt = barIso;
         return;
       }
       if (!shadow.tp1Hit && hitTp1) {
+        if (shadow.disablePartialTp) {
+          const fullR =
+            shadow.side === 'long'
+              ? (shadow.tp1Price - shadow.entryPrice) / initRisk
+              : (shadow.entryPrice - shadow.tp1Price) / initRisk;
+          shadow.realizedR = Number((fullR - 0.05).toFixed(2));
+          shadow.status = 'closed';
+          shadow.closedAt = barIso;
+          return;
+        }
         shadow.tp1Hit = true;
         shadow.activeStop = breakevenStopPrice(shadow.side, shadow.entryPrice, feeRate);
       }
@@ -889,6 +941,8 @@ async function main() {
           agent: candidate.agent,
           symbol: candidate.symbol,
           side: candidate.side,
+          orderType: candidate.orderType,
+          disablePartialTp: candidate.disablePartialTp,
           createdAt: nowIso,
           expiresAt,
           entryLow: candidate.entryLow,
@@ -915,6 +969,8 @@ async function main() {
         agent: candidate.agent,
         symbol: candidate.symbol,
         side: candidate.side,
+        orderType: candidate.orderType,
+        disablePartialTp: candidate.disablePartialTp,
         timeframe: candidate.timeframe,
         createdAt: nowIso,
         expiresAt,
