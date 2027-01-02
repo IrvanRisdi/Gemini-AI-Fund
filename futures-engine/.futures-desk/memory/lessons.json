@@ -1,0 +1,55 @@
+{
+  "updatedAt": "2026-12-27T14:00:51.047Z",
+  "maxLessons": 10,
+  "lessons": [
+    {
+      "id": "lesson-time-based-invalidation",
+      "lesson": "Wajibkan cut manual atau exit protektif jika trade SMC-1H berjalan >= 2 jam dengan MFE < 0.25R dan MAE > 0.8R.",
+      "evidence": "Trade ETH (1.6j), SOL (2.0j), ZEC (1.1j & 1.7j), dan NVDAB (2.3j) seluruhnya berakhir SL penuh -1.0R dengan MFE rata-rata di bawah 0.15R.",
+      "addedAt": "2026-12-27T14:00:51.047Z",
+      "confidence": "HIGH"
+    },
+    {
+      "id": "lesson-runner-profit-lock",
+      "lesson": "Kunci trailing stop minimal pada +1.0R saat MFE telah menembus >= 2.0R untuk menghentikan giveback berlebih Chandelier Exit.",
+      "evidence": "NVDABUSDT menyusut dari MFE 3.647R ke realisasi 1.526R, dan SOXLBUSDT giveback dari MFE 2.034R menjadi hanya 0.483R.",
+      "addedAt": "2026-12-27T14:00:51.047Z",
+      "confidence": "HIGH"
+    },
+    {
+      "id": "lesson-downgrade-leverage-preservation",
+      "lesson": "Pertahankan kebijakan DOWNGRADE leverage ke 1x pada setup berisiko menengah untuk menekan tail-risk saat win rate berada di bawah 45%.",
+      "evidence": "14 aksi DOWNGRADE berhasil menghemat kerugian $70.82 USD pada Wyckoff-4H dan $26.52 USD pada SMC-1H tanpa membuang upside.",
+      "addedAt": "2026-12-27T14:00:51.047Z",
+      "confidence": "HIGH"
+    },
+    {
+      "id": "lesson-correlation-major-cap",
+      "lesson": "Larang (VETO) pembukaan trade searah lebih dari 1 posisi aktif secara bersamaan pada pair berkorelasi tinggi (ETH & SOL).",
+      "evidence": "Short simultan ETH dan SOL pada Wyckoff-4H terhenti bersamaan pada durasi 2 jam dengan kerugian ganda -1.0R dan -0.999R.",
+      "addedAt": "2026-12-27T14:00:51.047Z",
+      "confidence": "HIGH"
+    },
+    {
+      "id": "lesson-synthetic-stock-priority",
+      "lesson": "Prioritaskan alokasi margin short pada proxy saham AS (NVDAB, SOXLB) dibanding altcoin ketika tren bearish terbentuk.",
+      "evidence": "Tiga trade short NVDAB dan SOXLB menghasilkan kumulatif +2.792R, sementara short altcoin (NEAR, BNB, HYPE) menghasilkan net -3.032R.",
+      "addedAt": "2026-12-27T14:00:51.047Z",
+      "confidence": "HIGH"
+    },
+    {
+      "id": "lesson-macro-trend-veto-long",
+      "lesson": "Lakukan VETO penuh terhadap setup Long altcoin jika harga BTC masih tertahan di bawah EMA200 harian.",
+      "evidence": "NEARUSDT Long terhenti pada SL penuh -1.003R dan MAE 1.011R ketika BTC berada di 49,809 USD di bawah EMA200 (51,750 USD).",
+      "addedAt": "2026-12-27T14:00:51.047Z",
+      "confidence": "HIGH"
+    },
+    {
+      "id": "lesson-adx-regime-veto-short",
+      "lesson": "Terapkan VETO pada setup short Wyckoff crypto majors ketika BTC EMA9 berada di atas EMA21 dengan ADX14 kuat (>40).",
+      "evidence": "Wyckoff-4H short ETH dan SOL terkena SL cepat saat BTC mencatatkan ADX14 41.48 dengan struktur EMA9 (49,508) > EMA21 (48,998).",
+      "addedAt": "2026-12-27T14:00:51.047Z",
+      "confidence": "MEDIUM"
+    }
+  ]
+}
